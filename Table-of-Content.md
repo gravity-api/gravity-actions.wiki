@@ -1,4 +1,3 @@
-# Table of Content
 ## How To?
 * [Register (Free)](https://github.com/gravity-api/gravity-actions/wiki/Register)
 * Add Common Plugin
