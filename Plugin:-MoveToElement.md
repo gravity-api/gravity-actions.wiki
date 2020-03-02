@@ -17,9 +17,8 @@ Moves the mouse to the specified element. This action will trigger [mouseover] e
 ### _Example no. 1_
 Moves the mouse to the specified element.
 
-#### _Action Rule (JSON)_
-```javascript
-{
+#### _Action Rule (JSON/Java Script)_
+```javascript {
     "actionType": "MoveToElement",
     "elementToActOn": "//tr[1]/td[6]/a[1]"
 }
@@ -34,5 +33,13 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.MoveToElement,
     ElementToActOn = "//tr[1]/td[6]/a[1]"
+}
+```
+
+#### _CSharp_
+```python
+action_rule = {
+    "actionType": "MoveToElement",
+    "elementToActOn": "//tr[1]/td[6]/a[1]"
 }
 ```
