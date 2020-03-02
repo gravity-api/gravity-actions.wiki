@@ -40,7 +40,7 @@
 * Double Click
 * Execute Script
 * Get Screenshot
-* Move To Element
+* [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
 * Register Parameter
 * Send Keys
 * Try Send Keys
