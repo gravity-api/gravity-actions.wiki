@@ -26,7 +26,7 @@ Repeats the click action until condition is met.
 Clicks the mouse on the specified element.
 
 #### _Action Rule (JSON)_
-```javascript
+```js
 {
     "actionType": "Click",
     "elementToActOn": "(//table//a)[1]"
@@ -38,18 +38,44 @@ Clicks the mouse on the specified element.
 
 #### _CSharp_
 ```csharp
+// option no.1
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Click,
     ElementToActOn = "(//table//a)[1]"
+};
+
+// option no.2
+var actionRule = new
+{
+    ActionType = "Click",
+    ElementToActOn = "(//table//a)[1]"
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "actionType": "Click",
+    "elementToActOn": "(//table//a)[1]"
 }
 ```
+
+#### _Java Script_
+```js
+var actionRule = {
+    actionType: "Click",
+    elementToActOn: "(//table//a)[1]"
+};
+```
+
+***
 
 ### _Example no. 2_
 Clicks the mouse at the last known mouse coordinates.
 
 #### _Action Rule (JSON)_
-```javascript
+```js
 {
     "actionType": "Click"
 }
@@ -60,17 +86,40 @@ Clicks the mouse at the last known mouse coordinates.
 
 #### _CSharp_
 ```csharp
+// option no.1
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Click
+};
+
+// option no.2
+var actionRule = new
+{
+    ActionType = "Click"
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "actionType": "Click"
 }
 ```
+
+#### _Java Script_
+```js
+var actionRule = {
+    actionType: "Click"
+};
+```
+
+***
 
 ### _Example no. 3_
 Clicks the mouse on the specified element. If alert is present after that click, it will be dismissed and the click action repeats. The action repeats until no alert or until page load timeout reached.
 
 #### _Action Rule (JSON)_
-```javascript
+```js
 {
     "actionType": "Click",
     "argument": "{{$ --until:no_alert}}",
@@ -83,10 +132,37 @@ Clicks the mouse on the specified element. If alert is present after that click,
 
 #### _CSharp_
 ```csharp
+// option no.1
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Click,
     Argument = "{{$ --until:no_alert}}",
     ElementToActOn = "(//table//a)[1]"
+};
+
+// option no.2
+var actionRule = new
+{
+    ActionType = "Click",
+    Argument = "{{$ --until:no_alert}}",
+    ElementToActOn = "(//table//a)[1]"
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "actionType": "Click",
+    "argument": "{{$ --until:no_alert}}",
+    "elementToActOn": "(//table//a)[1]"
 }
+```
+
+#### _Java Script_
+```js
+var actionRule = {
+    actionType: "MoveToElement",
+    argument: "{{$ --until:no_alert}}",
+    elementToActOn: "(//table//a)[1]"
+};
 ```
