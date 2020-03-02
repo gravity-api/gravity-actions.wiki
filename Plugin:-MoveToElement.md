@@ -36,7 +36,7 @@ var actionRule = new ActionRule
 }
 ```
 
-#### _CSharp_
+#### _Python_
 ```python
 action_rule = {
     "actionType": "MoveToElement",
