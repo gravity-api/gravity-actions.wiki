@@ -40,6 +40,7 @@
 * Double Click
 * Execute Script
 * Get Screenshot
+* Move To Element
 * Register Parameter
 * Send Keys
 * Try Send Keys
