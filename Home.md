@@ -35,7 +35,7 @@
 * Repeat
 
 ### User Interface Common
-* Click
+* [Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Click)
 * Close Browser
 * Double Click
 * Execute Script
