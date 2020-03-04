@@ -25,7 +25,7 @@ _None_
 
 ## Examples
 ### _Example no. 1_
-Save [//tr[1]/td[2]] inner text into [first_name] application parameter.
+Save ```//tr[1]/td[2]``` inner text into [first_name] application parameter.
 
 #### _Action Rule (JSON)_
 ```js
@@ -87,7 +87,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 2_
-Save [//tr[1]/td[2]] inner text into [first_name] application parameter.
+Save ```//tr[1]/td[2]``` inner text into [first_name] application parameter.
 
 #### _Action Rule (JSON)_
 ```js
@@ -205,7 +205,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 4_
-Save the [href] attribute value of [//tr[1]/td[6]/a[1]] into [link] application parameter.
+Save the [href] attribute value of ```//tr[1]/td[6]/a[1]``` into [link] application parameter.
 
 #### _Action Rule (JSON)_
 ```js
@@ -273,7 +273,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 5_
-Save the first match to [Abe] from element [//tr[1]/td[1]] inner text, into [regex] application parameter.
+Save the first match to [Abe] from element ```//tr[1]/td[1]``` inner text, into [regex] application parameter.
 
 #### _Action Rule (JSON)_
 ```js
@@ -341,7 +341,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 6_
-Save the current date into [date] application parameter with [yyyy-MM-dd] format.
+Save the current date into [date] application parameter with ```yyyy-MM-dd``` format.
 
 #### _Action Rule (JSON)_
 ```js
