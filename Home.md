@@ -3,6 +3,7 @@
 * Add Common Plugin
 * Add Mobile Plugin
 * Add Web Plugin
+* Add Meta Plugin
 * Test your Plugin
     - Unit Testing
     - Integration Testing
