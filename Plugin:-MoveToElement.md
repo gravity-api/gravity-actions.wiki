@@ -60,3 +60,10 @@ var actionRule = {
     elementToActOn: "//tr[1]/td[6]/a[1]"
 };
 ```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setActionType("MoveToElement")
+        .setElementToActOn("//tr[1]/td[6]/a[1]");
+```
