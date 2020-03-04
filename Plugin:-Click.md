@@ -69,6 +69,13 @@ var actionRule = {
 };
 ```
 
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setActionType("Click")
+        .setElementToActOn("(//table//a)[1]");
+```
+
 ***
 
 ### _Example no. 2_
@@ -111,6 +118,11 @@ action_rule = {
 var actionRule = {
     actionType: "Click"
 };
+```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule().setActionType("Click");
 ```
 
 ***
@@ -165,4 +177,12 @@ var actionRule = {
     argument: "{{$ --until:no_alert}}",
     elementToActOn: "(//table//a)[1]"
 };
+```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setActionType("Click")
+        .setArgument("{{$ --until:no_alert}}")
+        .setElementToActOn("(//table//a)[1]");
 ```
