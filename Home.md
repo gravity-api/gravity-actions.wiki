@@ -31,7 +31,7 @@
 * String Extensions
 
 ## Plugins
-### Meta
+### Conditional
 * Condition
 * Repeat
 
