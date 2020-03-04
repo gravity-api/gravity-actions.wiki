@@ -42,7 +42,7 @@
 * Execute Script
 * Get Screenshot
 * [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
-* Register Parameter
+* [Register Parameter](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-RegisterParameter)
 * Send Keys
 * Try Send Keys
 * Wait
