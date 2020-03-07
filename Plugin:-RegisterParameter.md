@@ -347,13 +347,12 @@ Save the current date into [date] application parameter with ```yyyy-MM-dd``` fo
 ```js
 {
     "actionType": "RegisterParameter",
-    "argument": "date",
-    "elementToActOn": "{{$date --format:yyyy-MM-dd}}"
+    "argument": "{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}"
 }
 ```
 
 #### _Rhino Literal_
-```register parameter {date} take {{$date --format:yyyy-MM-dd}}```
+```register parameter {{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}```
 
 #### _CSharp_
 ```csharp
@@ -361,16 +360,14 @@ Save the current date into [date] application parameter with ```yyyy-MM-dd``` fo
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.RegisterParameter,
-    Argument = "date",
-    ElementToActOn = "{{$date --format:yyyy-MM-dd}}"
+    Argument = "{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}"
 };
 
 // option no.2
 var actionRule = new
 {
     ActionType = "RegisterParameter",
-    Argument = "date",
-    ElementToActOn = "{{$date --format:yyyy-MM-dd}}"
+    Argument = "{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}"
 };
 ```
 
@@ -378,8 +375,7 @@ var actionRule = new
 ```python
 action_rule = {
     "actionType": "RegisterParameter",
-    "argument": "date",
-    "elementToActOn": "{{$date --format:yyyy-MM-dd}}"
+    "argument": "{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}"
 }
 ```
 
@@ -387,8 +383,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "RegisterParameter",
-    argument: "date",
-    elementToActOn: "{{$date --format:yyyy-MM-dd}}"
+    argument: "{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}"
 };
 ```
 
@@ -396,6 +391,5 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("RegisterParameter")
-        .setArgument("date")
-        .setElementToActOn("{{$date --format:yyyy-MM-dd}}");
+        .setArgument("{{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}");
 ```
