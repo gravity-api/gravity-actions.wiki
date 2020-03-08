@@ -1,7 +1,7 @@
 ## Description
 Moves the mouse to the specified element. This action will trigger [mouseover] event.
 
-### Scope
+## Scope
 **Web**, **Mobile Web**, **Mobile Native** or any other Web Driver implementation which implements _**Actions**_.
 
 ## Properties
