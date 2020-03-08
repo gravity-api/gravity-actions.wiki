@@ -1,7 +1,7 @@
 ## Description
 Clicks the mouse at the last known mouse coordinates or on the specified element. If the click causes a new page to load, the Click method will attempt to block until the page has loaded.
 
-### Scope
+## Scope
 **Web**, **Mobile Web**, **Mobile Native** or any other Web Driver implementation which implements _**Click**_.
 
 ## Properties
