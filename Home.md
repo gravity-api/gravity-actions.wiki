@@ -32,7 +32,8 @@
 
 ## Plugins
 ### Conditional
-* [Condition](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition)
+* [Condition - Part No.1](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition)
+* [Condition - Part No.2](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition)
 * Repeat
 
 ### User Interface Common
