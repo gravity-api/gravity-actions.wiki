@@ -1,7 +1,7 @@
 ## Description
 Saves a parameter under application parameters collection (key/value collection), which allows other actions to access and use the saved value. This action supports locators, elements, attributes, regular expressions and macros.
 
-### Scope
+## Scope
 **Web**, **Mobile Web**, **Mobile Native** or any other Web Driver implementation.
 
 ## Properties
