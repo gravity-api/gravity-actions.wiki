@@ -34,7 +34,9 @@ Clicks the mouse on the specified element.
 ```
 
 #### _Rhino Literal_
-```click on {(//table//a)[1]}```
+```
+click on {(//table//a)[1]}
+```
 
 #### _CSharp_
 ```csharp
@@ -89,7 +91,9 @@ Clicks the mouse at the last known mouse coordinates.
 ```
 
 #### _Rhino Literal_
-```click```
+```
+click
+```
 
 #### _CSharp_
 ```csharp
@@ -140,7 +144,9 @@ Clicks the mouse on the specified element. If alert is present after that click,
 ```
 
 #### _Rhino Literal_
-```click {{$ --until:no_alert}} on {(//table//a)[1]}```
+```
+click {{$ --until:no_alert}} on {(//table//a)[1]}
+```
 
 #### _CSharp_
 ```csharp
