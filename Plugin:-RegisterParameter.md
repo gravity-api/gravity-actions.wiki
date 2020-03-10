@@ -205,7 +205,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 4_
-Save the ```[href]``` attribute value of ```[//tr[1]/td[6]/a[1]]``` into ```[link]``` application parameter.
+Save the ```[href]``` attribute value of ```//tr[1]/td[6]/a[1]``` into ```[link]``` application parameter.
 
 #### _Action Rule (JSON)_
 ```js
@@ -273,7 +273,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 5_
-Save the first ```[Abe]``` match, from element ```[//tr[1]/td[1]]``` inner text, into ```[regex]``` application parameter.
+Save the first ```[Abe]``` match, from element ```//tr[1]/td[1]``` inner text, into ```[regex]``` application parameter.
 
 #### _Action Rule (JSON)_
 ```js
