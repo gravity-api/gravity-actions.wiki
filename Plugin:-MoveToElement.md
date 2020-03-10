@@ -26,7 +26,9 @@ Moves the mouse to the specified element.
 ```
 
 #### _Rhino Literal_
-```move to element on {//tr[1]/td[6]/a[1]}```
+```
+move to element on {//tr[1]/td[6]/a[1]}
+```
 
 #### _CSharp_
 ```csharp
