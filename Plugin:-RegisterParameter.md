@@ -37,7 +37,7 @@ Save ```//tr[1]/td[2]``` inner text into ```[first_name]``` application paramete
 ```
 
 #### _Rhino Literal_
-```register parameter {first_name} take {//tr[1]/td[2]}```
+```register parameter {first_name} take {//tr[1]/td[2]}```csharp
 
 #### _CSharp_
 ```csharp
