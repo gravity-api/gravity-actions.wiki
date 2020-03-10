@@ -37,7 +37,9 @@ Save ```//tr[1]/td[2]``` inner text into ```[first_name]``` application paramete
 ```
 
 #### _Rhino Literal_
-```register parameter {first_name} take {//tr[1]/td[2]}```csharp
+```
+register parameter {first_name} take {//tr[1]/td[2]}
+```
 
 #### _CSharp_
 ```csharp
@@ -99,7 +101,9 @@ Save ```//tr[1]/td[2]``` inner text into ```[first_name]``` application paramete
 ```
 
 #### _Rhino Literal_
-```register parameter {{$ --key:first_name}} take {//tr[1]/td[2]}```
+```
+register parameter {{$ --key:first_name}} take {//tr[1]/td[2]}
+```
 
 #### _CSharp_
 ```csharp
@@ -160,7 +164,9 @@ Save ```[John]``` into ```[first_name]``` application parameter.
 ```
 
 #### _Rhino Literal_
-```register parameter {{$ --key:first_name --value:John}}```
+```
+register parameter {{$ --key:first_name --value:John}}
+```
 
 #### _CSharp_
 ```csharp
@@ -218,7 +224,9 @@ Save the ```[href]``` attribute value of ```//tr[1]/td[6]/a[1]``` into ```[link]
 ```
 
 #### _Rhino Literal_
-```register parameter {link} take {//tr[1]/td[6]/a[1]} from {href}```
+```
+register parameter {link} take {//tr[1]/td[6]/a[1]} from {href}
+```
 
 #### _CSharp_
 ```csharp
@@ -286,7 +294,9 @@ Save the first ```[Abe]``` match, from element ```//tr[1]/td[1]``` inner text, i
 ```
 
 #### _Rhino Literal_
-```register parameter {regex} take {//tr[1]/td[2]} filter {Abe}```
+```
+register parameter {regex} take {//tr[1]/td[2]} filter {Abe}
+```
 
 #### _CSharp_
 ```csharp
@@ -352,7 +362,9 @@ Save the current date into ```[date]``` application parameter with ```[yyyy-MM-d
 ```
 
 #### _Rhino Literal_
-```register parameter {{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}```
+```
+register parameter {{$ --key:date --value:{{$date --format:yyyy-MM-dd}}}}
+```
 
 #### _CSharp_
 ```csharp
