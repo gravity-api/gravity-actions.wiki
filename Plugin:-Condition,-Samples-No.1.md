@@ -11,7 +11,7 @@ Executes nested actions if ```[class]``` attribute of an element _**equals**_ ``
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --eq:active}}"
+    "argument": "{{$ --attribute --eq:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class",
     "actions": [
@@ -125,7 +125,7 @@ Executes nested actions if ```[class]``` attribute of an element _**not equals**
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --ne:active}}"
+    "argument": "{{$ --attribute --ne:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class",
     "actions": [
@@ -239,7 +239,7 @@ Executes nested actions if ```[class]``` attribute of an element _**match**_ ```
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --match:^active$}}"
+    "argument": "{{$ --attribute --match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class",
     "actions": [
@@ -353,7 +353,7 @@ Executes nested actions if ```[class]``` attribute of an element _**not match**_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --not_match:^active$}}"
+    "argument": "{{$ --attribute --not_match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class",
     "actions": [
@@ -467,7 +467,7 @@ Executes nested actions if ```[id]``` attribute of an element is _**greater than
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --gt:1}}"
+    "argument": "{{$ --attribute --gt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id",
     "actions": [
@@ -581,7 +581,7 @@ Executes nested actions if ```[id]``` attribute of an element is _**lower than**
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --lt:1}}"
+    "argument": "{{$ --attribute --lt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id",
     "actions": [
@@ -695,7 +695,7 @@ Executes nested actions if ```[id]``` attribute of an element is _**greater or e
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --ge:1}}"
+    "argument": "{{$ --attribute --ge:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id",
     "actions": [
@@ -809,7 +809,7 @@ Executes nested actions if ```[id]``` attribute of an element is _**lower or equ
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --attribute --le:1}}"
+    "argument": "{{$ --attribute --le:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id",
     "actions": [
@@ -922,7 +922,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count _**equals*
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --eq:0}}"
+    "argument": "{{$ --count --eq:0}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1031,7 +1031,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count _**not equ
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --ne:0}}"
+    "argument": "{{$ --count --ne:0}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1140,7 +1140,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count _**match**
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --match:1\\d+}}"
+    "argument": "{{$ --count --match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1249,7 +1249,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count _**not mat
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --not_match:1\\d+}}"
+    "argument": "{{$ --count --not_match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1358,7 +1358,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count is _**grea
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --gt:1}}"
+    "argument": "{{$ --count --gt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1467,7 +1467,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count is _**lowe
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --lt:1}}"
+    "argument": "{{$ --count --lt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1576,7 +1576,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count is _**grea
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --ge:1}}"
+    "argument": "{{$ --count --ge:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1685,7 +1685,7 @@ Executes nested actions if ```[//form/div[6]/input]``` elements count is _**lowe
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --count --le:1}}"
+    "argument": "{{$ --count --le:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1793,7 +1793,7 @@ Executes nested actions if ```<input>``` element is ```[disabled]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --disabled}}"
+    "argument": "{{$ --disabled}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
