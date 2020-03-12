@@ -16,7 +16,7 @@ Executes nested actions if ```<input>``` element is ```[selected]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --selected}}"
+    "argument": "{{$ --selected}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -123,7 +123,7 @@ Executes nested actions if ```<input>``` element is ```[stale]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --stale}}"
+    "argument": "{{$ --stale}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -231,7 +231,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text _**equals**_ ```[act
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --eq:active}}"
+    "argument": "{{$ --text --eq:active}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -340,7 +340,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text _**not equals**_ ```
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --ne:active}}"
+    "argument": "{{$ --text --ne:active}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -449,7 +449,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text _**matches**_ ```[^a
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --match:^active$}}"
+    "argument": "{{$ --text --match:^active$}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -558,7 +558,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text _**not match**_ ```[
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --not_match:^active$}}"
+    "argument": "{{$ --text --not_match:^active$}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -667,7 +667,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text is _**greater than**
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --gt:1}}"
+    "argument": "{{$ --text --gt:1}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -776,7 +776,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text is _**lower than**_ 
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --lt:1}}"
+    "argument": "{{$ --text --lt:1}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -885,7 +885,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text is _**greater or equ
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --ge:1}}"
+    "argument": "{{$ --text --ge:1}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -994,7 +994,7 @@ Executes nested actions if ```[//form/div[6]]``` inner text is _**lower or equal
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --text --le:1}}"
+    "argument": "{{$ --text --le:1}}",
     "elementToActOn": "//form/div[6]",
     "actions": [
         {
@@ -1102,7 +1102,7 @@ Executes nested actions if ```[IWebDriver.Title]``` _**equals**_ ```[active]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --eq:active}}"
+    "argument": "{{$ --title --eq:active}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1206,7 +1206,7 @@ Executes nested actions if ```[IWebDriver.Title]``` _**not equals**_ ```[active]
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --ne:active}}"
+    "argument": "{{$ --title --ne:active}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1310,7 +1310,7 @@ Executes nested actions if ```[IWebDriver.Title]``` _**matches**_ ```[^active$]`
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --match:^active$}}"
+    "argument": "{{$ --title --match:^active$}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1414,7 +1414,7 @@ Executes nested actions if ```[IWebDriver.Title]``` _**not match**_ ```[^active$
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --not_match:^active$}}"
+    "argument": "{{$ --title --not_match:^active$}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1518,7 +1518,7 @@ Executes nested actions if ```[IWebDriver.Title]``` is _***greater than**_ ```[1
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --gt:1}}"
+    "argument": "{{$ --title --gt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1622,7 +1622,7 @@ Executes nested actions if ```[IWebDriver.Title]``` is _**lower than**_ ```[1]``
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --lt:1}}"
+    "argument": "{{$ --title --lt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1726,7 +1726,7 @@ Executes nested actions if ```[IWebDriver.Title]``` is _**greater or equal**_ ``
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --ge:1}}"
+    "argument": "{{$ --title --ge:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1830,7 +1830,7 @@ Executes nested actions if ```[IWebDriver.Title]``` is _**lower or equal**_ ```[
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --title --le:1}}"
+    "argument": "{{$ --title --le:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -1933,7 +1933,7 @@ Executes nested actions if ```[IWebDriver.Url]``` _**equals**_ ```[active]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --eq:active}}"
+    "argument": "{{$ --url --eq:active}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2037,7 +2037,7 @@ Executes nested actions if ```[IWebDriver.Url]``` _**not equals**_ ```[active]``
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --ne:active}}"
+    "argument": "{{$ --url --ne:active}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2141,7 +2141,7 @@ Executes nested actions if ```[IWebDriver.Url]``` _**matches**_ ```[^active$]```
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --match:^active$}}"
+    "argument": "{{$ --url --match:^active$}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2245,7 +2245,7 @@ Executes nested actions if ```[IWebDriver.Url]``` _**not match**_ ```[^active$]`
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --not_match:^active$}}"
+    "argument": "{{$ --url --not_match:^active$}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2349,7 +2349,7 @@ Executes nested actions if ```[IWebDriver.Url]``` is _***greater than**_ ```[1]`
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --gt:1}}"
+    "argument": "{{$ --url --gt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2453,7 +2453,7 @@ Executes nested actions if ```[IWebDriver.Url]``` is _**lower than**_ ```[1]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --lt:1}}"
+    "argument": "{{$ --url --lt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2557,7 +2557,7 @@ Executes nested actions if ```[IWebDriver.Url]``` is _**greater or equal**_ ```[
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --ge:1}}"
+    "argument": "{{$ --url --ge:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2661,7 +2661,7 @@ Executes nested actions if ```[IWebDriver.Title]``` is _**lower or equal**_ ```[
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --url --le:1}}"
+    "argument": "{{$ --url --le:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2764,7 +2764,7 @@ Executes nested actions if ```<input>``` element is ```[visible]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --visible}}"
+    "argument": "{{$ --visible}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -2872,7 +2872,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**equals**_ `
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --eq:0}}"
+    "argument": "{{$ --windows_count --eq:0}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -2976,7 +2976,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**not equals*
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --ne:0}}"
+    "argument": "{{$ --windows_count --ne:0}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3080,7 +3080,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**matches**_ 
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --match:1\\d+}}"
+    "argument": "{{$ --windows_count --match:1\\d+}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3184,7 +3184,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**not match**
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --not_match:1\\d+}}"
+    "argument": "{{$ --windows_count --not_match:1\\d+}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3288,7 +3288,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**greater 
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --gt:1}}"
+    "argument": "{{$ --windows_count --gt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3392,7 +3392,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**lower th
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --lt:1}}"
+    "argument": "{{$ --windows_count --lt:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3496,7 +3496,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**greater 
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --ge:1}}"
+    "argument": "{{$ --windows_count --ge:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
@@ -3600,7 +3600,7 @@ Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**lower or
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --windows_count --le:1}}"
+    "argument": "{{$ --windows_count --le:1}}",
     "actions": [
         {
             "actionType": "SendKeys",
