@@ -10,7 +10,7 @@ Assert that ```[class]``` attribute of an element _**equals**_ ```[active]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --eq:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -26,7 +26,7 @@ assert {{$ --attribute --eq:active}} from {class} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --eq:active}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "class"
@@ -36,7 +36,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --eq:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -46,7 +46,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --eq:active}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "class"
@@ -56,7 +56,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --eq:active}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("class");
@@ -70,7 +70,7 @@ Assert that ```[class]``` attribute of an element _**not equals**_ ```[active]``
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --ne:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -86,7 +86,7 @@ assert {{$ --attribute --ne:active}} from {class} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --ne:active}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "class"
@@ -96,7 +96,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --ne:active}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -106,7 +106,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --ne:active}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "class"
@@ -116,7 +116,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --ne:active}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("class");
@@ -130,7 +130,7 @@ Assert that ```[class]``` attribute of an element _**match**_ ```[^active$]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -146,7 +146,7 @@ assert {{$ --attribute --match:^active$}} from {class} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --match:^active$}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "class"
@@ -156,7 +156,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -166,7 +166,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --match:^active$}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "class"
@@ -176,7 +176,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --match:^active$}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("class");
@@ -190,7 +190,7 @@ Assert that ```[class]``` attribute of an element _**not match**_ ```[^active$]`
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --not_match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -206,7 +206,7 @@ assert {{$ --attribute --not_match:^active$}} from {class} on {//form/div[6]/inp
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --not_match:^active$}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "class"
@@ -216,7 +216,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --not_match:^active$}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "class"
@@ -226,7 +226,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --not_match:^active$}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "class"
@@ -236,7 +236,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --not_match:^active$}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("class");
@@ -250,7 +250,7 @@ Assert that ```[id]``` attribute of an element is _**greater than**_ ```[1]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -266,7 +266,7 @@ assert {{$ --attribute --gt:1}} from {id} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --gt:1}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "id"
@@ -276,7 +276,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -286,7 +286,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --gt:1}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "id"
@@ -296,7 +296,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --gt:1}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("id");
@@ -310,7 +310,7 @@ Assert that ```[id]``` attribute of an element is _**lower than**_ ```[1]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -326,7 +326,7 @@ assert {{$ --attribute --lt:1}} from {id} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --lt:1}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "id"
@@ -336,7 +336,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -346,7 +346,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --lt:1}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "id"
@@ -356,7 +356,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --lt:1}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("id");
@@ -370,7 +370,7 @@ Assert that ```[id]``` attribute of an element is _**greater or equal**_ ```[1]`
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -386,7 +386,7 @@ assert {{$ --attribute --ge:1}} from {id} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --ge:1}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "id"
@@ -396,7 +396,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -406,7 +406,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --ge:1}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "id"
@@ -416,7 +416,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --ge:1}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("id");
@@ -430,7 +430,7 @@ Assert that ```[id]``` attribute of an element is _**lower or equal**_ ```[1]```
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -446,7 +446,7 @@ assert {{$ --attribute --le:1}} from {id} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --le:1}}",
     ElementToActOn = "//form/div[6]/input",
     ElementAttributeToActOn = "id"
@@ -456,7 +456,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
     "elementToActOn": "//form/div[6]/input",
     "elementAttributeToActOn": "id"
@@ -466,7 +466,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --attribute --le:1}}",
     elementToActOn: "//form/div[6]/input",
     elementAttributeToActOn: "id"
@@ -476,7 +476,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --attribute --le:1}}")
         .setElementToActOn("//form/div[6]/input")
         .setElementAttributeToActOn("id");
@@ -489,7 +489,7 @@ Assert that ```[//form/div[6]/input]``` elements count _**equals**_ ``[0]``.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --eq:0}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -504,7 +504,7 @@ assert {{$ --count --eq:0}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --eq:0}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -513,7 +513,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --eq:0}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -522,7 +522,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --eq:0}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -531,7 +531,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --eq:0}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -544,7 +544,7 @@ Assert that ```[//form/div[6]/input]``` elements count _**not equals**_ ```[0]``
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --ne:0}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -559,7 +559,7 @@ assert {{$ --count --ne:0}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --ne:0}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -568,7 +568,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --ne:0}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -577,7 +577,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --ne:0}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -586,7 +586,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --ne:0}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -599,7 +599,7 @@ Assert that ```[//form/div[6]/input]``` elements count _**match**_ ```[1\\d+]```
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -614,7 +614,7 @@ assert {{$ --count --match:1\d+}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --match:1\\d+}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -623,7 +623,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -632,7 +632,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --match:1\\d+}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -641,7 +641,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --match:1\\d+}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -654,7 +654,7 @@ Assert that ```[//form/div[6]/input]``` elements count _**not match**_ ```[1\\d+
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --not_match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -669,7 +669,7 @@ assert {{$ --count --not_match:1\d+}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --not_match:1\\d+}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -678,7 +678,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --not_match:1\\d+}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -687,7 +687,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --not_match:1\\d+}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -696,7 +696,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --not_match:1\\d+}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -709,7 +709,7 @@ Assert that ```[//form/div[6]/input]``` elements count is _**greater than**_ ```
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -724,7 +724,7 @@ assert {{$ --count --gt:1}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --gt:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -733,7 +733,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -742,7 +742,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --gt:1}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -751,7 +751,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --gt:1}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -764,7 +764,7 @@ Assert that ```[//form/div[6]/input]``` elements count is _**lower than**_ ```[1
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --lt:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -779,7 +779,7 @@ assert {{$ --count --lt:1}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --lt:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -788,7 +788,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --lt:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -797,7 +797,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --lt:1}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -806,7 +806,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --lt:1}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -819,7 +819,7 @@ Assert that ```[//form/div[6]/input]``` elements count is _**greater or equal**_
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -834,7 +834,7 @@ assert {{$ --count --ge:1}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --ge:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -843,7 +843,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -852,7 +852,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --ge:1}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -861,7 +861,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --ge:1}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -874,7 +874,7 @@ Assert that ```[//form/div[6]/input]``` elements count is _**lower or equal**_ `
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --le:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -889,7 +889,7 @@ assert {{$ --count --le:1}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --count --le:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -898,7 +898,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --count --le:1}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -907,7 +907,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --count --le:1}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -916,7 +916,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --count --le:1}}")
         .setElementToActOn("//form/div[6]/input");
 ```
@@ -928,7 +928,7 @@ Assert that ```<input>``` element is ```[disabled]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --disabled}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -943,7 +943,7 @@ assert {{$ --disabled}} on {//form/div[6]/input}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --disabled}}",
     ElementToActOn = "//form/div[6]/input"
 };
@@ -952,7 +952,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --disabled}}",
     "elementToActOn": "//form/div[6]/input"
 }
@@ -961,7 +961,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --disabled}}",
     elementToActOn: "//form/div[6]/input"
 };
@@ -970,7 +970,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --disabled}}")
         .setElementToActOn("//form/div[6]/input");
 ```
