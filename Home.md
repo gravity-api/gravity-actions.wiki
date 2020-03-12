@@ -35,7 +35,7 @@
 * [Assert](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Assert)
     - [Assert - Samples No.1](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Assert,-Samples-No.1)
     - [Assert - Samples No.2](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Assert,-Samples-No.2)
-    - Assert - Samples No.3
+    - [Assert - Samples No.3](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Assert,-Samples-No.3)
 * [Condition](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition)
     - [Condition - Samples No.1](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.1)
     - [Condition - Samples No.2](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.2)
