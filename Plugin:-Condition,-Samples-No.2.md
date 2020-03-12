@@ -12,7 +12,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` _**equals**_ ```[OpenQA.S
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -121,7 +121,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` _**not equals**_ ```[Open
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -230,7 +230,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` _**match**_ ```[ChromeDri
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --match:ChromeDriver}}"
+    "argument": "{{$ --driver --match:ChromeDriver}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -339,7 +339,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` _**not match***_ ```[Chro
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --not_match:ChromeDriver}}"
+    "argument": "{{$ --driver --not_match:ChromeDriver}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -448,7 +448,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` is _**greater than**_ ```
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --gt:1}}"
+    "argument": "{{$ --driver --gt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -557,7 +557,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` is _**lower than**_ ```[1
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --lt:1}}"
+    "argument": "{{$ --driver --lt:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -666,7 +666,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` is _**greater or equal**_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --ge:1}}"
+    "argument": "{{$ --driver --ge:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -775,7 +775,7 @@ Executes nested actions if ```[IWebDriver.FullName]``` is _**lower or equal**_ `
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --le:1}}"
+    "argument": "{{$ --driver --le:1}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -883,7 +883,7 @@ Executes nested actions if ```<input>``` element is ```[enabled]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --enabled}}"
+    "argument": "{{$ --enabled}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -991,7 +991,7 @@ Executes nested actions if ```<input>``` element is ```[exists]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --exists}}"
+    "argument": "{{$ --exists}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1099,7 +1099,7 @@ Executes nested actions if ```<input>``` element is ```[hidden]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --hidden}}"
+    "argument": "{{$ --hidden}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
@@ -1207,7 +1207,7 @@ Executes nested actions if ```<input>``` element is ```[not_exists]```.
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --not_exists}}"
+    "argument": "{{$ --not_exists}}",
     "elementToActOn": "//form/div[6]/input",
     "actions": [
         {
