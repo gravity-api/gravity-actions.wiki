@@ -65,6 +65,7 @@
 * Close Window
 * Context Click
 * Elements Listener
+* [Go To URL](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GoToUrl)
 * Keyboard
 * Navigate Back
 * Navigate Forward
