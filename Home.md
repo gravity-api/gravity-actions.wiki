@@ -42,6 +42,9 @@
     - [Condition - Samples No.3](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.3)
 * Repeat
 
+### Extractions
+* [Extract From Source](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ExtractFromSource)
+
 ### User Interface Common
 * [Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Click)
 * Close Browser
