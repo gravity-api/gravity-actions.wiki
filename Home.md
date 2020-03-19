@@ -43,6 +43,7 @@
 * Repeat
 
 ### Extractions
+* Extract From DOM
 * [Extract From Source](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ExtractFromSource)
 
 ### User Interface Common
