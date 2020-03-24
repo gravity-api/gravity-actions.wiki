@@ -1,0 +1,311 @@
+## Content
+* [Examples: _**SQL Server**_](#examples-SQL-Server)
+
+## Examples: _SQL Server_
+### _Example no. 1_
+Extracts inner text of all root elements and save it to SQL Server. The saving will be done when the extraction rule execution completed.
+> If the database or repository does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable"
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.SQLServer,
+        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        Repository = "FooTable"
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "SQLServer",
+        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        Repository = "FooTable"
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable"
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable"
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "SQLServer")
+            .setSource(source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
+            .setRepository(repository: "FooTable"))
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
+
+***
+
+### _Example no. 2_
+Extracts inner text of all root elements and save it to SQL Server. The saving will be done when the content entry execution completed.
+> If the database or repository does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable",
+        "writePerEntity": true
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.SQLServer,
+        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        Repository = "FooTable",
+        WritePerEntity = true
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "SQLServer",
+        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        Repository = "FooTable",
+        WritePerEntity = true
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable",
+        "writePerEntity": True
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "SQLServer",
+        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        "repository": "FooTable",
+        "writePerEntity": true
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "SQLServer")
+            .setSource(source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
+            .setRepository(repository: "FooTable"))
+            .setWritePerEntity(isPerEntry: true)
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
