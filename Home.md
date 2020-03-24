@@ -45,6 +45,8 @@
 ### Extractions
 * Extract From DOM
 * [Extract From Source](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ExtractFromSource)
+    - Samples - Extraction
+    - Samples - Extraction & Populate
 
 ### User Interface Common
 * [Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Click)
