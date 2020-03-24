@@ -1,5 +1,6 @@
 ## Content
 * [Examples: _**SQL Server**_](#examples-SQL-Server)
+* [Examples: _**CSV**_](#examples-CSV)
 
 ## Examples: _SQL Server_
 ### _Example no. 1_
@@ -304,6 +305,305 @@ ExtractionRule extractionRule = new ExtractionRule()
             .setType(type: "SQLServer")
             .setSource(source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
             .setRepository(repository: "FooTable"))
+            .setWritePerEntity(isPerEntry: true)
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
+
+***
+
+## Examples: _CSV_
+### _Example no. 1_
+Extracts inner text of all root elements and save it a CSV file. The saving will be done when the extraction rule execution completed.
+> If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv"
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.CSV,
+        Source = "Data/foo.csv"
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "CSV",
+        Source = "Data/foo.csv"
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv"
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv"
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "CSV")
+            .setSource(source: "Data/foo.csv")
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
+
+***
+
+### _Example no. 2_
+Extracts inner text of all root elements and save it a CSV file. The saving will be done when the content entry execution completed.
+> If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv",
+        "writePerEntity": true
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.CSV,
+        Source = "Data/foo.csv",
+        WritePerEntity = true
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "CSV",
+        Source = "Data/foo.csv",
+        WritePerEntity = true
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv",
+        "writePerEntity": True
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "CSV",
+        "source": "Data/foo.csv",
+        "writePerEntity": true
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "CSV")
+            .setSource(source: "Data/foo.csv")
             .setWritePerEntity(isPerEntry: true)
     .setPageSource(true)
     .setRootElementToExtractFrom(onElement: "//div")
