@@ -2,6 +2,7 @@
 * [Examples: _**SQL Server**_](#examples-SQL-Server)
 * [Examples: _**CSV**_](#examples-CSV)
 * [Examples: _**JSON**_](#examples-JSON)
+* [Examples: _**XML**_](#examples-XML)
 
 ## Examples: _SQL Server_
 ### _Example no. 1_
@@ -730,7 +731,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/json.csv"
+        "source": "Data/json.json"
     },    
     "pageSource": true,
     "rootElementToExtractFrom": "//div",
@@ -752,7 +753,7 @@ ActionRule actionRule = new ActionRule()
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(dataSource: new DataSource()
             .setType(type: "JSON")
-            .setSource(source: "Data/json.csv")
+            .setSource(source: "Data/json.json")
     .setPageSource(true)
     .setRootElementToExtractFrom(onElement: "//div")
     .addElementToExtract(new ContentEntry(key: "data"));
@@ -880,7 +881,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/json.csv",
+        "source": "Data/json.json",
         "writePerEntity": true
     },    
     "pageSource": true,
@@ -903,7 +904,306 @@ ActionRule actionRule = new ActionRule()
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(dataSource: new DataSource()
             .setType(type: "JSON")
-            .setSource(source: "Data/json.csv")
+            .setSource(source: "Data/json.json")
+            .setWritePerEntity(isPerEntry: true)
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
+
+***
+
+## Examples: _XML_
+### _Example no. 1_
+Extracts inner text of all root elements and save it a XML file. The saving will be done when the extraction rule execution completed.
+> If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/foo.xml"
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.JSXMLON,
+        Source = "Data/foo.xml"
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "XML",
+        Source = "Data/foo.xml"
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/foo.xml"
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/json.xml"
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "XML")
+            .setSource(source: "Data/json.xml")
+    .setPageSource(true)
+    .setRootElementToExtractFrom(onElement: "//div")
+    .addElementToExtract(new ContentEntry(key: "data"));
+```
+
+***
+
+### _Example no. 2_
+Extracts inner text of all root elements and save it a XML file. The saving will be done when the content entry execution completed.
+> If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
+
+#### _Action Rule, Extraction Rule (JSON)_
+```js
+{
+    "actionType": "ExtractFromSource",
+}
+```
+```js
+{
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/foo.xml",
+        "writePerEntity": true
+    },
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        {
+            "key": "data"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+Not supported by literal engine.
+
+#### _CSharp_
+```csharp
+// action rule - option no.1
+var actionRule = new ActionRule
+{
+    ActionType = WebPlugins.ExtractFromSource
+};
+
+// action rule - option no.2
+var actionRule = new
+{
+    ActionType = "ExtractFromSource"
+};
+
+// extraction rule - option no.1
+var extractionRule = new ExtractionRule
+{
+    DataSource = new DataSource
+    {
+        Type = DataSourceType.XML,
+        Source = "Data/foo.xml",
+        WritePerEntity = true
+    },
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new ContentEntry[]
+    {
+        new ContentEntry
+        { 
+            Key = "data"
+        }
+    }
+};
+
+// extraction rule - option no.2
+var extractionRule = new
+{
+    DataSource = new
+    {
+        Type = "XML",
+        Source = "Data/foo.xml",
+        WritePerEntity = true
+    },    
+    PageSource = true,
+    RootElementToExtractFrom = "//div",
+    ElementsToExtract = new[]
+    {
+        new
+        { 
+            Key = "data"
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+# action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+}
+
+# extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/foo.xml",
+        "writePerEntity": True
+    },    
+    "pageSource": True,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data" 
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+// action rule
+action_rule = {
+    "actionType": "ExtractFromSource"
+};
+
+// extraction rule
+extraction_rule = {
+    "dataSource": {
+        "type": "XML",
+        "source": "Data/json.xml",
+        "writePerEntity": true
+    },    
+    "pageSource": true,
+    "rootElementToExtractFrom": "//div",
+    "elementsToExtract": [
+        { 
+            "key": "data"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+// action rule
+ActionRule actionRule = new ActionRule()
+    .setActionType(actionType: "ExtractFromSource");
+
+// extration rule
+ExtractionRule extractionRule = new ExtractionRule()
+    .setDataSource(dataSource: new DataSource()
+            .setType(type: "XML")
+            .setSource(source: "Data/json.xml")
             .setWritePerEntity(isPerEntry: true)
     .setPageSource(true)
     .setRootElementToExtractFrom(onElement: "//div")
