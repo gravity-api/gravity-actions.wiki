@@ -1217,12 +1217,12 @@ ExtractionRule extractionRule = new ExtractionRule()
 ### _Example no. 1_
 Extracts inner text of all root elements and send it to a Rest API using HTTP post. The saving will be done when the extraction rule execution completed.
 > Authentication will be basic using the following formats.
-> 1. ```http:\\[user]:[password]@foo-bar.io\data```
-> 2. ```https:\\[user]:[password]@foo-bar.io\data```
-> 3. ```http:\\www.[user]:[password]@foo-bar.io\data```
-> 4. ```https:\\www.[user]:[password]@foo-bar.io\data```
-> 5. ```http:\\www.@foo-bar.io\data``` - no authentication
-> 6. ```https:\\www.@foo-bar.io\data``` - no authentication
+> 1. ```http://[user]:[password]@foo-bar.io/data```
+> 2. ```https://[user]:[password]@foo-bar.io/data```
+> 3. ```http://www.[user]:[password]@foo-bar.io/data```
+> 4. ```https://www.[user]:[password]@foo-bar.io/data```
+> 5. ```http://www.foo-bar.io/data``` - no authentication
+> 6. ```https://www.foo-bar.io/data``` - no authentication
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
@@ -1234,7 +1234,7 @@ Extracts inner text of all root elements and send it to a Rest API using HTTP po
 {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data"
+        "source": "http://www.@foo-bar.io/data"
     },
     "pageSource": true,
     "rootElementToExtractFrom": "//div",
@@ -1269,7 +1269,7 @@ var extractionRule = new ExtractionRule
     DataSource = new DataSource
     {
         Type = DataSourceType.RestApi,
-        Source = "http:\\\\www.@foo-bar.io\\data"
+        Source = "http://www.@foo-bar.io/data"
     },
     PageSource = true,
     RootElementToExtractFrom = "//div",
@@ -1288,7 +1288,7 @@ var extractionRule = new
     DataSource = new
     {
         Type = "RestApi",
-        Source = "http:\\\\www.@foo-bar.io\\data"
+        Source = "http://www.@foo-bar.io/data"
     },    
     PageSource = true,
     RootElementToExtractFrom = "//div",
@@ -1313,7 +1313,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data"
+        "source": "http://www.@foo-bar.io/data"
     },    
     "pageSource": True,
     "rootElementToExtractFrom": "//div",
@@ -1336,7 +1336,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data"
+        "source": "http://www.@foo-bar.io/data"
     },    
     "pageSource": true,
     "rootElementToExtractFrom": "//div",
@@ -1358,7 +1358,7 @@ ActionRule actionRule = new ActionRule()
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(dataSource: new DataSource()
             .setType(type: "RestApi")
-            .setSource(source: "http:\\\\www.@foo-bar.io\\data")
+            .setSource(source: "http://www.@foo-bar.io/data")
     .setPageSource(true)
     .setRootElementToExtractFrom(onElement: "//div")
     .addElementToExtract(new ContentEntry(key: "data"));
@@ -1369,12 +1369,12 @@ ExtractionRule extractionRule = new ExtractionRule()
 ### _Example no. 2_
 Extracts inner text of all root elements and send it to a Rest API using HTTP post. The saving will be done when the content entry execution completed..
 > Authentication will be basic using the following formats.
-> 1. ```http:\\[user]:[password]@foo-bar.io\data```
-> 2. ```https:\\[user]:[password]@foo-bar.io\data```
-> 3. ```http:\\www.[user]:[password]@foo-bar.io\data```
-> 4. ```https:\\www.[user]:[password]@foo-bar.io\data```
-> 5. ```http:\\www.@foo-bar.io\data``` - no authentication
-> 6. ```https:\\www.@foo-bar.io\data``` - no authentication
+> 1. ```http://[user]:[password]@foo-bar.io/data```
+> 2. ```https://[user]:[password]@foo-bar.io/data```
+> 3. ```http://www.[user]:[password]@foo-bar.io/data```
+> 4. ```https://www.[user]:[password]@foo-bar.io/data```
+> 5. ```http://www.foo-bar.io/data``` - no authentication
+> 6. ```https://www.foo-bar.io/data``` - no authentication
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
@@ -1386,7 +1386,7 @@ Extracts inner text of all root elements and send it to a Rest API using HTTP po
 {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data",
+        "source": "http://www.@foo-bar.io/data",
         "writePerEntity": true
     },
     "pageSource": true,
@@ -1422,7 +1422,7 @@ var extractionRule = new ExtractionRule
     DataSource = new DataSource
     {
         Type = DataSourceType.RestApi,
-        Source = "http:\\\\www.@foo-bar.io\\data",
+        Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },
     PageSource = true,
@@ -1442,7 +1442,7 @@ var extractionRule = new
     DataSource = new
     {
         Type = "RestApi",
-        Source = "http:\\\\www.@foo-bar.io\\data",
+        Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },    
     PageSource = true,
@@ -1468,7 +1468,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data",
+        "source": "http://www.@foo-bar.io/data",
         "writePerEntity": True
     },    
     "pageSource": True,
@@ -1492,7 +1492,7 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "RestApi",
-        "source": "http:\\\\www.@foo-bar.io\\data",
+        "source": "http://www.@foo-bar.io/data",
         "writePerEntity": true
     },    
     "pageSource": true,
@@ -1515,7 +1515,7 @@ ActionRule actionRule = new ActionRule()
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(dataSource: new DataSource()
             .setType(type: "RestApi")
-            .setSource(source: "http:\\\\www.@foo-bar.io\\data")
+            .setSource(source: "http://www.@foo-bar.io/data")
             .setWritePerEntity(isPerEntry: true)
     .setPageSource(true)
     .setRootElementToExtractFrom(onElement: "//div")
