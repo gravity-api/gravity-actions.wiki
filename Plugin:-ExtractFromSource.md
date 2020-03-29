@@ -1,9 +1,9 @@
 ## Description
-Executes the extraction rules collection provided under this WebAutomation and return or populates the data collected. Due to the nature of this action, it _**supports only XPath locator**_. This action will executes the extraction on the _**page source**_.
+Executes the extraction rules collection provided under this WebAutomation and return or populates the data collected. Due to the nature of this action, it _**supports only XPath locator**_.
 
-> You must mark the extraction rule with ```PageSource = true;``` in order for this plugin to collect your extractions.
+> If ```PageSource = true;``` the extraction will be performed on the _**page source**_. If ```PageSource = false;```, the extraction will be performed on the page ```<body>``` as currently loaded in the DOM including dynamic data, java script, etc..
 
-> The page source is the ```HTML``` code received when sending ```GET``` request with the requested page URL. It is the raw HTML as retrieved from the server, before any injections or Java Script.
+_**Note:**_ although very fast, this type of action does not support nested actions.
 
 ## Scope
 **Web**, **Mobile Web**.
