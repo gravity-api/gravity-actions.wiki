@@ -1,7 +1,7 @@
 ## Description
 Executes the extraction rules collection provided under this WebAutomation and return or populates the data collected. Due to the nature of this action, it _**supports only XPath locator**_.
 
-> If ```PageSource = true;``` the extraction will be performed on the _**page source**_. If ```PageSource = false;```, the extraction will be performed on the page ```<body>``` as currently loaded in the DOM including dynamic data, java script, etc..
+> If ```PageSource = true;``` the extraction will be performed on the _**page source**_. If ```PageSource = false;```, the extraction will be performed on the page ```<body>``` as currently loaded in the DOM including dynamic data, java script, etc.
 
 _**Note:**_ although very fast, this type of action does not support nested actions.
 
