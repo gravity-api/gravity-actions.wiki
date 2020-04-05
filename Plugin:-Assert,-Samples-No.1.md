@@ -6,7 +6,7 @@
 ## Examples: _attribute_
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/
-* https://gravitymvctestapplication.azurewebsites.net/
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
 
 ### _Example no. 1_
 Assert that ```[class]``` attribute of an element _**equals**_ ```[nav-link text-dark]```.
