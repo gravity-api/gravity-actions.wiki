@@ -4,22 +4,27 @@
 * [Examples: _**disabled**_](#examples-disabled)
 
 ## Examples: _attribute_
+Can be tested on
+* [https://gravitymvctestapplication.azurewebsites.net/]
+* [https://gravitymvctestapplication.azurewebsites.net/UiControls/]
+
 ### _Example no. 1_
-Assert that ```[class]``` attribute of an element _**equals**_ ```[active]```.
+Assert that ```[class]``` attribute of an element _**equals**_ ```[nav-link text-dark]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --eq:active}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --eq:nav-link text-dark}}",
+    "elementToActOn": "ul > li:nth-child(1) > a",
+    "locator": "CssSelector",
     "elementAttributeToActOn": "class"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --eq:active}} from {class} on {//form/div[6]/input}
+assert {{$ --attribute --eq:btn btn-default}} from {class} on {ul > li:nth-child(1) > a} using {css selector}
 ```
 
 #### _CSharp_
@@ -27,8 +32,9 @@ assert {{$ --attribute --eq:active}} from {class} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --eq:active}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "argument": "{{$ --attribute --eq:nav-link text-dark}}",
+    ElementToActOn = "ul > li:nth-child(1) > a",
+    Locator: LocatorType.CssSelector,
     ElementAttributeToActOn = "class"
 };
 ```
@@ -37,8 +43,9 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --eq:active}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --eq:nav-link text-dark}}",
+    "elementToActOn": "ul > li:nth-child(1) > a",
+    "locator": "CssSelector",
     "elementAttributeToActOn": "class"
 }
 ```
@@ -47,8 +54,9 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --attribute --eq:active}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --attribute --eq:nav-link text-dark}}",
+    elementToActOn: "ul > li:nth-child(1) > a",
+    locator: "CssSelector",
     elementAttributeToActOn: "class"
 };
 ```
@@ -57,29 +65,31 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --attribute --eq:active}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --attribute --eq:nav-link text-dark}}")
+        .setElementToActOn("ul > li:nth-child(1) > a")
+        .setLocator("CssSelector")
         .setElementAttributeToActOn("class");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[class]``` attribute of an element _**not equals**_ ```[active]```.
+Assert that ```[class]``` attribute of an element _**not equals**_ ```[btn-default btn]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --ne:active}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --ne:btn-default btn}}",
+    "elementToActOn": "p:nth-child(3) > a",
+    "locator": "CssSelector",
     "elementAttributeToActOn": "class"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --ne:active}} from {class} on {//form/div[6]/input}
+assert {{$ --attribute --ne:btn btn-default}} from {class} on {ul > li:nth-child(1) > a} using {css selector}
 ```
 
 #### _CSharp_
@@ -87,8 +97,9 @@ assert {{$ --attribute --ne:active}} from {class} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --ne:active}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --attribute --ne:btn-default btn}}",
+    ElementToActOn = "p:nth-child(3) > a",
+    Locator = LocatorType.CssSelector,
     ElementAttributeToActOn = "class"
 };
 ```
@@ -97,8 +108,9 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --ne:active}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument" = "{{$ --attribute --ne:btn-default btn}}",
+    "elementToActOn": "p:nth-child(3) > a",
+    "locator": "CssSelector",
     "elementAttributeToActOn": "class"
 }
 ```
@@ -107,8 +119,9 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --attribute --ne:active}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --attribute --ne:btn-default btn}}",
+    elementToActOn: "p:nth-child(3) > a",
+    locator: "CssSelector",
     elementAttributeToActOn: "class"
 };
 ```
@@ -117,29 +130,31 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --attribute --ne:active}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --attribute --ne:btn-default btn}}")
+        .setElementToActOn("p:nth-child(3) > a")
+        .setLocator("CssSelector")
         .setElementAttributeToActOn("class");
 ```
 
 ***
 
 ### _Example no. 3_
-Assert that ```[class]``` attribute of an element _**match**_ ```[^active$]```.
+Assert that ```[class]``` attribute of an element _**match**_ ```[^btn btn-default$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --match:^active$}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --match:^btn btn-default$}}",
+    "elementToActOn": "See the tutorial »",
+    "locator": "LinkText",
     "elementAttributeToActOn": "class"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --match:^active$}} from {class} on {//form/div[6]/input}
+assert {{$ --attribute --match:^btn btn-default$}} from {class} on {See the tutorial »} using {link text}
 ```
 
 #### _CSharp_
@@ -147,8 +162,9 @@ assert {{$ --attribute --match:^active$}} from {class} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --match:^active$}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --attribute --match:^btn btn-default$}}",
+    ElementToActOn = "See the tutorial »",
+    Locator = LocatorType.LinkText,
     ElementAttributeToActOn = "class"
 };
 ```
@@ -157,8 +173,9 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --match:^active$}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --match:^btn btn-default$}}",
+    "elementToActOn": "See the tutorial »",
+    "locator": "LinkText",
     "elementAttributeToActOn": "class"
 }
 ```
@@ -167,8 +184,9 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --attribute --match:^active$}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --attribute --match:^btn btn-default$}}",
+    elementToActOn: "See the tutorial »",
+    locator: "LinkText",
     elementAttributeToActOn: "class"
 };
 ```
@@ -177,29 +195,31 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --attribute --match:^active$}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --attribute --match:^btn btn-default$}}")
+        .setElementToActOn("See the tutorial »")
+        .setLocator("LinkText")
         .setElementAttributeToActOn("class");
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[class]``` attribute of an element _**not match**_ ```[^active$]```.
+Assert that ```[class]``` attribute of an element _**not match**_ ```[^btn-default btn$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --not_match:^active$}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
+    "elementToActOn": "See the tutorial »",
+    "locator": "LinkText",
     "elementAttributeToActOn": "class"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --not_match:^active$}} from {class} on {//form/div[6]/input}
+assert {{$ --attribute --not_match:^btn-default btn$}} from {class} on {See the tutorial »} using {link text}
 ```
 
 #### _CSharp_
@@ -207,8 +227,9 @@ assert {{$ --attribute --not_match:^active$}} from {class} on {//form/div[6]/inp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --not_match:^active$}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --attribute --not_match:^btn-default btn$}}",
+    ElementToActOn = "See the tutorial »",
+    Locator = LocatorType.LinkText,
     ElementAttributeToActOn = "class"
 };
 ```
@@ -217,8 +238,9 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --attribute --not_match:^active$}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
+    "elementToActOn": "See the tutorial »",
+    "locator": "LinkText",
     "elementAttributeToActOn": "class"
 }
 ```
@@ -227,8 +249,9 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --attribute --not_match:^active$}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --attribute --not_match:^btn-default btn$}}",
+    elementToActOn: "See the tutorial »",
+    locator: "LinkText",
     elementAttributeToActOn: "class"
 };
 ```
@@ -237,29 +260,31 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --attribute --not_match:^active$}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --attribute --not_match:^btn-default btn$}}")
+        .setElementToActOn("See the tutorial »")
+        .setLocator("LinkText")
         .setElementAttributeToActOn("class");
 ```
 
 ***
 
 ### _Example no. 5_
-Assert that ```[id]``` attribute of an element is _**greater than**_ ```[1]```.
+Assert that ```[number]``` attribute of an element is _**greater than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --gt:1}} from {id} on {//form/div[6]/input}
+assert {{$ --attribute --gt:1}} from {number} on {#attribute_div} using {css selector}
 ```
 
 #### _CSharp_
@@ -268,8 +293,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --gt:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    ElementAttributeToActOn = "id"
+    ElementToActOn = "#attribute_div",
+    Locator = LocatorType.CssSelector,
+    ElementAttributeToActOn = "number"
 };
 ```
 
@@ -278,8 +304,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
@@ -288,8 +315,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --gt:1}}",
-    elementToActOn: "//form/div[6]/input",
-    elementAttributeToActOn: "id"
+    elementToActOn: "#attribute_div",
+    locator: "CssSelector",
+    elementAttributeToActOn: "number"
 };
 ```
 
@@ -298,28 +326,30 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --gt:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setElementAttributeToActOn("id");
+        .setElementToActOn("#attribute_div")
+        .setLocator("CssSelector")
+        .setElementAttributeToActOn("number");
 ```
 
 ***
 
 ### _Example no. 6_
-Assert that ```[id]``` attribute of an element is _**lower than**_ ```[1]```.
+Assert that ```[number]``` attribute of an element is _**lower than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --lt:1}} from {id} on {//form/div[6]/input}
+assert {{$ --attribute --lt:1}} from {number} on {#attribute_div} using {css selector}
 ```
 
 #### _CSharp_
@@ -328,8 +358,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --lt:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    ElementAttributeToActOn = "id"
+    ElementToActOn = "#attribute_div",
+    Locator = LocatorType.CssSelector,
+    ElementAttributeToActOn = "number"
 };
 ```
 
@@ -338,8 +369,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
@@ -348,8 +380,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --lt:1}}",
-    elementToActOn: "//form/div[6]/input",
-    elementAttributeToActOn: "id"
+    elementToActOn: "#attribute_div",
+    locator: "CssSelector",
+    elementAttributeToActOn: "number"
 };
 ```
 
@@ -358,28 +391,30 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --lt:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setElementAttributeToActOn("id");
+        .setElementToActOn("#attribute_div")
+        .setLocator("CssSelector")
+        .setElementAttributeToActOn("number");
 ```
 
 ***
 
 ### _Example no. 7_
-Assert that ```[id]``` attribute of an element is _**greater or equal**_ ```[1]```.
+Assert that ```[number]``` attribute of an element is _**greater or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --ge:1}} from {id} on {//form/div[6]/input}
+assert {{$ --attribute --ge:1}} from {number} on {#attribute_div} using {css selector}
 ```
 
 #### _CSharp_
@@ -388,8 +423,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --ge:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    ElementAttributeToActOn = "id"
+    ElementToActOn = "#attribute_div",
+    Locator = LocatorType.CssSelector,
+    ElementAttributeToActOn = "number"
 };
 ```
 
@@ -398,8 +434,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
@@ -408,8 +445,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --ge:1}}",
-    elementToActOn: "//form/div[6]/input",
-    elementAttributeToActOn: "id"
+    elementToActOn: "#attribute_div",
+    locator: "CssSelector",
+    elementAttributeToActOn: "number"
 };
 ```
 
@@ -418,28 +456,30 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --ge:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setElementAttributeToActOn("id");
+        .setElementToActOn("#attribute_div")
+        .setLocator("CssSelector")
+        .setElementAttributeToActOn("number");
 ```
 
 ***
 
 ### _Example no. 8_
-Assert that ```[id]``` attribute of an element is _**lower or equal**_ ```[1]```.
+Assert that ```[number]``` attribute of an element is _**lower or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --attribute --le:1}} from {id} on {//form/div[6]/input}
+assert {{$ --attribute --le:1}} from {number} on {#attribute_div} using {css selector}
 ```
 
 #### _CSharp_
@@ -448,8 +488,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --attribute --le:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    ElementAttributeToActOn = "id"
+    ElementToActOn = "#attribute_div",
+    Locator = LocatorType.CssSelector,
+    ElementAttributeToActOn = "number"
 };
 ```
 
@@ -458,8 +499,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "elementAttributeToActOn": "id"
+    "elementToActOn": "#attribute_div",
+    "locator": "CssSelector",
+    "elementAttributeToActOn": "number"
 }
 ```
 
@@ -468,8 +510,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --le:1}}",
-    elementToActOn: "//form/div[6]/input",
-    elementAttributeToActOn: "id"
+    elementToActOn: "#attribute_div",
+    locator: "CssSelector",
+    elementAttributeToActOn: "number"
 };
 ```
 
@@ -478,8 +521,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --le:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setElementAttributeToActOn("id");
+        .setElementToActOn("#attribute_div")
+        .setLocator("CssSelector")
+        .setElementAttributeToActOn("number");
 ```
 
 ## Examples: _count_
