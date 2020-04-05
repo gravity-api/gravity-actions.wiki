@@ -159,7 +159,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 4_
-Assert that ```IWebDriver.FullName``` _**not match***_ ```ChromeDriver```.
+Assert that ```IWebDriver.FullName``` _**not match**_ ```ChromeDriver```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -208,20 +208,24 @@ ActionRule actionRule = new ActionRule()
 
 ## Examples: _enabled_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[enabled]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_enabled">``` element is ```[enabled]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --enabled}} on {{//form/div[6]/input}}
+assert {{$ --enabled}} on {{input_enabled}} using {id}
 ```
 
 #### _CSharp_
@@ -230,7 +234,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --enabled}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "input_enabled",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -239,7 +244,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
@@ -248,7 +254,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --enabled}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "input_enabled",
+    locator: "Id"
 };
 ```
 
@@ -257,7 +264,8 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --enabled}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("input_enabled")
+        .setLocator("Id");
 ```
 
 ## Examples: _exists_
