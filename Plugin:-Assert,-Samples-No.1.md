@@ -32,7 +32,7 @@ assert {{$ --attribute --eq:btn btn-default}} from {class} on {ul > li:nth-child
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --eq:nav-link text-dark}}",
+    Argument = "{{$ --attribute --eq:nav-link text-dark}}",
     ElementToActOn = "ul > li:nth-child(1) > a",
     Locator: LocatorType.CssSelector,
     ElementAttributeToActOn = "class"
@@ -292,7 +292,7 @@ assert {{$ --attribute --gt:1}} from {number} on {#attribute_div} using {css sel
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --gt:1}}",
+    Argument = "{{$ --attribute --gt:1}}",
     ElementToActOn = "#attribute_div",
     Locator = LocatorType.CssSelector,
     ElementAttributeToActOn = "number"
@@ -357,7 +357,7 @@ assert {{$ --attribute --lt:1}} from {number} on {#attribute_div} using {css sel
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --lt:1}}",
+    Argument = "{{$ --attribute --lt:1}}",
     ElementToActOn = "#attribute_div",
     Locator = LocatorType.CssSelector,
     ElementAttributeToActOn = "number"
@@ -422,7 +422,7 @@ assert {{$ --attribute --ge:1}} from {number} on {#attribute_div} using {css sel
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --ge:1}}",
+    Argument = "{{$ --attribute --ge:1}}",
     ElementToActOn = "#attribute_div",
     Locator = LocatorType.CssSelector,
     ElementAttributeToActOn = "number"
@@ -487,7 +487,7 @@ assert {{$ --attribute --le:1}} from {number} on {#attribute_div} using {css sel
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --attribute --le:1}}",
+    Argument = "{{$ --attribute --le:1}}",
     ElementToActOn = "#attribute_div",
     Locator = LocatorType.CssSelector,
     ElementAttributeToActOn = "number"
@@ -549,7 +549,7 @@ assert {{$ --count --eq:0}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --eq:0}}",
+    Argument = "{{$ --count --eq:0}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -604,7 +604,7 @@ assert {{$ --count --ne:0}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --ne:0}}",
+    Argument = "{{$ --count --ne:0}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -659,7 +659,7 @@ assert {{$ --count --match:1\d+}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --match:1\\d+}}",
+    Argument = "{{$ --count --match:1\\d+}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -714,7 +714,7 @@ assert {{$ --count --not_match:1\d+}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --not_match:1\\d+}}",
+    Argument = "{{$ --count --not_match:1\\d+}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -769,7 +769,7 @@ assert {{$ --count --gt:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --gt:1}}",
+    Argument = "{{$ --count --gt:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -824,7 +824,7 @@ assert {{$ --count --lt:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --lt:1}}",
+    Argument = "{{$ --count --lt:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -879,7 +879,7 @@ assert {{$ --count --ge:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --ge:1}}",
+    Argument = "{{$ --count --ge:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -934,7 +934,7 @@ assert {{$ --count --le:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --count --le:1}}",
+    Argument = "{{$ --count --le:1}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -988,7 +988,7 @@ assert {{$ --disabled}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --disabled}}",
+    Argument = "{{$ --disabled}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
