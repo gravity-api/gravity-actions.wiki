@@ -6,19 +6,22 @@
 
 ## Examples: _driver_
 ### _Example no. 1_
-Assert that ```[IWebDriver.FullName]``` _**equals**_ ```[OpenQA.Selenium.Chrome.ChromeDriver]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/
+
+Assert that ```IWebDriver.FullName``` _**equals**_ ```OpenQA.Selenium.Remote.RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}
+assert {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
 ```
 
 #### _CSharp_
@@ -26,7 +29,7 @@ assert {{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
 
@@ -34,7 +37,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
 
@@ -42,7 +45,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}"
+    argument: "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
 
@@ -50,13 +53,13 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}");
+        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[IWebDriver.FullName]``` _**not equals**_ ```[OpenQA.Selenium.Chrome.ChromeDriver]```.
+Assert that ```IWebDriver.FullName``` _**not equals**_ ```OpenQA.Selenium.Chrome.ChromeDriver```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -106,19 +109,19 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 3_
-Assert that ```[IWebDriver.FullName]``` _**match**_ ```[ChromeDriver]```.
+Assert that ```IWebDriver.FullName``` _**match**_ ```RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --driver --match:ChromeDriver}}"
+    "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --driver --match:ChromeDriver}}
+assert {{$ --driver --match:RemoteWebDriver}}
 ```
 
 #### _CSharp_
@@ -126,7 +129,7 @@ assert {{$ --driver --match:ChromeDriver}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --match:ChromeDriver}}"
+    Argument = "argument": "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
 
@@ -134,7 +137,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --driver --match:ChromeDriver}}"
+    "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
 
@@ -142,7 +145,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --driver --match:ChromeDriver}}"
+    argument: "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
 
@@ -150,13 +153,13 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --driver --ChromeDriver}}")
+        .setArgument("{{$ --driver --RemoteWebDriver}}")
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[IWebDriver.FullName]``` _**not match***_ ```[ChromeDriver]```.
+Assert that ```IWebDriver.FullName``` _**not match***_ ```ChromeDriver```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -201,206 +204,6 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --driver --not_match:ChromeDriver}}");
-```
-
-***
-
-### _Example no. 5_
-Assert that ```[IWebDriver.FullName]``` is _**greater than**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Assert",
-    "argument": "{{$ --driver --gt:1}}"
-}
-```
-
-#### _Rhino Literal_
-```
-assert {{$ --driver --gt:1}}
-```
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --gt:1}}"
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Assert",
-    "argument": "{{$ --driver --gt:1}}"
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Assert",
-    argument: "{{$ --driver --gt:1}}"
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
-        .setArgument("{{$ --driver --gt:1}}");
-```
-
-***
-
-### _Example no. 6_
-Assert that ```[IWebDriver.FullName]``` is _**lower than**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Assert",
-    "argument": "{{$ --driver --lt:1}}"
-}
-```
-
-#### _Rhino Literal_
-```
-assert {{$ --driver --lt:1}}
-```
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --lt:1}}"
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Assert",
-    "argument": "{{$ --driver --lt:1}}"
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Assert",
-    argument: "{{$ --driver --lt:1}}"
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
-        .setArgument("{{$ --driver --lt:1}}");
-```
-
-***
-
-### _Example no. 7_
-Assert that ```[IWebDriver.FullName]``` is _**greater or equal**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Assert",
-    "argument": "{{$ --driver --ge:1}}"
-}
-```
-
-#### _Rhino Literal_
-```
-assert {{$ --driver --ge:1}}
-```
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --ge:1}}"
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Assert",
-    "argument": "{{$ --driver --ge:1}}"
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Assert",
-    argument: "{{$ --driver --ge:1}}"
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
-        .setArgument("{{$ --driver --ge:1}}");
-```
-
-***
-
-### _Example no. 8_
-Assert that ```[IWebDriver.FullName]``` is _**lower or equal**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Assert",
-    "argument": "{{$ --driver --le:1}}"
-}
-```
-
-#### _Rhino Literal_
-```
-assert {{$ --driver --le:1}}
-```
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --driver --le:1}}"
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Assert",
-    "argument": "{{$ --driver --le:1}}"
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Assert",
-    argument: "{{$ --driver --le:1}}"
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
-        .setArgument("{{$ --driver --le:1}}");
 ```
 
 ## Examples: _enabled_
