@@ -9,7 +9,7 @@ Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
 ### _Example no. 1_
-Assert that ```[class]``` attribute of an element _**equals**_ ```[nav-link text-dark]```.
+Assert that ```class``` attribute of an element _**equals**_ ```nav-link text-dark```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -74,7 +74,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 2_
-Assert that ```[class]``` attribute of an element _**not equals**_ ```[btn-default btn]```.
+Assert that ```class``` attribute of an element _**not equals**_ ```btn-default btn```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -139,7 +139,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 3_
-Assert that ```[class]``` attribute of an element _**match**_ ```[^btn btn-default$]```.
+Assert that ```class``` attribute of an element _**match**_ ```^btn btn-default$```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -204,7 +204,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 4_
-Assert that ```[class]``` attribute of an element _**not match**_ ```[^btn-default btn$]```.
+Assert that ```class``` attribute of an element _**not match**_ ```^btn-default btn$```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -269,7 +269,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 5_
-Assert that ```[number]``` attribute of an element is _**greater than**_ ```[1]```.
+Assert that ```number``` attribute of an element is _**greater than**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -334,7 +334,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 6_
-Assert that ```[number]``` attribute of an element is _**lower than**_ ```[1]```.
+Assert that ```number``` attribute of an element is _**lower than**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -399,7 +399,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 7_
-Assert that ```[number]``` attribute of an element is _**greater or equal**_ ```[1]```.
+Assert that ```number``` attribute of an element is _**greater or equal**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -464,7 +464,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 8_
-Assert that ```[number]``` attribute of an element is _**lower or equal**_ ```[1]```.
+Assert that ```number``` attribute of an element is _**lower or equal**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -528,20 +528,23 @@ ActionRule actionRule = new ActionRule()
 
 ## Examples: _count_
 ### _Example no. 1_
-Assert that ```[//form/div[6]/input]``` elements count _**equals**_ ``[0]``.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course
+
+Assert that ```//tbody/tr``` elements count _**equals**_ ```7```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --eq:0}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --eq:7}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --eq:0}} on {//form/div[6]/input}
+assert {{$ --count --eq:7}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -549,8 +552,8 @@ assert {{$ --count --eq:0}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --eq:0}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --eq:7}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -558,8 +561,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --eq:0}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --eq:7}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -567,8 +570,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --eq:0}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --eq:7}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -576,27 +579,27 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --eq:0}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --eq:7}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[//form/div[6]/input]``` elements count _**not equals**_ ```[0]```.
+Assert that ```//tbody/tr``` elements count _**not equals**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --ne:0}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --ne:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --ne:0}} on {//form/div[6]/input}
+assert {{$ --count --ne:10}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -604,8 +607,8 @@ assert {{$ --count --ne:0}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --ne:0}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --ne:10}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -613,8 +616,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --ne:0}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --ne:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -622,8 +625,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --ne:0}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --ne:10}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -631,27 +634,27 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --ne:0}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --ne:10}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 3_
-Assert that ```[//form/div[6]/input]``` elements count _**match**_ ```[1\\d+]```.
+Assert that ```//tbody/tr``` elements count _**match**_ ```^\d{1}$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --match:1\\d+}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --match:^\\d{1}$}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --match:1\d+}} on {//form/div[6]/input}
+assert {{$ --count --match:^\d{1}$}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -659,8 +662,8 @@ assert {{$ --count --match:1\d+}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --match:1\\d+}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --match:^\\d{1}$}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -668,8 +671,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --match:1\\d+}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --match:^\\d{1}$}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -677,8 +680,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --match:1\\d+}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --match:^\\d{1}$}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -686,27 +689,27 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --match:1\\d+}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --match:^\\d{1}$}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[//form/div[6]/input]``` elements count _**not match**_ ```[1\\d+]```.
+Assert that ```//tbody/tr``` elements count _**not match**_ ```^1\d+$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --not_match:1\\d+}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --not_match:^1\\d+$}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --not_match:1\d+}} on {//form/div[6]/input}
+assert {{$ --count --not_match:^1\d+$}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -714,8 +717,8 @@ assert {{$ --count --not_match:1\d+}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --not_match:1\\d+}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --not_match:^1\\d+$}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -723,8 +726,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --not_match:1\\d+}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --not_match:^1\\d+$}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -732,8 +735,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --not_match:1\\d+}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --not_match:^1\\d+$}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -741,27 +744,27 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --not_match:1\\d+}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --not_match:^1\\d+$}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 5_
-Assert that ```[//form/div[6]/input]``` elements count is _**greater than**_ ```[1]```.
+Assert that ```//tbody/tr``` elements count is _**greater than**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --gt:1}} on {//form/div[6]/input}
+assert {{$ --count --gt:1}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -770,7 +773,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --gt:1}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -779,7 +782,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -788,7 +791,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --gt:1}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -797,26 +800,26 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --gt:1}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 6_
-Assert that ```[//form/div[6]/input]``` elements count is _**lower than**_ ```[1]```.
+Assert that ```//tbody/tr``` elements count is _**lower than**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --lt:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --lt:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --lt:1}} on {//form/div[6]/input}
+assert {{$ --count --lt:10}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -824,8 +827,8 @@ assert {{$ --count --lt:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --lt:1}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --lt:10}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -833,8 +836,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --lt:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --lt:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -842,8 +845,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --lt:1}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --lt:10}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -851,27 +854,27 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --lt:1}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --lt:10}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 7_
-Assert that ```[//form/div[6]/input]``` elements count is _**greater or equal**_ ```[1]```.
+Assert that ```//tbody/tr``` elements count is _**greater or equal**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --ge:1}} on {//form/div[6]/input}
+assert {{$ --count --ge:1}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -880,7 +883,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --ge:1}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -889,7 +892,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -898,7 +901,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --ge:1}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -907,26 +910,26 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --ge:1}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("//tbody/tr");
 ```
 
 ***
 
 ### _Example no. 8_
-Assert that ```[//form/div[6]/input]``` elements count is _**lower or equal**_ ```[1]```.
+Assert that ```//tbody/tr``` elements count is _**lower or equal**_ ```[10]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --count --le:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --le:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --count --le:1}} on {//form/div[6]/input}
+assert {{$ --count --le:1}} on {//tbody/tr}
 ```
 
 #### _CSharp_
@@ -934,8 +937,8 @@ assert {{$ --count --le:1}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --count --le:1}}",
-    ElementToActOn = "//form/div[6]/input"
+    Argument = "{{$ --count --le:10}}",
+    ElementToActOn = "//tbody/tr"
 };
 ```
 
@@ -943,8 +946,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --count --le:1}}",
-    "elementToActOn": "//form/div[6]/input"
+    "argument": "{{$ --count --le:10}}",
+    "elementToActOn": "//tbody/tr"
 }
 ```
 
@@ -952,8 +955,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --count --le:1}}",
-    elementToActOn: "//form/div[6]/input"
+    argument: "{{$ --count --le:10}}",
+    elementToActOn: "//tbody/tr"
 };
 ```
 
@@ -961,26 +964,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --count --le:1}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setArgument("{{$ --count --le:10}}")
+        .setElementToActOn("//tbody/tr");
 ```
 
 ## Examples: _disabled_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[disabled]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_disabled">``` element is ```disabled```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_disabled",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --disabled}} on {//form/div[6]/input}
+assert {{$ --disabled}} on {input_disabled} using {id}
 ```
 
 #### _CSharp_
@@ -989,7 +996,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --disabled}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "input_disabled",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -998,7 +1006,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_disabled",
+    "locator": "Id"
 }
 ```
 
@@ -1007,7 +1016,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --disabled}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "input_disabled",
+    locator: "Id"
 };
 ```
 
@@ -1016,5 +1026,6 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --disabled}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("input_disabled")
+        .setLocator("Id")
 ```
