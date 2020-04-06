@@ -270,20 +270,24 @@ ActionRule actionRule = new ActionRule()
 
 ## Examples: _exists_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[exists]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_enabled">``` element is ```[exists]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --exists}} on {{//form/div[6]/input}}
+assert {{$ --exists}} on {{input_enabled}} using {id}
 ```
 
 #### _CSharp_
@@ -292,7 +296,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --exists}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "input_enabled",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -301,7 +306,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
@@ -310,7 +316,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --exists}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "input_enabled",
+    locator: "Id"
 };
 ```
 
@@ -319,25 +326,30 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --exists}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("input_enabled")
+        .setLocator("Id");
 ```
 
 ## Examples: _hidden_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[hidden]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_hidden">``` element is ```[hidden]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --hidden}} on {{//form/div[6]/input}}
+assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```
 
 #### _CSharp_
@@ -346,7 +358,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --hidden}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "input_hidden",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -355,7 +368,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
 }
 ```
 
@@ -364,7 +378,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --hidden}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "input_hidden",
+    locator: "Id"
 };
 ```
 
@@ -373,25 +388,30 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --hidden}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("input_hidden")
+        .setLocator("Id");
 ```
 
 ## Examples: _not_exists_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[not_exists]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="no_element">``` element is ```[not_exists]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "no_element",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --not_exists}} on {{//form/div[6]/input}}
+assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```
 
 #### _CSharp_
@@ -400,7 +420,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --not_exists}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "no_element",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -409,7 +430,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "no_element",
+    "locator": "Id"
 }
 ```
 
@@ -418,7 +440,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --not_exists}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "no_element",
+    locator: "Id"
 };
 ```
 
@@ -427,5 +450,6 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --not_exists}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("no_element")
+        .setLocator("Id");
 ```
