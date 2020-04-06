@@ -225,7 +225,7 @@ Assert that ```<input id="input_enabled">``` element is ```[enabled]```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --enabled}} on {{input_enabled}} using {id}
+assert {{$ --enabled}} on {input_enabled} using {id}
 ```
 
 #### _CSharp_
@@ -287,7 +287,7 @@ Assert that ```<input id="input_enabled">``` element is ```[exists]```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --exists}} on {{input_enabled}} using {id}
+assert {{$ --exists}} on {input_enabled} using {id}
 ```
 
 #### _CSharp_
@@ -349,7 +349,7 @@ Assert that ```<input id="input_hidden">``` element is ```[hidden]```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --hidden}} on {{input_hidden}} using {id}
+assert {{$ --hidden}} on {input_hidden} using {id}
 ```
 
 #### _CSharp_
