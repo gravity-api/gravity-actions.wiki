@@ -10,3687 +10,1868 @@
 
 ## Examples: _selected_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[selected]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_selected">``` element is ```[selected]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --selected}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "input_selected",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --selected}} on {input_selected} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --selected}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ElementToActOn = "input_selected",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --selected}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "input_selected",
+    "locator": "Id"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --selected}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    elementToActOn: "input_selected",
+    locator: "Id"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --not_exists}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --selected}}")
+        .setElementToActOn("input_selected")
+        .setLocator("Id");
 ```
+
 ## Examples: _stale_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[stale]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<div id="for_stale_element">``` element is ```[stale]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --stale}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "for_stale_element",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --selected}} on {input_selected} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --stale}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ElementToActOn = "for_stale_element",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --stale}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "for_stale_element",
+    "locator": "Id"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --stale}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    elementToActOn: "for_stale_element",
+    locator: "Id"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --stale}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setElementToActOn("for_stale_element")
+        .setLocator("Id");
 ```
 
 ## Examples: _text_
 ### _Example no. 1_
-Executes nested actions if ```[//form/div[6]]``` inner text _**equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```text for testing``` inner text _**equals**_ ```Foo Bar```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --eq:active}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --eq:Foo Bar}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --eq:Foo Bar}} on {text for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --eq:active}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --eq:Foo Bar}}",
+    ElementToActOn = "text for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --eq:active}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --eq:Foo Bar}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --eq:active}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --eq:Foo Bar}}",
+    elementToActOn: "text for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --eq:active}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --eq:Foo Bar}}")
+        .setElementToActOn("text for testing")
+        .setLocator("Name")
 ```
 
 ***
 
 ### _Example no. 2_
-Executes nested actions if ```[//form/div[6]]``` inner text _**not equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```text for testing``` inner text _**not equals**_ ```Bar Foo```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --ne:active}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --ne:Bar Foo}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --ne:Bar Foo}} on {text for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --ne:active}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --ne:Bar Foo}}",
+    ElementToActOn = "text for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --ne:active}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --ne:Bar Foo}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --ne:active}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --ne:Bar Foo}}",
+    elementToActOn: "text for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --ne:active}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --ne:Bar Foo}}")
+        .setElementToActOn("text for testing")
+        .setLocator("Name")
 ```
 
 ***
 
 ### _Example no. 3_
-Executes nested actions if ```[//form/div[6]]``` inner text _**matches**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```text for testing``` inner text _**matches**_ ```^Foo Bar$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --match:^active$}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --match:^Foo Bar$}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --match:^Foo Bar$}} on {text for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --match:^active$}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --match:^Foo Bar$}}",
+    ElementToActOn = "text for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --match:^active$}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --match:^Foo Bar$}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --match:^active$}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --match:^Foo Bar$}}",
+    elementToActOn: "text for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --match:^active$}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --match:^Foo Bar$}}")
+        .setElementToActOn("text for testing")
+        .setLocator("Name")
 ```
 
 ***
 
 ### _Example no. 4_
-Executes nested actions if ```[//form/div[6]]``` inner text _**not match**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```text for testing``` inner text _**not match**_ ```^Bar Foo$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --not_match:^active$}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --not_match:^Bar Foo$}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --not_match:^Bar Foo$}} on {text for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --not_match:^active$}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --not_match:^Bar Foo$}}",
+    ElementToActOn = "text for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --not_match:^active$}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --not_match:^Bar Foo$}}",
+    "elementToActOn": "text for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --not_match:^active$}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --not_match:^Bar Foo$}}",
+    elementToActOn: "text for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --not_match:^active$}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --not_match:^Bar Foo$}}")
+        .setElementToActOn("text for testing")
+        .setLocator("Name")
 ```
 
 ***
 
 ### _Example no. 5_
-Executes nested actions if ```[//form/div[6]]``` inner text is _**greater than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```number for testing``` inner text is _**greater than**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --text --gt:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --gt:1}} on {number for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --text --gt:1}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ElementToActOn = "number for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --text --gt:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --text --gt:1}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    elementToActOn: "number for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --text --gt:1}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setElementToActOn("number for testing")
+        .setLocator("Name");
 ```
 
 ***
 
 ### _Example no. 6_
-Executes nested actions if ```[//form/div[6]]``` inner text is _**lower than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```number for testing``` inner text is _**lower than**_ ```[100]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --lt:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --lt:100}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --lt:100}} on {number for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --lt:1}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --lt:100}}",
+    ElementToActOn = "number for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --lt:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --lt:100}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --lt:1}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --lt:100}}",
+    elementToActOn: "number for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --lt:1}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --lt:100}}")
+        .setElementToActOn("number for testing")
+        .setLocator("Name");
 ```
 
 ***
 
 ### _Example no. 7_
-Executes nested actions if ```[//form/div[6]]``` inner text is _**greater or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```number for testing``` inner text is _**greater or equal**_ ```[10]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --ge:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --ge:10}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --ge:10}} on {number for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --ge:1}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --ge:10}}",
+    ElementToActOn = "number for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --ge:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --ge:10}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --ge:1}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --ge:10}}",
+    elementToActOn: "number for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --ge:1}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --ge:10}}")
+        .setElementToActOn("number for testing")
+        .setLocator("Name");
 ```
 
 ***
 
 ### _Example no. 8_
-Executes nested actions if ```[//form/div[6]]``` inner text is _**lower or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```number for testing``` inner text is _**lower or equal**_ ```[10]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --text --le:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --le:10}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --text --ge:10}} on {number for testing} using {name}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --text --le:1}}",
-    ElementToActOn = "//form/div[6]",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --text --le:10}}",
+    ElementToActOn = "number for testing",
+    Locator = LocatorType.Name
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --text --le:1}}",
-    "elementToActOn": "//form/div[6]",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --text --le:10}}",
+    "elementToActOn": "number for testing",
+    "locator": "Name"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --text --le:1}}",
-    elementToActOn: "//form/div[6]",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --text --le:10}}",
+    elementToActOn: "number for testing",
+    locator: "Name"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --text --le:1}}")
-        .setElementToActOn("//form/div[6]")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --text --le:10}}")
+        .setElementToActOn("number for testing")
+        .setLocator("Name");
 ```
 
 ## Examples: _title_
 ### _Example no. 1_
-Executes nested actions if ```[IWebDriver.Title]``` _**equals**_ ```[active]```.
+Assert that ```[IWebDriver.Title]``` _**equals**_ ```[active]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --eq:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --eq:active}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --eq:active}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --eq:active}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --eq:active}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --eq:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --eq:active}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --eq:active}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --eq:active}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --eq:active}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --eq:active}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Executes nested actions if ```[IWebDriver.Title]``` _**not equals**_ ```[active]```.
+Assert that ```[IWebDriver.Title]``` _**not equals**_ ```[active]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --ne:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --ne:active}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --ne:active}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --ne:active}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --ne:active}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --ne:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --ne:active}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --ne:active}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --ne:active}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --ne:active}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --ne:active}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Executes nested actions if ```[IWebDriver.Title]``` _**matches**_ ```[^active$]```.
+Assert that ```[IWebDriver.Title]``` _**matches**_ ```[^active$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --match:^active$}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --match:^active$}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --match:^active$}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --match:^active$}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --match:^active$}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --match:^active$}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --match:^active$}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --match:^active$}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --match:^active$}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Executes nested actions if ```[IWebDriver.Title]``` _**not match**_ ```[^active$]```.
+Assert that ```[IWebDriver.Title]``` _**not match**_ ```[^active$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --not_match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --not_match:^active$}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --not_match:^active$}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --not_match:^active$}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --not_match:^active$}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --not_match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --not_match:^active$}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --not_match:^active$}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --not_match:^active$}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --not_match:^active$}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --not_match:^active$}}");
 ```
 
 ***
 
 ### _Example no. 5_
-Executes nested actions if ```[IWebDriver.Title]``` is _***greater than**_ ```[1]```.
+Assert that ```[IWebDriver.Title]``` is _***greater than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --gt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --gt:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --gt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --gt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --gt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --gt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --gt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --gt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --gt:1}}");
 ```
 
 ***
 
 ### _Example no. 6_
-Executes nested actions if ```[IWebDriver.Title]``` is _**lower than**_ ```[1]```.
+Assert that ```[IWebDriver.Title]``` is _**lower than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --lt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --lt:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --lt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --lt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --lt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --lt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --lt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --lt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --lt:1}}");
 ```
 
 ***
 
 ### _Example no. 7_
-Executes nested actions if ```[IWebDriver.Title]``` is _**greater or equal**_ ```[1]```.
+Assert that ```[IWebDriver.Title]``` is _**greater or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --ge:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --ge:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --ge:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --ge:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --ge:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --ge:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --ge:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --ge:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --ge:1}}");
 ```
 
 ***
 
 ### _Example no. 8_
-Executes nested actions if ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
+Assert that ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --title --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --le:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --title --le:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --title --le:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --title --le:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --title --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --title --le:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --title --le:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --title --le:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --title --le:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --title --le:1}}");
 ```
 
 ## Examples: _url_
 ### _Example no. 1_
-Executes nested actions if ```[IWebDriver.Url]``` _**equals**_ ```[active]```.
+Assert that ```[IWebDriver.Url]``` _**equals**_ ```[active]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --eq:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --eq:active}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --eq:active}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --eq:active}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --eq:active}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --eq:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --eq:active}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --eq:active}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --eq:active}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --eq:active}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --eq:active}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Executes nested actions if ```[IWebDriver.Url]``` _**not equals**_ ```[active]```.
+Assert that ```[IWebDriver.Url]``` _**not equals**_ ```[active]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --ne:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --ne:active}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --ne:active}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --ne:active}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --ne:active}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --ne:active}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --ne:active}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --ne:active}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --ne:active}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --ne:active}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --ne:active}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Executes nested actions if ```[IWebDriver.Url]``` _**matches**_ ```[^active$]```.
+Assert that ```[IWebDriver.Url]``` _**matches**_ ```[^active$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --match:^active$}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --match:^active$}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --match:^active$}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --match:^active$}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --match:^active$}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --match:^active$}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --match:^active$}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --match:^active$}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --match:^active$}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Executes nested actions if ```[IWebDriver.Url]``` _**not match**_ ```[^active$]```.
+Assert that ```[IWebDriver.Url]``` _**not match**_ ```[^active$]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --not_match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --not_match:^active$}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --not_match:^active$}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --not_match:^active$}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --not_match:^active$}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --not_match:^active$}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --not_match:^active$}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --not_match:^active$}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --not_match:^active$}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --not_match:^active$}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --not_match:^active$}}");
 ```
 
 ***
 
 ### _Example no. 5_
-Executes nested actions if ```[IWebDriver.Url]``` is _***greater than**_ ```[1]```.
+Assert that ```[IWebDriver.Url]``` is _**greater than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --gt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --gt:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --gt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --gt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --gt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --gt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --gt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --gt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --gt:1}}");
 ```
 
 ***
 
 ### _Example no. 6_
-Executes nested actions if ```[IWebDriver.Url]``` is _**lower than**_ ```[1]```.
+Assert that ```[IWebDriver.Url]``` is _**lower than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --lt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --lt:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --lt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --lt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --lt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --lt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --lt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --lt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --lt:1}}");
 ```
 
 ***
 
 ### _Example no. 7_
-Executes nested actions if ```[IWebDriver.Url]``` is _**greater or equal**_ ```[1]```.
+Assert that ```[IWebDriver.Url]``` is _**greater or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --ge:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --ge:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --ge:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --ge:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --ge:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --ge:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --ge:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --ge:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --ge:1}}");
 ```
 
 ***
 
 ### _Example no. 8_
-Executes nested actions if ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
+Assert that ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --url --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --le:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --url --le:1}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --url --le:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --url --le:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --url --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --url --le:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --url --le:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --url --le:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --url --le:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --url --le:1}}");
 ```
 
 ## Examples: _visible_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[visible]```.
+Assert that ```<input>``` element is ```[visible]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "//form/div[6]/input"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --visible}} on {//form/div[6]/input}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --visible}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ElementToActOn = "//form/div[6]/input"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "elementToActOn": "//form/div[6]/input"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --visible}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    elementToActOn: "//form/div[6]/input"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --visible}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setElementToActOn("//form/div[6]/input");
 ```
 
 ## Examples: _windows_count_
 ### _Example no. 1_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**equals**_ ```[0]```.
+Assert that ```[IWebDriver.WindowHandles]``` count _**equals**_ ```[0]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --eq:0}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --eq:0}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --windows_coutn --eq:0}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --eq:0}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --eq:0}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --eq:0}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --eq:0}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --eq:0}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --eq:0}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --eq:0}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --eq:0}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**not equals**_ ```[0]```.
+Assert that ```[IWebDriver.WindowHandles]``` count _**not equals**_ ```[0]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --ne:0}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --ne:0}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --windows_coutn --ne:0}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --ne:0}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --ne:0}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --ne:0}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --ne:0}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --ne:0}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --ne:0}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --ne:0}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --ne:0}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**matches**_ [1\\d+].
+Assert that ```[IWebDriver.WindowHandles]``` count _**matches**_ [1\\d+].
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --match:1\\d+}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --match:1\\d+}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+assert {{$ --windows_count --match:1\d+}}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --match:1\\d+}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --match:1\\d+}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --match:1\\d+}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --match:1\\d+}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --match:1\\d+}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --match:1\\d+}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --match:1\\d+}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --match:1\\d+}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count _**not match**_ ```[1\\d+]```.
+Assert that ```[IWebDriver.WindowHandles]``` count _**not match**_ ```[1\\d+]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --not_match:1\\d+}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --not_match:1\\d+}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+assert {{$ --windows_count --not_match:1\d+}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --not_match:1\\d+}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --not_match:1\\d+}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --not_match:1\\d+}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --not_match:1\\d+}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --not_match:1\\d+}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --not_match:1\\d+}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --not_match:1\\d+}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --not_match:1\\d+}}");
 ```
 
 ***
 
 ### _Example no. 5_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**greater than**_ [1].
+Assert that ```[IWebDriver.WindowHandles]``` count is _**greater than**_ [1].
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --gt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+assert {{$ --windows_count --gt:1}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --gt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --gt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --gt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --gt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --gt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --gt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --gt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --gt:1}}");
 ```
 
 ***
 
 ### _Example no. 6_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**lower than**_ ```[1]```.
+Assert that ```[IWebDriver.WindowHandles]``` count is _**lower than**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --lt:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+assert {{$ --windows_count --lt:1}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --lt:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --lt:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --lt:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --lt:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --lt:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --lt:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --lt:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --lt:1}}");
 ```
 
 ***
 
 ### _Example no. 7_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**greater or equal**_ ```[1]```.
+Assert that ```[IWebDriver.WindowHandles]``` count is _**greater or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --ge:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+assert {{$ --windows_count --ge:1}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --ge:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --ge:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --ge:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --ge:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --ge:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --ge:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --ge:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --ge:1}}");
 ```
 
 ***
 
 ### _Example no. 8_
-Executes nested actions if ```[IWebDriver.WindowHandles]``` count is _**lower or equal**_ ```[1]```.
+Assert that ```[IWebDriver.WindowHandles]``` count is _**lower or equal**_ ```[1]```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --le:1}}"
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+assert {{$ --windows_count --le:1}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --windows_count --le:1}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --windows_count --le:1}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --windows_count --le:1}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --windows_count --le:1}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --windows_count --le:1}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --windows_count --le:1}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --windows_count --le:1}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+        .setActionType("Assert")
+        .setArgument("{{$ --windows_count --le:1}}");
 ```
