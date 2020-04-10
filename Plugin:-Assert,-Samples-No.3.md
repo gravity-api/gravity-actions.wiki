@@ -705,7 +705,7 @@ Assert that ```IWebDriver.Title``` _**not equals**_ ```Contoso University - UI C
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --ne:active}}
+assert {{$ --title --ne:Contoso University - UI Controls v10}}
 ```
 
 #### _CSharp_
