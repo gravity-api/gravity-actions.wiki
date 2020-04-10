@@ -1521,177 +1521,26 @@ ActionRule actionRule = new ActionRule()
         .setRegularExpression("\\d+");
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Examples: _visible_
 ### _Example no. 1_
-Assert that ```<input>``` element is ```[visible]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```<input id="input_enabled">``` element is ```visible```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --visible}} on {//form/div[6]/input}
+assert {{$ --visible}} on {input_enabled} using {id}
 ```
 
 #### _CSharp_
@@ -1700,7 +1549,8 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --visible}}",
-    ElementToActOn = "//form/div[6]/input"
+    ElementToActOn = "input_enabled",
+    Locator = LocatorType.Id
 };
 ```
 
@@ -1709,7 +1559,8 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "//form/div[6]/input"
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
 }
 ```
 
@@ -1718,7 +1569,8 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --visible}}",
-    elementToActOn: "//form/div[6]/input"
+    elementToActOn: "input_enabled",
+    locator: "Id"
 };
 ```
 
@@ -1727,24 +1579,28 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --visible}}")
-        .setElementToActOn("//form/div[6]/input");
+        .setElementToActOn("input_enabled")
+        .setLocator("Id");
 ```
 
 ## Examples: _windows_count_
 ### _Example no. 1_
-Assert that ```[IWebDriver.WindowHandles]``` count _**equals**_ ```[0]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count _**equals**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --eq:0}}"
+    "argument": "{{$ --windows_count --eq:1}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --windows_coutn --eq:0}}
+assert {{$ --windows_count --eq:1}}
 ```
 
 #### _CSharp_
@@ -1752,7 +1608,7 @@ assert {{$ --windows_coutn --eq:0}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --windows_count --eq:0}}"
+    Argument = "{{$ --windows_count --eq:1}}"
 };
 ```
 
@@ -1760,7 +1616,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --eq:0}}"
+    "argument": "{{$ --windows_count --eq:1}}"
 }
 ```
 
@@ -1768,7 +1624,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --windows_count --eq:0}}"
+    argument: "{{$ --windows_count --eq:1}}"
 };
 ```
 
@@ -1776,13 +1632,16 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --windows_count --eq:0}}");
+        .setArgument("{{$ --windows_count --eq:1}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[IWebDriver.WindowHandles]``` count _**not equals**_ ```[0]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count _**not equals**_ ```0```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -1832,19 +1691,19 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 3_
-Assert that ```[IWebDriver.WindowHandles]``` count _**matches**_ [1\\d+].
+Assert that ```IWebDriver.WindowHandles``` count _**matches**_ ```\d{1}```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --match:1\\d+}}"
+    "argument": "{{$ --windows_count --match:\\d{1}}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --windows_count --match:1\d+}}
+assert {{$ --windows_count --match:\d{1}}}
 ```
 
 #### _CSharp_
@@ -1852,7 +1711,7 @@ assert {{$ --windows_count --match:1\d+}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --windows_count --match:1\\d+}}"
+    Argument = "{{$ --windows_count --match:\\d{1}}}"
 };
 ```
 
@@ -1860,7 +1719,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --match:1\\d+}}"
+    "argument": "{{$ --windows_count --match:\\d{1}}}"
 }
 ```
 
@@ -1868,7 +1727,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --windows_count --match:1\\d+}}"
+    argument: "{{$ --windows_count --match:\\d{1}}}"
 };
 ```
 
@@ -1876,13 +1735,16 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --windows_count --match:1\\d+}}");
+        .setArgument("{{$ --windows_count --match:\\d{1}}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[IWebDriver.WindowHandles]``` count _**not match**_ ```[1\\d+]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count _**not match**_ ```1\\d+```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -1930,25 +1792,25 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 5_
-Assert that ```[IWebDriver.WindowHandles]``` count is _**greater than**_ [1].
+Assert that ```IWebDriver.WindowHandles``` count is _**greater than**_ ```0```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --gt:1}}"
+    "argument": "{{$ --windows_count --gt:0}}"
 }
 ```
 
 #### _Rhino Literal_
-assert {{$ --windows_count --gt:1}}
+assert {{$ --windows_count --gt:0}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --windows_count --gt:1}}"
+    Argument = "{{$ --windows_count --gt:0}}"
 };
 ```
 
@@ -1956,7 +1818,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --gt:1}}"
+    "argument": "{{$ --windows_count --gt:0}}"
 }
 ```
 
@@ -1964,7 +1826,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --windows_count --gt:1}}"
+    argument: "{{$ --windows_count --gt:0}}"
 };
 ```
 
@@ -1972,31 +1834,34 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --windows_count --gt:1}}");
+        .setArgument("{{$ --windows_count --gt:0}}");
 ```
 
 ***
 
 ### _Example no. 6_
-Assert that ```[IWebDriver.WindowHandles]``` count is _**lower than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count is _**lower than**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --lt:1}}"
+    "argument": "{{$ --windows_count --lt:10}}"
 }
 ```
 
 #### _Rhino Literal_
-assert {{$ --windows_count --lt:1}}
+assert {{$ --windows_count --lt:10}}
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "{{$ --windows_count --lt:1}}"
+    Argument = "{{$ --windows_count --lt:10}}"
 };
 ```
 
@@ -2004,7 +1869,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --windows_count --lt:1}}"
+    "argument": "{{$ --windows_count --lt:10}}"
 }
 ```
 
@@ -2012,7 +1877,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --windows_count --lt:1}}"
+    argument: "{{$ --windows_count --lt:10}}"
 };
 ```
 
@@ -2020,13 +1885,16 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --windows_count --lt:1}}");
+        .setArgument("{{$ --windows_count --lt:10}}");
 ```
 
 ***
 
 ### _Example no. 7_
-Assert that ```[IWebDriver.WindowHandles]``` count is _**greater or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count is _**greater or equal**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -2074,7 +1942,10 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 8_
-Assert that ```[IWebDriver.WindowHandles]``` count is _**lower or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.WindowHandles``` count is _**lower or equal**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
