@@ -1148,7 +1148,7 @@ Assert that ```IWebDriver.Url``` _**not equals**_ ```https://gravitymvctestappli
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --ne:active}}
+assert {{$ --title --ne:https://gravitymvctestapplication.azurewebsites.net/}}
 ```
 
 #### _CSharp_
@@ -1254,7 +1254,7 @@ Assert that ```IWebDriver.Url``` _**not match**_ ```^course/```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --not_match:^active$}}
+assert {{$ --title --not_match:^course/}}
 ```
 
 #### _CSharp_
@@ -1308,7 +1308,7 @@ Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _*
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --gt:1}} filter {\d+}
+assert {{$ --title --gt:1000}} filter {\\d+}
 ```
 
 #### _CSharp_
@@ -1467,7 +1467,7 @@ ActionRule actionRule = new ActionRule()
 
 ### _Example no. 8_
 Can be tested on
-* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+* https://gravitymvctestapplication.azurewebsites.net/course/edit/1045
 
 Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _**lower or equal**_ ```1045```.
 
@@ -1482,7 +1482,7 @@ Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _*
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --ge:10}} filter {\d+}
+assert {{$ --url --le:1045}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1653,7 +1653,7 @@ Assert that ```IWebDriver.WindowHandles``` count _**not equals**_ ```0```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --windows_coutn --ne:0}}
+assert {{$ --windows_count --ne:0}}
 ```
 
 #### _CSharp_
@@ -1744,7 +1744,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/uicontrols
 
-Assert that ```IWebDriver.WindowHandles``` count _**not match**_ ```1\\d+```.
+Assert that ```IWebDriver.WindowHandles``` count _**not match**_ ```1\d+```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -1755,7 +1755,9 @@ Assert that ```IWebDriver.WindowHandles``` count _**not match**_ ```1\\d+```.
 ```
 
 #### _Rhino Literal_
+```
 assert {{$ --windows_count --not_match:1\d+}}
+```
 
 #### _CSharp_
 ```csharp
@@ -1803,7 +1805,7 @@ Assert that ```IWebDriver.WindowHandles``` count is _**greater than**_ ```0```.
 ```
 
 #### _Rhino Literal_
-assert {{$ --windows_count --gt:0}}
+```assert {{$ --windows_count --gt:0}}```
 
 #### _CSharp_
 ```csharp
@@ -1854,7 +1856,9 @@ Assert that ```IWebDriver.WindowHandles``` count is _**lower than**_ ```10```.
 ```
 
 #### _Rhino Literal_
+```
 assert {{$ --windows_count --lt:10}}
+```
 
 #### _CSharp_
 ```csharp
@@ -1905,7 +1909,9 @@ Assert that ```IWebDriver.WindowHandles``` count is _**greater or equal**_ ```1`
 ```
 
 #### _Rhino Literal_
+```
 assert {{$ --windows_count --ge:1}}
+```
 
 #### _CSharp_
 ```csharp
@@ -1956,7 +1962,9 @@ Assert that ```IWebDriver.WindowHandles``` count is _**lower or equal**_ ```1```
 ```
 
 #### _Rhino Literal_
+```
 assert {{$ --windows_count --le:1}}
+```
 
 #### _CSharp_
 ```csharp
