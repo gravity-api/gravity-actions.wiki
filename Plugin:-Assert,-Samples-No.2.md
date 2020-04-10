@@ -411,7 +411,7 @@ Assert that ```<input id="no_element">``` element is ```[not_exists]```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --hidden}} on {{input_hidden}} using {id}
+assert {{$ --hidden}} on {input_hidden} using {id}
 ```
 
 #### _CSharp_
