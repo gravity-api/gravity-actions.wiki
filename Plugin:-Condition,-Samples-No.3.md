@@ -13,7 +13,7 @@
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<input id="input_selected">``` element is ```[selected]```.
+Assert that ```<input id="input_selected">``` element is ```selected```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -35,7 +35,7 @@ assert {{$ --selected}} on {input_selected} using {id}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --selected}}",
+    Argument = "{{$ --selected}}",
     ElementToActOn = "input_selected",
     Locator = LocatorType.Id
 };
@@ -75,7 +75,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<div id="for_stale_element">``` element is ```[stale]```.
+Assert that ```<div id="for_stale_element">``` element is ```stale```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -97,7 +97,7 @@ assert {{$ --selected}} on {input_selected} using {id}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --stale}}",
+    Argument = "{{$ --stale}}",
     ElementToActOn = "for_stale_element",
     Locator = LocatorType.Id
 };
@@ -159,7 +159,7 @@ assert {{$ --text --eq:Foo Bar}} on {text for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --eq:Foo Bar}}",
+    Argument = "{{$ --text --eq:Foo Bar}}",
     ElementToActOn = "text for testing",
     Locator = LocatorType.Name
 };
@@ -222,7 +222,7 @@ assert {{$ --text --ne:Bar Foo}} on {text for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --ne:Bar Foo}}",
+    Argument = "{{$ --text --ne:Bar Foo}}",
     ElementToActOn = "text for testing",
     Locator = LocatorType.Name
 };
@@ -285,7 +285,7 @@ assert {{$ --text --match:^Foo Bar$}} on {text for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --match:^Foo Bar$}}",
+    Argument = "{{$ --text --match:^Foo Bar$}}",
     ElementToActOn = "text for testing",
     Locator = LocatorType.Name
 };
@@ -348,7 +348,7 @@ assert {{$ --text --not_match:^Bar Foo$}} on {text for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --not_match:^Bar Foo$}}",
+    Argument = "{{$ --text --not_match:^Bar Foo$}}",
     ElementToActOn = "text for testing",
     Locator = LocatorType.Name
 };
@@ -411,7 +411,7 @@ assert {{$ --text --gt:1}} on {number for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --gt:1}}",
+    Argument = "{{$ --text --gt:1}}",
     ElementToActOn = "number for testing",
     Locator = LocatorType.Name
 };
@@ -452,7 +452,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```number for testing``` inner text is _**lower than**_ ```[100]```.
+Assert that ```number for testing``` inner text is _**lower than**_ ```100```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -474,7 +474,7 @@ assert {{$ --text --lt:100}} on {number for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --lt:100}}",
+    Argument = "{{$ --text --lt:100}}",
     ElementToActOn = "number for testing",
     Locator = LocatorType.Name
 };
@@ -515,7 +515,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```number for testing``` inner text is _**greater or equal**_ ```[10]```.
+Assert that ```number for testing``` inner text is _**greater or equal**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -537,7 +537,7 @@ assert {{$ --text --ge:10}} on {number for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --ge:10}}",
+    Argument = "{{$ --text --ge:10}}",
     ElementToActOn = "number for testing",
     Locator = LocatorType.Name
 };
@@ -578,7 +578,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```number for testing``` inner text is _**lower or equal**_ ```[10]```.
+Assert that ```number for testing``` inner text is _**lower or equal**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -600,7 +600,7 @@ assert {{$ --text --ge:10}} on {number for testing} using {name}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --text --le:10}}",
+    Argument = "{{$ --text --le:10}}",
     ElementToActOn = "number for testing",
     Locator = LocatorType.Name
 };
@@ -637,19 +637,22 @@ ActionRule actionRule = new ActionRule()
 
 ## Examples: _title_
 ### _Example no. 1_
-Assert that ```[IWebDriver.Title]``` _**equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` _**equals**_ ```UI Controls v10 - Contoso University```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --eq:active}}"
+    "argument": "{{$ --title --eq:UI Controls v10 - Contoso University}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --eq:active}}
+assert {{$ --title --eq:UI Controls v10 - Contoso University}}
 ```
 
 #### _CSharp_
@@ -657,7 +660,7 @@ assert {{$ --title --eq:active}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --eq:active}}"
+    Argument = "{{$ --title --eq:UI Controls v10 - Contoso University}}"
 };
 ```
 
@@ -665,7 +668,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --eq:active}}"
+    "argument": "{{$ --title --eq:UI Controls v10 - Contoso University}}"
 }
 ```
 
@@ -673,7 +676,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --eq:active}}"
+    argument: "{{$ --title --eq:UI Controls v10 - Contoso University}}"
 };
 ```
 
@@ -681,19 +684,22 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --eq:active}}");
+        .setArgument("{{$ --title --eq:UI Controls v10 - Contoso University}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[IWebDriver.Title]``` _**not equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` _**not equals**_ ```Contoso University - UI Controls v10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --ne:active}}"
+    "argument": "{{$ --title --ne:Contoso University - UI Controls v10}}"
 }
 ```
 
@@ -707,7 +713,7 @@ assert {{$ --title --ne:active}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --ne:active}}"
+    Argument = "{{$ --title --ne:Contoso University - UI Controls v10}}"
 };
 ```
 
@@ -715,7 +721,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --ne:active}}"
+    "argument": "{{$ --title --ne:Contoso University - UI Controls v10}}"
 }
 ```
 
@@ -723,7 +729,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --ne:active}}"
+    argument: "{{$ --title --ne:Contoso University - UI Controls v10}}"
 };
 ```
 
@@ -731,19 +737,22 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --ne:active}}");
+        .setArgument("{{$ --title --ne:Contoso University - UI Controls v10}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Assert that ```[IWebDriver.Title]``` _**matches**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` _**matches**_ ```^UI Controls```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --match:^active$}}"
+    "argument": "{{$ --title --match:^UI Controls}}"
 }
 ```
 
@@ -757,7 +766,7 @@ assert {{$ --title --match:^active$}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --match:^active$}}"
+    Argument = "{{$ --title --match:^UI Controls}}"
 };
 ```
 
@@ -765,7 +774,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --match:^active$}}"
+    "argument": "{{$ --title --match:^UI Controls}}"
 }
 ```
 
@@ -773,7 +782,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --match:^active$}}"
+    argument: "{{$ --title --match:^UI Controls}}"
 };
 ```
 
@@ -781,19 +790,22 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --match:^active$}}");
+        .setArgument("{{$ --title --match:^UI Controls}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[IWebDriver.Title]``` _**not match**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` _**not match**_ ```UI Controls v10$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --not_match:^active$}}"
+    "argument": "{{$ --title --not_match:UI Controls v10$}}"
 }
 ```
 
@@ -807,7 +819,7 @@ assert {{$ --title --not_match:^active$}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --not_match:^active$}}"
+    Argument = "{{$ --title --not_match:UI Controls v10$}}"
 };
 ```
 
@@ -815,7 +827,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --not_match:^active$}}"
+    "argument": "{{$ --title --not_match:UI Controls v10$}}"
 }
 ```
 
@@ -823,7 +835,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --not_match:^active$}}"
+    argument: "{{$ --title --not_match:UI Controls v10$}}"
 };
 ```
 
@@ -831,25 +843,29 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --not_match:^active$}}");
+        .setArgument("{{$ --title --not_match:UI Controls v10$}}");
 ```
 
 ***
 
 ### _Example no. 5_
-Assert that ```[IWebDriver.Title]``` is _***greater than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` filtered by ```\d+``` regular expression, is _**greater than**_ ```1```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --gt:1}}"
+    "argument": "{{$ --title --gt:1}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --gt:1}}
+assert {{$ --title --gt:1}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -857,7 +873,8 @@ assert {{$ --title --gt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --gt:1}}"
+    Argument = "{{$ --title --gt:1}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -865,7 +882,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --gt:1}}"
+    "argument": "{{$ --title --gt:1}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -873,7 +891,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --gt:1}}"
+    argument: "{{$ --title --gt:1}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -881,25 +900,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --gt:1}}");
+        .setArgument("{{$ --title --gt:1}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 6_
-Assert that ```[IWebDriver.Title]``` is _**lower than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` filtered by ```\d+``` regular expression, is _**lower than**_ ```100```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --lt:1}}"
+    "argument": "{{$ --title --lt:100}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --lt:1}}
+assert {{$ --title --gt:100}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -907,7 +931,8 @@ assert {{$ --title --lt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --lt:1}}"
+    Argument = "{{$ --title --lt:100}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -915,7 +940,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --lt:1}}"
+    "argument": "{{$ --title --lt:100}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -923,7 +949,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --lt:1}}"
+    argument: "{{$ --title --lt:100}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -931,25 +958,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --lt:1}}");
+        .setArgument("{{$ --title --lt:100}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 7_
-Assert that ```[IWebDriver.Title]``` is _**greater or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` filtered by ```\d+``` regular expression, is _**greater or equal**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --ge:1}}"
+    "argument": "{{$ --title --ge:10}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --ge:1}}
+assert {{$ --title --ge:10}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -957,7 +989,8 @@ assert {{$ --title --ge:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --ge:1}}"
+    Argument = "{{$ --title --ge:10}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -965,7 +998,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --ge:1}}"
+    "argument": "{{$ --title --ge:10}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -973,7 +1007,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --ge:1}}"
+    argument: "{{$ --title --ge:10}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -981,25 +1016,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --ge:1}}");
+        .setArgument("{{$ --title --ge:10}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 8_
-Assert that ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Title``` filtered by ```\d+``` regular expression, is _**lower or equal**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --title --le:1}}"
+    "argument": "{{$ --title --le:10}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --title --le:1}}
+assert {{$ --title --ge:10}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1007,7 +1047,8 @@ assert {{$ --title --le:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --title --le:1}}"
+    Argument = "{{$ --title --le:10}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -1015,7 +1056,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --title --le:1}}"
+    "argument": "{{$ --title --le:10}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -1023,7 +1065,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --title --le:1}}"
+    argument: "{{$ --title --le:10}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -1031,24 +1074,28 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --title --le:1}}");
+        .setArgument("{{$ --title --le:10}}")
+        .setRegularExpression("\\d+");
 ```
 
 ## Examples: _url_
 ### _Example no. 1_
-Assert that ```[IWebDriver.Url]``` _**equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/
+
+Assert that ```IWebDriver.Url``` _**equals**_ ```https://gravitymvctestapplication.azurewebsites.net/course/```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --eq:active}}"
+    "argument": "{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --eq:active}}
+assert {{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}
 ```
 
 #### _CSharp_
@@ -1056,7 +1103,7 @@ assert {{$ --url --eq:active}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --eq:active}}"
+    Argument = "{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}"
 };
 ```
 
@@ -1064,7 +1111,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --eq:active}}"
+    "argument": "{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}"
 }
 ```
 
@@ -1072,7 +1119,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --eq:active}}"
+    argument: "{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}"
 };
 ```
 
@@ -1080,25 +1127,28 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --eq:active}}");
+        .setArgument("{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/course/}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Assert that ```[IWebDriver.Url]``` _**not equals**_ ```[active]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/
+
+Assert that ```IWebDriver.Url``` _**not equals**_ ```https://gravitymvctestapplication.azurewebsites.net/```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --ne:active}}"
+    "argument": "{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --ne:active}}
+assert {{$ --title --ne:active}}
 ```
 
 #### _CSharp_
@@ -1106,7 +1156,7 @@ assert {{$ --url --ne:active}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --ne:active}}"
+    Argument = "{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}"
 };
 ```
 
@@ -1114,7 +1164,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --ne:active}}"
+    "argument": "{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}"
 }
 ```
 
@@ -1122,7 +1172,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --ne:active}}"
+    argument: "{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}"
 };
 ```
 
@@ -1130,25 +1180,28 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --ne:active}}");
+        .setArgument("{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Assert that ```[IWebDriver.Url]``` _**matches**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/
+
+Assert that ```IWebDriver.Url``` _**matches**_ ```course/$```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --match:^active$}}"
+    "argument": "{{$ --url --match:course/$}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --match:^active$}}
+assert {{$ --url --match:course/$}}
 ```
 
 #### _CSharp_
@@ -1156,7 +1209,7 @@ assert {{$ --url --match:^active$}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --match:^active$}}"
+    Argument = "{{$ --url --match:course/$}}"
 };
 ```
 
@@ -1164,7 +1217,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --match:^active$}}"
+    "argument": "{{$ --url --match:course/$}}"
 }
 ```
 
@@ -1172,7 +1225,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --match:^active$}}"
+    argument: "{{$ --url --match:course/$}}"
 };
 ```
 
@@ -1180,25 +1233,28 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --match:^active$}}");
+        .setArgument("{{$ --url --match:course/$}}");
 ```
 
 ***
 
 ### _Example no. 4_
-Assert that ```[IWebDriver.Url]``` _**not match**_ ```[^active$]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/
+
+Assert that ```IWebDriver.Url``` _**not match**_ ```^course/```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --not_match:^active$}}"
+    "argument": "{{$ --url --not_match:^course/}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --not_match:^active$}}
+assert {{$ --title --not_match:^active$}}
 ```
 
 #### _CSharp_
@@ -1206,7 +1262,7 @@ assert {{$ --url --not_match:^active$}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --not_match:^active$}}"
+    Argument = "{{$ --url --not_match:^course/}}"
 };
 ```
 
@@ -1214,7 +1270,7 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --not_match:^active$}}"
+    "argument": "{{$ --url --not_match:^course/}}"
 }
 ```
 
@@ -1222,7 +1278,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --not_match:^active$}}"
+    argument: "{{$ --url --not_match:^course/}}"
 };
 ```
 
@@ -1230,25 +1286,29 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --not_match:^active$}}");
+        .setArgument("{{$ --url --not_match:^course/}}");
 ```
 
 ***
 
 ### _Example no. 5_
-Assert that ```[IWebDriver.Url]``` is _**greater than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/edit/1045
+
+Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _**greater than**_ ```1000```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --gt:1}}"
+    "argument": "{{$ --url --gt:1000}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --gt:1}}
+assert {{$ --title --gt:1}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1256,7 +1316,8 @@ assert {{$ --url --gt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --gt:1}}"
+    Argument = "{{$ --url --gt:1000}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -1264,7 +1325,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --gt:1}}"
+    "argument": "{{$ --url --gt:1000}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -1272,7 +1334,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --gt:1}}"
+    argument: "{{$ --url --gt:1000}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -1280,25 +1343,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --gt:1}}");
+        .setArgument("{{$ --url --gt:1000}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 6_
-Assert that ```[IWebDriver.Url]``` is _**lower than**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/edit/1045
+
+Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _**lower than**_ ```2000```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --lt:1}}"
+    "argument": "{{$ --url --lt:2000}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --lt:1}}
+assert {{$ --url --lt:2000}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1306,7 +1374,8 @@ assert {{$ --url --lt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --lt:1}}"
+    Argument = "{{$ --url --lt:2000}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -1314,7 +1383,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --lt:1}}"
+    "argument": "{{$ --url --lt:2000}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -1322,7 +1392,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --lt:1}}"
+    argument: "{{$ --url --lt:2000}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -1330,25 +1401,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --lt:1}}");
+        .setArgument("{{$ --url --lt:2000}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 7_
-Assert that ```[IWebDriver.Url]``` is _**greater or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/course/edit/1045
+
+Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _**greater or equal**_ ```1045```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --ge:1}}"
+    "argument": "{{$ --url --ge:1045}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --ge:1}}
+assert {{$ --url --ge:1045}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1356,7 +1432,8 @@ assert {{$ --url --ge:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --ge:1}}"
+    Argument = "{{$ --url --ge:1045}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -1364,7 +1441,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --ge:1}}"
+    "argument": "{{$ --url --ge:1045}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -1372,7 +1450,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --ge:1}}"
+    argument: "{{$ --url --ge:1045}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -1380,25 +1459,30 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --ge:1}}");
+        .setArgument("{{$ --url --ge:1045}}")
+        .setRegularExpression("\\d+");
 ```
 
 ***
 
 ### _Example no. 8_
-Assert that ```[IWebDriver.Title]``` is _**lower or equal**_ ```[1]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/uicontrols
+
+Assert that ```IWebDriver.Url``` filtered by ```\d+``` regular expression, is _**lower or equal**_ ```1045```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Assert",
-    "argument": "{{$ --url --le:1}}"
+    "argument": "{{$ --url --le:1045}}",
+    "regularExpression": "\\d+"
 }
 ```
 
 #### _Rhino Literal_
 ```
-assert {{$ --url --le:1}}
+assert {{$ --title --ge:10}} filter {\d+}
 ```
 
 #### _CSharp_
@@ -1406,7 +1490,8 @@ assert {{$ --url --le:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --url --le:1}}"
+    Argument = "{{$ --url --le:1045}}",
+    RegularExpression = "\\d+"
 };
 ```
 
@@ -1414,7 +1499,8 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Assert",
-    "argument": "{{$ --url --le:1}}"
+    "argument": "{{$ --url --le:1045}}",
+    "regularExpression": "\\d+"
 }
 ```
 
@@ -1422,7 +1508,8 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Assert",
-    argument: "{{$ --url --le:1}}"
+    argument: "{{$ --url --le:1045}}",
+    regularExpression: "\\d+"
 };
 ```
 
@@ -1430,8 +1517,164 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
-        .setArgument("{{$ --url --le:1}}");
+        .setArgument("{{$ --url --le:1045}}")
+        .setRegularExpression("\\d+");
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Examples: _visible_
 ### _Example no. 1_
@@ -1456,7 +1699,7 @@ assert {{$ --visible}} on {//form/div[6]/input}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --visible}}",
+    Argument = "{{$ --visible}}",
     ElementToActOn = "//form/div[6]/input"
 };
 ```
@@ -1509,7 +1752,7 @@ assert {{$ --windows_coutn --eq:0}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --eq:0}}"
+    Argument = "{{$ --windows_count --eq:0}}"
 };
 ```
 
@@ -1559,7 +1802,7 @@ assert {{$ --windows_coutn --ne:0}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --ne:0}}"
+    Argument = "{{$ --windows_count --ne:0}}"
 };
 ```
 
@@ -1609,7 +1852,7 @@ assert {{$ --windows_count --match:1\d+}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --match:1\\d+}}"
+    Argument = "{{$ --windows_count --match:1\\d+}}"
 };
 ```
 
@@ -1657,7 +1900,7 @@ assert {{$ --windows_count --not_match:1\d+}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --not_match:1\\d+}}"
+    Argument = "{{$ --windows_count --not_match:1\\d+}}"
 };
 ```
 
@@ -1705,7 +1948,7 @@ assert {{$ --windows_count --gt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --gt:1}}"
+    Argument = "{{$ --windows_count --gt:1}}"
 };
 ```
 
@@ -1753,7 +1996,7 @@ assert {{$ --windows_count --lt:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --lt:1}}"
+    Argument = "{{$ --windows_count --lt:1}}"
 };
 ```
 
@@ -1801,7 +2044,7 @@ assert {{$ --windows_count --ge:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --ge:1}}"
+    Argument = "{{$ --windows_count --ge:1}}"
 };
 ```
 
@@ -1849,7 +2092,7 @@ assert {{$ --windows_count --le:1}}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
-    Argument = "argument": "{{$ --windows_count --le:1}}"
+    Argument = "{{$ --windows_count --le:1}}"
 };
 ```
 
