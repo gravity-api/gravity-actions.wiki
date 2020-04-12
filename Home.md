@@ -52,7 +52,7 @@
 
 ### User Interface Common
 * [Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Click)
-* Close Browser
+* [Close Browser](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseBrowser)
 * Double Click
 * Execute Script
 * Get Screenshot
