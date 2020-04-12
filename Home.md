@@ -69,7 +69,7 @@
 * Set Geo Location
 
 ### User Interface Web
-* Close All Child Windows
+* [Close All Child Windows](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseAllChildWindows)
 * Close Window
 * Context Click
 * Elements Listener
