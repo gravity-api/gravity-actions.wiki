@@ -62,7 +62,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -198,7 +197,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -334,7 +332,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -470,7 +467,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -608,7 +604,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -749,7 +744,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -890,7 +884,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1031,7 +1024,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1165,7 +1157,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1291,7 +1282,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1417,7 +1407,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1543,7 +1532,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1669,7 +1657,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1795,7 +1782,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -1921,7 +1907,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
@@ -2047,7 +2032,6 @@ var actionRule = new ActionRule
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
             ElementToActOn = "SearchButton",
             Locator = LocatorType.Id,
         }
