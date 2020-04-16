@@ -6,51 +6,59 @@
 
 ## Examples: _driver_
 ### _Example no. 1_
-Executes nested actions if ```[IWebDriver.FullName]``` _**equals**_ ```[OpenQA.Selenium.Chrome.ChromeDriver]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/student
+
+Executes nested actions if ```IWebDriver.FullName``` _**equals**_ ```OpenQA.Selenium.Remote.RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
+    > type {Carson} into {SearchString} using {id}
+    > click on {SearchButton} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
+            Argument = "Carson",
+            ElementToActOn = "SearchString",
+            Locator = LocatorType.Id,
         },
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            ElementToActOn = "SearchButton",
+            Locator = LocatorType.Id,
         }
     }
 };
@@ -60,17 +68,18 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Condition",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
@@ -80,17 +89,18 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Condition",
-    argument: "{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
     actions: [
         {
             actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
+            argument: "Carson",
+            elementToActOn: "SearchString",
+            locator: "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            actionType: "Click",
+            elementToActOn: "SearchButton",
+            locator: "Id"
         }
     ]
 };
@@ -100,66 +110,75 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
-        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Chrome.ChromeDriver}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
+                    .setArgument("Carson")
+                    .setElementToActOn("SearchString")
+                    .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setElementToActOn("SearchButton"))
+                    .setLocator("Id");
 ```
 
 ***
 
 ### _Example no. 2_
-Executes nested actions if ```[IWebDriver.FullName]``` _**not equals**_ ```[OpenQA.Selenium.Chrome.ChromeDriver]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/student
+
+Executes nested actions if ```IWebDriver.FullName``` _**not equals**_ ```not_a_driver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --ne:not_a_driver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --driver --ne:not_a_driver}}
+    > type {Carson} into {SearchString} using {id}
+    > click on {SearchButton} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --driver --ne:not_a_driver}}",
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
+            Argument = "Carson",
+            ElementToActOn = "SearchString",
+            Locator = LocatorType.Id,
         },
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            ElementToActOn = "SearchButton",
+            Locator = LocatorType.Id,
         }
     }
 };
@@ -169,17 +188,18 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Condition",
-    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --ne:not_a_driver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
@@ -189,17 +209,18 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Condition",
-    argument: "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --driver --ne:not_a_driver}}",
     actions: [
         {
             actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
+            argument: "Carson",
+            elementToActOn: "SearchString",
+            locator: "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            actionType: "Click",
+            elementToActOn: "SearchButton",
+            locator: "Id"
         }
     ]
 };
@@ -209,66 +230,75 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
-        .setArgument("{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --driver --ne:not_a_driver}}")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
+                    .setArgument("Carson")
+                    .setElementToActOn("SearchString")
+                    .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setElementToActOn("SearchButton"))
+                    .setLocator("Id");
 ```
 
 ***
 
 ### _Example no. 3_
-Executes nested actions if ```[IWebDriver.FullName]``` _**match**_ ```[ChromeDriver]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/student
+
+Executes nested actions if ```IWebDriver.FullName``` _**match**_ ```RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --match:ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --match:RemoteWebDriver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --driver --match:RemoteWebDriver}}
+    > type {Carson} into {SearchString} using {id}
+    > click on {SearchButton} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --match:ChromeDriver}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --driver --match:RemoteWebDriver}}",
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
+            Argument = "Carson",
+            ElementToActOn = "SearchString",
+            Locator = LocatorType.Id,
         },
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            ElementToActOn = "SearchButton",
+            Locator = LocatorType.Id,
         }
     }
 };
@@ -278,17 +308,18 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Condition",
-    "argument": "{{$ --driver --match:ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --match:RemoteWebDriver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
@@ -298,17 +329,18 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Condition",
-    argument: "{{$ --driver --match:ChromeDriver}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --driver --match:RemoteWebDriver}}",
     actions: [
         {
             actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
+            argument: "Carson",
+            elementToActOn: "SearchString",
+            locator: "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            actionType: "Click",
+            elementToActOn: "SearchButton",
+            locator: "Id"
         }
     ]
 };
@@ -318,66 +350,75 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
-        .setArgument("{{$ --driver --ChromeDriver}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --driver --match:RemoteWebDriver}}")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
+                    .setArgument("Carson")
+                    .setElementToActOn("SearchString")
+                    .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setElementToActOn("SearchButton"))
+                    .setLocator("Id");
 ```
 
 ***
 
 ### _Example no. 4_
-Executes nested actions if ```[IWebDriver.FullName]``` _**not match***_ ```[ChromeDriver]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/student
+
+Executes nested actions if ```IWebDriver.FullName``` _**not match**_ ```not_a_driver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
-    "argument": "{{$ --driver --not_match:ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --not_match:not_a_driver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --driver --not_match:not_a_driver}}
+    > type {Carson} into {SearchString} using {id}
+    > click on {SearchButton} using {id}
+```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --not_match:ChromeDriver}}",
-    ElementToActOn = "//form/div[6]/input",
+    Argument = "{{$ --driver --not_match:not_a_driver}}",
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
+            Argument = "Carson",
+            ElementToActOn = "SearchString",
+            Locator = LocatorType.Id,
         },
         new ActionRule
         {
             ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            ElementToActOn = "SearchButton",
+            Locator = LocatorType.Id,
         }
     }
 };
@@ -387,17 +428,18 @@ var actionRule = new ActionRule
 ```python
 action_rule = {
     "actionType": "Condition",
-    "argument": "{{$ --driver --not_match:ChromeDriver}}",
-    "elementToActOn": "//form/div[6]/input",
+    "argument": "{{$ --driver --not_match:not_a_driver}}",
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
+            "argument": "Carson",
+            "elementToActOn": "SearchString",
+            "locator": "Id"
         },
         {
             "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "elementToActOn": "SearchButton",
+            "locator": "Id"
         }
     ]
 }
@@ -407,17 +449,18 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Condition",
-    argument: "{{$ --driver --not_match:ChromeDriver}}",
-    elementToActOn: "//form/div[6]/input",
+    argument: "{{$ --driver --not_match:not_a_driver}}",
     actions: [
         {
             actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
+            argument: "Carson",
+            elementToActOn: "SearchString",
+            locator: "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            actionType: "Click",
+            elementToActOn: "SearchButton",
+            locator: "Id"
         }
     ]
 };
@@ -427,480 +470,49 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
-        .setArgument("{{$ --driver --not_match:ChromeDriver}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setArgument("{{$ --driver --not_match:not_a_driver}}")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
+                    .setArgument("Carson")
+                    .setElementToActOn("SearchString")
+                    .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("button"));
-```
-
-***
-
-### _Example no. 5_
-Executes nested actions if ```[IWebDriver.FullName]``` is _**greater than**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Condition",
-    "argument": "{{$ --driver --gt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --gt:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --gt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --gt:1}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --gt:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
-```
-
-***
-
-### _Example no. 6_
-Executes nested actions if ```[IWebDriver.FullName]``` is _**lower than**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Condition",
-    "argument": "{{$ --driver --lt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --lt:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --lt:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --lt:1}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --lt:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
-```
-
-***
-
-### _Example no. 7_
-Executes nested actions if ```[IWebDriver.FullName]``` is _**greater or equal**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Condition",
-    "argument": "{{$ --driver --ge:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --ge:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --ge:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --ge:1}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --ge:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
-```
-
-***
-
-### _Example no. 8_
-Executes nested actions if ```[IWebDriver.FullName]``` is _**lower or equal**_ ```[1]```.
-
-#### _Action Rule (JSON)_
-```js
-{
-    "actionType": "Condition",
-    "argument": "{{$ --driver --le:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-var actionRule = new ActionRule
-{
-    ActionType = CommonPlugins.Condition,
-    Argument = "argument": "{{$ --driver --le:1}}",
-    ElementToActOn = "//form/div[6]/input",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --le:1}}",
-    "elementToActOn": "//form/div[6]/input",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --le:1}}",
-    elementToActOn: "//form/div[6]/input",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --le:1}}")
-        .setElementToActOn("//form/div[6]/input")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setElementToActOn("SearchButton"))
+                    .setLocator("Id");
 ```
 
 ## Examples: _enabled_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[enabled]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Executes nested actions if ```<input id="input_enabled">``` element is ```enabled```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --enabled}} on {input_enabled} using {id}
+    > type {20} into {number_of_alerts} using {id}
+```
 
 #### _CSharp_
 ```csharp
@@ -908,20 +520,16 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
     Argument = "argument": "{{$ --enabled}}",
-    ElementToActOn = "//form/div[6]/input",
+    ElementToActOn = "input_enabled",
+    Locator = LocatorType.Id,
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            Argument = "20",
+            ElementToActOn = "number_of_alerts",
+            Locator = LocatorType.Id
         }
     }
 };
@@ -932,16 +540,14 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Condition",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_enabled",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
@@ -952,16 +558,14 @@ action_rule = {
 var actionRule = {
     actionType: "Condition",
     argument: "{{$ --enabled}}",
-    elementToActOn: "//form/div[6]/input",
+    elementToActOn: "input_enabled",
+    locator: "Id"
     actions: [
         {
             actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            argument: "20",
+            elementToActOn: "number_of_alerts",
+            locator: "Id"
         }
     ]
 };
@@ -972,43 +576,46 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
         .setArgument("{{$ --enabled}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setElementToActOn("input_enabled")
+        .setLocator("Id")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setArgument("20")
+                    .setElementToActOn("number_of_alerts")
+                    .setLocator("Id");
 ```
 
 ## Examples: _exists_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[exists]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Executes nested actions if ```<input id="input_hidden">``` element is ```exists```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --exists}} on {input_hidden} using {id}
+    > type {20} into {number_of_alerts} using {id}
+```
 
 #### _CSharp_
 ```csharp
@@ -1016,20 +623,16 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
     Argument = "argument": "{{$ --exists}}",
-    ElementToActOn = "//form/div[6]/input",
+    ElementToActOn = "input_hidden",
+    Locator = LocatorType.Id,
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            Argument = "20",
+            ElementToActOn = "number_of_alerts",
+            Locator = LocatorType.Id
         }
     }
 };
@@ -1040,16 +643,14 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Condition",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
@@ -1060,16 +661,14 @@ action_rule = {
 var actionRule = {
     actionType: "Condition",
     argument: "{{$ --exists}}",
-    elementToActOn: "//form/div[6]/input",
+    elementToActOn: "input_hidden",
+    locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 };
@@ -1080,43 +679,46 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
         .setArgument("{{$ --exists}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setElementToActOn("input_hidden")
+        .setLocator("Id")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setArgument("20")
+                    .setElementToActOn("number_of_alerts")
+                    .setLocator("Id");
 ```
 
 ## Examples: _hidden_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[hidden]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Executes nested actions if ```<input id="input_hidden">``` element is ```hidden```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --hidden}} on {input_hidden} using {id}
+    > type {20} into {number_of_alerts} using {id}
+```
 
 #### _CSharp_
 ```csharp
@@ -1124,20 +726,16 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
     Argument = "argument": "{{$ --hidden}}",
-    ElementToActOn = "//form/div[6]/input",
+    ElementToActOn = "input_hidden",
+    Locator = LocatorType.Id,
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            Argument = "20",
+            ElementToActOn = "number_of_alerts",
+            Locator = LocatorType.Id
         }
     }
 };
@@ -1148,16 +746,14 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Condition",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "input_hidden",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
@@ -1168,16 +764,14 @@ action_rule = {
 var actionRule = {
     actionType: "Condition",
     argument: "{{$ --hidden}}",
-    elementToActOn: "//form/div[6]/input",
+    elementToActOn: "input_hidden",
+    locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 };
@@ -1188,43 +782,46 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
         .setArgument("{{$ --hidden}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setElementToActOn("input_hidden")
+        .setLocator("Id")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setArgument("20")
+                    .setElementToActOn("number_of_alerts")
+                    .setLocator("Id");
 ```
 
 ## Examples: _not_exists_
 ### _Example no. 1_
-Executes nested actions if ```<input>``` element is ```[not_exists]```.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Executes nested actions if ```<input id="no_element">``` element is ```not_exists```.
 
 #### _Action Rule (JSON)_
 ```js
 {
     "actionType": "Condition",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "no_element",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-	    "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-	    "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+condition {{$ --exists}} on {input_hidden} using {id}
+    > type {20} into {number_of_alerts} using {id}
+```
 
 #### _CSharp_
 ```csharp
@@ -1232,20 +829,16 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Condition,
     Argument = "argument": "{{$ --not_exists}}",
-    ElementToActOn = "//form/div[6]/input",
+    ElementToActOn = "no_element",
+    Locator = LocatorType.Id,
     Actions = new[]
     {
         new ActionRule
         {
             ActionType = CommonPlugins.SendKeys,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/input"
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            Argument = "foo bar",
-            ElementToActOn = "//form/div[6]/button"
+            Argument = "20",
+            ElementToActOn = "number_of_alerts",
+            Locator = LocatorType.Id
         }
     }
 };
@@ -1256,16 +849,14 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Condition",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "//form/div[6]/input",
+    "elementToActOn": "no_element",
+    "locator": "Id"
     "actions": [
         {
             "actionType": "SendKeys",
-            "argument": "foo bar",
-            "elementToActOn": "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 }
@@ -1276,16 +867,14 @@ action_rule = {
 var actionRule = {
     actionType: "Condition",
     argument: "{{$ --not_exists}}",
-    elementToActOn: "//form/div[6]/input",
+    elementToActOn: "no_element",
+    locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
-            argument: "foo bar",
-            elementToActOn: "//form/div[6]/input"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "//form/div[6]/button"
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
         }
     ]
 };
@@ -1296,13 +885,12 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
         .setArgument("{{$ --not_exists}}")
-        .setElementToActOn("//form/div[6]/input")
+        .setElementToActOn("no_element")
+        .setLocator("Id")
         .setActions(
             new ActionRule()
                     .setActionType("SendKeys")
-                    .setArgument("foo bar")
-                    .setElementToActOn("//form/div[6]/input"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("button"));
+                    .setArgument("20")
+                    .setElementToActOn("number_of_alerts")
+                    .setLocator("Id");
 ```
