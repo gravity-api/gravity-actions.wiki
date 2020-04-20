@@ -28,17 +28,17 @@ Right clicks the mouse on the specified element.
 ```js
 {
     "actionType": "ContextClick",
-    "elementToActOn": "right_click_button",
+    "elementToActOn": "click_button",
     "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-context click on {right_click_button} using {id}
+context click on {click_button} using {id}
 
 // aliases (alternatives)
-right click on {right_click_button} using {id}
+right click on {click_button} using {id}
 ```
 
 #### _CSharp_
@@ -47,7 +47,7 @@ right click on {right_click_button} using {id}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.ContextClick,
-    ElementToActOn = "right_click_button",
+    ElementToActOn = "click_button",
     Locator = LocatorType.Id
 };
 
@@ -55,7 +55,7 @@ var actionRule = new ActionRule
 var actionRule = new
 {
     ActionType = "ContextClick",
-    ElementToActOn = "//a[.='Departments']",
+    ElementToActOn = "click_button",
     Locator = "Id"
 };
 ```
@@ -64,7 +64,7 @@ var actionRule = new
 ```python
 action_rule = {
     "actionType": "ContextClick",
-    "elementToActOn": "right_click_button",
+    "elementToActOn": "click_button",
     "locator": "Id"
 }
 ```
@@ -73,7 +73,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "ContextClick",
-    elementToActOn: "right_click_button",
+    elementToActOn: "click_button",
     locator: "Id"
 };
 ```
@@ -82,7 +82,7 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("ContextClick")
-        .setElementToActOn("right_click_button")
+        .setElementToActOn("click_button")
         .setLocator("Id");
 ```
 
