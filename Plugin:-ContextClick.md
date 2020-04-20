@@ -35,8 +35,10 @@ Right clicks the mouse on the specified element.
 
 #### _Rhino Literal_
 ```
-right click on {right_click_button} using {id}
 context click on {right_click_button} using {id}
+
+// aliases (alternatives)
+right click on {right_click_button} using {id}
 ```
 
 #### _CSharp_
@@ -101,8 +103,10 @@ Right clicks the mouse at the last known mouse coordinates.
 
 #### _Rhino Literal_
 ```
-right click
 context click
+
+// aliases (alternatives)
+right click
 ```
 
 #### _CSharp_
