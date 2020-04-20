@@ -71,7 +71,7 @@
 ### User Interface Web
 * [Close All Child Windows](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseAllChildWindows)
 * [Close Window](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseWindow)
-* Context Click
+* [Context Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ContextClick)
 * Elements Listener
 * [Go To URL](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GoToUrl)
 * Keyboard
