@@ -53,7 +53,7 @@
 ### User Interface Common
 * [Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Click)
 * [Close Browser](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseBrowser)
-* Double Click
+* [Double Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-DoubleClick)
 * Execute Script
 * Get Screenshot
 * [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
