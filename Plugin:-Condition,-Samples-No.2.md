@@ -119,8 +119,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -239,8 +239,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -359,8 +359,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -479,8 +479,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ## Examples: _enabled_
@@ -583,7 +583,7 @@ ActionRule actionRule = new ActionRule()
                     .setActionType("SendKeys")
                     .setArgument("20")
                     .setElementToActOn("number_of_alerts")
-                    .setLocator("Id");
+                    .setLocator("Id"));
 ```
 
 ## Examples: _exists_
@@ -686,7 +686,7 @@ ActionRule actionRule = new ActionRule()
                     .setActionType("SendKeys")
                     .setArgument("20")
                     .setElementToActOn("number_of_alerts")
-                    .setLocator("Id");
+                    .setLocator("Id"));
 ```
 
 ## Examples: _hidden_
@@ -789,7 +789,7 @@ ActionRule actionRule = new ActionRule()
                     .setActionType("SendKeys")
                     .setArgument("20")
                     .setElementToActOn("number_of_alerts")
-                    .setLocator("Id");
+                    .setLocator("Id"));
 ```
 
 ## Examples: _not_exists_
@@ -892,5 +892,5 @@ ActionRule actionRule = new ActionRule()
                     .setActionType("SendKeys")
                     .setArgument("20")
                     .setElementToActOn("number_of_alerts")
-                    .setLocator("Id");
+                    .setLocator("Id"));
 ```
