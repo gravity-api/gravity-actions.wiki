@@ -3,6 +3,7 @@
 * [Examples: _**enabled**_](#examples-enabled)
 * [Examples: _**hidden**_](#examples-hidden)
 * [Examples: _**not_exists**_](#examples-not_exists)
+* [Examples: _**not_selected**_](#examples-not_selected)
 
 ## Examples: _driver_
 ### _Example no. 1_
@@ -797,7 +798,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="no_element">``` element is ```not_exists```.
+Executes nested actions if ```<input id="no_element">``` element is ```not exists```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -819,7 +820,7 @@ Executes nested actions if ```<input id="no_element">``` element is ```not_exist
 
 #### _Rhino Literal_
 ```
-condition {{$ --exists}} on {input_hidden} using {id}
+condition {{$ --not_exists}} on {no_element} using {id}
     > type {20} into {number_of_alerts} using {id}
 ```
 
@@ -886,6 +887,111 @@ ActionRule actionRule = new ActionRule()
         .setActionType("Condition")
         .setArgument("{{$ --not_exists}}")
         .setElementToActOn("no_element")
+        .setLocator("Id")
+        .setActions(
+            new ActionRule()
+                    .setActionType("SendKeys")
+                    .setArgument("20")
+                    .setElementToActOn("number_of_alerts")
+                    .setLocator("Id"));
+```
+
+***
+
+## Examples: _not_selected_
+### _Example no. 1_
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Executes nested actions if ```<input id="input_not_selected">``` element is ```not selected```.
+
+#### _Action Rule (JSON)_
+```js
+{
+    "actionType": "Condition",
+    "argument": "{{$ --not_selected}}",
+    "elementToActOn": "input_not_selected",
+    "locator": "Id"
+    "actions": [
+        {
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
+        }
+    ]
+}
+```
+
+#### _Rhino Literal_
+```
+condition {{$ --not_selected}} on {input_not_selected} using {id}
+    > type {20} into {number_of_alerts} using {id}
+```
+
+#### _CSharp_
+```csharp
+var actionRule = new ActionRule
+{
+    ActionType = CommonPlugins.Condition,
+    Argument = "argument": "{{$ --not_selected}}",
+    ElementToActOn = "input_not_selected",
+    Locator = LocatorType.Id,
+    Actions = new[]
+    {
+        new ActionRule
+        {
+            ActionType = CommonPlugins.SendKeys,
+            Argument = "20",
+            ElementToActOn = "number_of_alerts",
+            Locator = LocatorType.Id
+        }
+    }
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "actionType": "Condition",
+    "argument": "{{$ --not_selected}}",
+    "elementToActOn": "input_not_selected",
+    "locator": "Id"
+    "actions": [
+        {
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
+        }
+    ]
+}
+```
+
+#### _Java Script_
+```js
+var actionRule = {
+    actionType: "Condition",
+    argument: "{{$ --not_selected}}",
+    elementToActOn: "input_not_selected",
+    locator: "Id"
+    actions: [
+        {
+            "actionType": "SendKeys",
+            "argument": "20",
+            "elementToActOn": "number_of_alerts",
+            "locator": "Id"
+        }
+    ]
+};
+```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setActionType("Condition")
+        .setArgument("{{$ --not_selected}}")
+        .setElementToActOn("input_not_selected")
         .setLocator("Id")
         .setActions(
             new ActionRule()
