@@ -133,8 +133,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -268,8 +268,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -403,8 +403,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -538,8 +538,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -678,8 +678,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -818,8 +818,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -958,8 +958,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1098,8 +1098,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ## Examples: _count_
@@ -1222,8 +1222,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1347,8 +1347,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1472,8 +1472,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1597,8 +1597,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1722,8 +1722,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1847,8 +1847,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -1972,8 +1972,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ***
@@ -2097,8 +2097,8 @@ ActionRule actionRule = new ActionRule()
                     .setLocator("Id"),
             new ActionRule()
                     .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
-                    .setLocator("Id");
+                    .setElementToActOn("SearchButton")
+                    .setLocator("Id"));
 ```
 
 ## Examples: _disabled_
@@ -2201,5 +2201,5 @@ ActionRule actionRule = new ActionRule()
                     .setActionType("SendKeys")
                     .setArgument("20")
                     .setElementToActOn("number_of_alerts")
-                    .setLocator("Id");
+                    .setLocator("Id"));
 ```
