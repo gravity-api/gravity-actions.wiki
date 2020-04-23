@@ -3,6 +3,7 @@
 * [Examples: _**enabled**_](#examples-enabled)
 * [Examples: _**hidden**_](#examples-hidden)
 * [Examples: _**not_exists**_](#examples-not_exists)
+* [Examples: _**not_selected**_](#examples-not_selected)
 
 ## Examples: _driver_
 ### _Example no. 1_
@@ -211,7 +212,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<input id="input_enabled">``` element is ```[enabled]```.
+Assert that ```<input id="input_enabled">``` element is ```enabled```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -273,7 +274,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<input id="input_enabled">``` element is ```[exists]```.
+Assert that ```<input id="input_enabled">``` element is ```exists```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -335,7 +336,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<input id="input_hidden">``` element is ```[hidden]```.
+Assert that ```<input id="input_hidden">``` element is ```hidden```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -397,7 +398,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Assert that ```<input id="no_element">``` element is ```[not_exists]```.
+Assert that ```<input id="no_element">``` element is ```not exists```.
 
 #### _Action Rule (JSON)_
 ```js
@@ -411,7 +412,7 @@ Assert that ```<input id="no_element">``` element is ```[not_exists]```.
 
 #### _Rhino Literal_
 ```
-assert {{$ --hidden}} on {input_hidden} using {id}
+assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```
 
 #### _CSharp_
@@ -451,5 +452,69 @@ ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --not_exists}}")
         .setElementToActOn("no_element")
+        .setLocator("Id");
+```
+
+***
+
+## Examples: _not_selected_
+### _Example no. 1_
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Assert that ```<input id="input_not_selected">``` element is ```not selected```.
+
+#### _Action Rule (JSON)_
+```js
+{
+    "actionType": "Assert",
+    "argument": "{{$ --not_selected}}",
+    "elementToActOn": "input_not_selected",
+    "locator": "Id"
+}
+```
+
+#### _Rhino Literal_
+```
+assert {{$ --hidden}} on {{input_hidden}} using {id}
+```
+
+#### _CSharp_
+```csharp
+var actionRule = new ActionRule
+{
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --not_selected}}",
+    ElementToActOn = "input_not_selected",
+    Locator = LocatorType.Id
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "actionType": "Assert",
+    "argument": "{{$ --not_selected}}",
+    "elementToActOn": "input_not_selected",
+    "locator": "Id"
+}
+```
+
+#### _Java Script_
+```js
+var actionRule = {
+    actionType: "Assert",
+    argument: "{{$ --not_selected}}",
+    elementToActOn: "input_not_selected",
+    locator: "Id"
+};
+```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setActionType("Assert")
+        .setArgument("{{$ --not_selected}}")
+        .setElementToActOn("input_not_selected")
         .setLocator("Id");
 ```
