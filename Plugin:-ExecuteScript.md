@@ -216,11 +216,10 @@ Check the element under extraction. This action applies on current element when 
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//body",
+    "rootElementToExtractFrom": "//input[@id='input_selected']",
     "elementsToExtract": [
         {
             "key": "inner_text",
-            "elementToActOn": ".//input[@id='input_selected']",
             "actions": [
                 {
                     "actionType": "ExecuteScript",
@@ -234,8 +233,8 @@ Check the element under extraction. This action applies on current element when 
 
 #### _Rhino Literal_
 ```
-extract from page on {//body}
-    < column {inner_text} on {.//input[@id='input_selected']}
+extract from page on {//input[@id='input_selected']}
+    < column {inner_text}
         > execute script {.checked=false;}
 ```
 
@@ -250,13 +249,12 @@ var actionRule = new ActionRule
 // extraction rule
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//body",
+    RootElementToExtractFrom = "//input[@id='input_selected']",
     ElementsToExtract = new[]
     {
         new ContentEntry
         {
             Key = "inner_text",
-            ElementToActOn = ".//input[@id='input_selected']",
             Actions = new[]
             {
                 new ActionRule
@@ -279,11 +277,10 @@ action_rule = {
 
 # extraction rule
 extraction_rule = {
-    "rootElementToExtractFrom": "//body",
+    "rootElementToExtractFrom": "//input[@id='input_selected']",
     "elementsToExtract": [
         {
             "key": "inner_text",
-            "elementToActOn": ".//input[@id='input_selected']",
             "actions": [
                 {
                     "actionType": "ExecuteScript",
@@ -304,11 +301,10 @@ actionRule = {
 
 // extraction rule
 extractionRule = {
-    rootElementToExtractFrom: "//body",
+    rootElementToExtractFrom: "//input[@id='input_selected']",
     elementsToExtract: [
         {
             key: "inner_text",
-            elementToActOn: ".//input[@id='input_selected']",
             actions: [
                 {
                     actionType: "ExecuteScript",
@@ -323,9 +319,7 @@ extractionRule = {
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-        .setActionType("ExtractFromDom")
-        .setElementToActOn(".//input[@id='input_selected']");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
 // extraction rule
 ActionRule actionRule = new ActionRule()
@@ -335,6 +329,6 @@ ActionRule actionRule = new ActionRule()
 ContentEntry contentEntry = new ContentEntry().setKey("inner_text").setActions(actionRule);
 
 ExtractionRule extractionRule = new ExtractionRule()
-        .setRooElementToExtractFrom("//body")
+        .setRooElementToExtractFrom("//input[@id='input_selected']")
         .setElementsToExtract(contentEntry);
 ```
