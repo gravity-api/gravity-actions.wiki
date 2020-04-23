@@ -205,7 +205,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes script to change element state, from ```Extraction Rule``` level.
+Check the element under extraction. This action applies on current element when using ```ExtractionRules```. This action assumes the element already found and will inject it into the script. For an instance, instead of ```document.findElementById('id').checked=true;``` you will provide only the part of the script after the ```'.' - .checked=true;``` because the element which is now under extraction was already found and will be injected into your code.
 
 #### _Action Rule (JSON)_
 ```js
@@ -220,11 +220,11 @@ Executes script to change element state, from ```Extraction Rule``` level.
     "elementsToExtract": [
         {
             "key": "inner_text",
+            "elementToActOn": ".//input[@id='input_selected']",
             "actions": [
                 {
                     "actionType": "ExecuteScript",
-                    "argument": ".checked=false;",
-                    "elementToActOn": ".//input[@id='input_selected']"
+                    "argument": ".checked=false;"
                 }
             ]
         }
@@ -235,8 +235,8 @@ Executes script to change element state, from ```Extraction Rule``` level.
 #### _Rhino Literal_
 ```
 extract from page on {//body}
-    < column {inner_text}
-        > execute script {.checked=false;} on {.//input[@id='input_selected']}
+    < column {inner_text} on {.//input[@id='input_selected']}
+        > execute script {.checked=false;}
 ```
 
 #### _CSharp_
@@ -256,13 +256,13 @@ var extraction = new ExtractionRule
         new ContentEntry
         {
             Key = "inner_text",
+            ElementToActOn = ".//input[@id='input_selected']",
             Actions = new[]
             {
                 new ActionRule
                 {
                     ActionType = CommonPlugins.ExecuteScript,
-                    Argument = ".checked=false;",
-                    ElementToActOn = ".//input[@id='input_selected']"
+                    Argument = ".checked=false;"
                 }
             }
         }
@@ -283,11 +283,11 @@ extraction_rule = {
     "elementsToExtract": [
         {
             "key": "inner_text",
+            "elementToActOn": ".//input[@id='input_selected']",
             "actions": [
                 {
                     "actionType": "ExecuteScript",
-                    "argument": ".checked=false;",
-                    "elementToActOn": ".//input[@id='input_selected']"
+                    "argument": ".checked=false;"                    
                 }
             ]
         }
@@ -308,11 +308,11 @@ extractionRule = {
     elementsToExtract: [
         {
             key: "inner_text",
+            elementToActOn: ".//input[@id='input_selected']",
             actions: [
                 {
                     actionType: "ExecuteScript",
-                    argument: ".checked=false;",
-                    elementToActOn: ".//input[@id='input_selected']"
+                    argument: ".checked=false;"
                 }
             ]
         }
@@ -323,13 +323,14 @@ extractionRule = {
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule()
+        .setActionType("ExtractFromDom")
+        .setElementToActOn(".//input[@id='input_selected']");
 
 // extraction rule
 ActionRule actionRule = new ActionRule()
         .setActionType("ExecuteScript")
-        .setArgument(".checked=false;")
-        .setElementToActOn(".//input[@id='input_selected']");
+        .setArgument(".checked=false;");
 
 ContentEntry contentEntry = new ContentEntry().setKey("inner_text").setActions(actionRule);
 
