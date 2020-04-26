@@ -7,33 +7,42 @@
 
 ## Examples: _SQL Server_
 ### _Example no. 1_
-Extracts inner text of all root elements and save it to SQL Server. The saving will be done when the extraction rule execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to SQL Server. The saving will be done when the extraction rule execution completed.
+
 > If the database or repository does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "SQLServer",
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable"
-    },
-    "rootElementToExtractFrom": "//div",
+        "repository": "StudentsTable"
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {StudentsTable} on {Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True} using {SQLServer}
+```
 
 #### _CSharp_
 ```csharp
@@ -43,12 +52,6 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
@@ -56,33 +59,14 @@ var extractionRule = new ExtractionRule
     {
         Type = DataSourceType.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        Repository = "FooTable"
+        Repository = "StudentsTable"
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "SQLServer",
-        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        Repository = "FooTable"
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -100,12 +84,12 @@ extraction_rule = {
     "dataSource": {
         "type": "SQLServer",
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable"
+        "repository": "StudentsTable"
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -115,20 +99,20 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "SQLServer",
-        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable"
+    dataSource: {
+        type: "SQLServer",
+        source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        repository: "StudentsTable"
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -142,45 +126,54 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "SQLServer")
-            .setSource(source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
-            .setRepository(repository: "FooTable"))
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("SQLServer")
+            .setSource("Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
+            .setRepository("StudentsTable"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts inner text of all root elements and save it to SQL Server. The saving will be done when the content entry execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to SQL Server. The saving will be done when the content entry execution completed.
+
 > If the database or repository does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "SQLServer",
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable",
-        "writePerEntity": true
-    },
-    "rootElementToExtractFrom": "//div",
+        "repository": "StudentsTable",
+        "writePerEntry": true
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {{$ --repository:StudentsTable --write_per_entry}} on {Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True} using {SQLServer}
+```
 
 #### _CSharp_
 ```csharp
@@ -190,12 +183,6 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
@@ -203,35 +190,15 @@ var extractionRule = new ExtractionRule
     {
         Type = DataSourceType.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        Repository = "FooTable",
-        WritePerEntity = true
+        Repository = "StudentsTable",
+        WritePerEntry = true
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "SQLServer",
-        Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        Repository = "FooTable",
-        WritePerEntity = true
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -249,13 +216,13 @@ extraction_rule = {
     "dataSource": {
         "type": "SQLServer",
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable",
-        "writePerEntity": True
+        "repository": "StudentsTable",
+        "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -265,21 +232,21 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "SQLServer",
-        "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
-        "repository": "FooTable",
-        "writePerEntity": true
-    },
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    dataSource: {
+        type: "SQLServer",
+        source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
+        repository: "StudentsTable",
+        writePerEntry: true
+    },    
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -293,45 +260,51 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "SQLServer")
-            .setSource(source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
-            .setRepository(repository: "FooTable"))
-            .setWritePerEntity(isPerEntry: true)
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("SQLServer")
+            .setSource("Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
+            .setRepository("StudentsTable"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
-
-***
 
 ## Examples: _CSV_
 ### _Example no. 1_
-Extracts inner text of all root elements and save it a CSV file. The saving will be done when the extraction rule execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it a CSV file. The saving will be done when the extraction rule execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "CSV",
-        "source": "Data/foo.csv"
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.csv"
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save on {Data/StudentsTable.csv} using {csv}
+```
 
 #### _CSharp_
 ```csharp
@@ -341,44 +314,20 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.CSV,
-        Source = "Data/foo.csv"
+        Source = "Data/StudentsTable.csv"
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "CSV",
-        Source = "Data/foo.csv"
-    },
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -395,12 +344,12 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "CSV",
-        "source": "Data/foo.csv"
+        "source": "Data/StudentsTable.csv"
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -410,19 +359,19 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "CSV",
-        "source": "Data/foo.csv"
+    dataSource: {
+        type: "CSV",
+        source: "Data/StudentsTable.csv"
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -436,43 +385,52 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "CSV")
-            .setSource(source: "Data/foo.csv")
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("CSV")
+            .setSource("Data/StudentsTable.csv"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts inner text of all root elements and save it a CSV file. The saving will be done when the content entry execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to a CSV file. The saving will be done when the content entry execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "CSV",
-        "source": "Data/foo.csv",
-        "writePerEntity": true
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.csv",
+        "writePerEntry": true
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {{$ --write_per_entry}} on {Data/StudentsTable.csv} using {csv}
+```
 
 #### _CSharp_
 ```csharp
@@ -482,46 +440,21 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.CSV,
-        Source = "Data/foo.csv",
-        WritePerEntity = true
+        Source = "Data/StudentsTable.csv",
+        WritePerEntry = true
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "CSV",
-        Source = "Data/foo.csv",
-        WritePerEntity = true
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -538,13 +471,13 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "CSV",
-        "source": "Data/foo.csv",
-        "writePerEntity": True
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.csv",
+        "writePerEntry": True
+    },    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -554,20 +487,20 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "CSV",
-        "source": "Data/foo.csv",
-        "writePerEntity": true
+    dataSource: {
+        type: "CSV",
+        source: "Data/StudentsTable.csv",
+        writePerEntry: true
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -581,44 +514,50 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "CSV")
-            .setSource(source: "Data/foo.csv")
-            .setWritePerEntity(isPerEntry: true)
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("CSV")
+            .setSource("Data/StudentsTable.csv"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
-
-***
 
 ## Examples: _JSON_
 ### _Example no. 1_
-Extracts inner text of all root elements and save it a JSON file. The saving will be done when the extraction rule execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it a JSON file. The saving will be done when the extraction rule execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/foo.json"
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.json"
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save on {Data/StudentsTable.json} using {json}
+```
 
 #### _CSharp_
 ```csharp
@@ -628,44 +567,20 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.JSON,
-        Source = "Data/foo.json"
+        Source = "Data/StudentsTable.json"
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "CSV",
-        Source = "Data/foo.json"
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -682,12 +597,12 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/foo.json"
+        "source": "Data/StudentsTable.json"
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -697,19 +612,19 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "JSON",
-        "source": "Data/json.json"
+    dataSource: {
+        type: "JSON",
+        source: "Data/StudentsTable.json"
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -723,43 +638,52 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "JSON")
-            .setSource(source: "Data/json.json")
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("JSON")
+            .setSource("Data/StudentsTable.json"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts inner text of all root elements and save it a JSON file. The saving will be done when the content entry execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to a JSON file. The saving will be done when the content entry execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/foo.json",
-        "writePerEntity": true
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.json",
+        "writePerEntry": true
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {{$ --write_per_entry}} on {Data/StudentsTable.json} using {json}
+```
 
 #### _CSharp_
 ```csharp
@@ -769,46 +693,21 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.JSON,
-        Source = "Data/foo.json",
-        WritePerEntity = true
+        Source = "Data/StudentsTable.json",
+        WritePerEntry = true
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "JSON",
-        Source = "Data/foo.json",
-        WritePerEntity = true
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -825,13 +724,13 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "JSON",
-        "source": "Data/foo.json",
-        "writePerEntity": True
+        "source": "Data/StudentsTable.json",
+        "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -841,20 +740,20 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "JSON",
-        "source": "Data/json.json",
-        "writePerEntity": true
+    dataSource: {
+        type: "JSON",
+        source: "Data/StudentsTable.json",
+        writePerEntry: true
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -868,44 +767,50 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "JSON")
-            .setSource(source: "Data/json.json")
-            .setWritePerEntity(isPerEntry: true)
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("JSON")
+            .setSource("Data/StudentsTable.json"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
-
-***
 
 ## Examples: _XML_
 ### _Example no. 1_
-Extracts inner text of all root elements and save it a XML file. The saving will be done when the extraction rule execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to XML file. The saving will be done when the extraction rule execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "XML",
-        "source": "Data/foo.xml"
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.xml"
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save on {Data/StudentsTable.xml} using {xml}
+```
 
 #### _CSharp_
 ```csharp
@@ -915,44 +820,20 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.XML,
-        Source = "Data/foo.xml"
+        Source = "Data/StudentsTable.xml"
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "XML",
-        Source = "Data/foo.xml"
-    },
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -969,12 +850,12 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "XML",
-        "source": "Data/foo.xml"
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.xml"
+    },    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -984,19 +865,19 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "XML",
-        "source": "Data/json.xml"
-    },
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    dataSource: {
+        type: "XML",
+        source: "Data/StudentsTable.xml"
+    },    
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -1010,43 +891,52 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "XML")
-            .setSource(source: "Data/json.xml")
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("XML")
+            .setSource("Data/StudentsTable.xml"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts inner text of all root elements and save it a XML file. The saving will be done when the content entry execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and save it to XML file. The saving will be done when the content entry execution completed.
+
 > If the file or folder(s) does not exists, Gravity will create them, otherwise will append to them.
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "XML",
-        "source": "Data/foo.xml",
-        "writePerEntity": true
-    },
-    "rootElementToExtractFrom": "//div",
+        "source": "Data/StudentsTable.xml",
+        "writePerEntry": true
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {{$ --write_per_entry}} on {Data/StudentsTable.xml} using {xml}
+```
 
 #### _CSharp_
 ```csharp
@@ -1056,46 +946,21 @@ var actionRule = new ActionRule
     ActionType = WebPlugins.ExtractFromSource
 };
 
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
 // extraction rule - option no.1
 var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
         Type = DataSourceType.XML,
-        Source = "Data/foo.xml",
-        WritePerEntity = true
+        Source = "Data/StudentsTable.xml",
+        WritePerEntry = true
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "XML",
-        Source = "Data/foo.xml",
-        WritePerEntity = true
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -1112,13 +977,13 @@ action_rule = {
 extraction_rule = {
     "dataSource": {
         "type": "XML",
-        "source": "Data/foo.xml",
-        "writePerEntity": True
+        "source": "Data/StudentsTable.xml",
+        "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -1128,20 +993,20 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    actionType: "ExtractFromSource"
 };
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "XML",
-        "source": "Data/json.xml",
-        "writePerEntity": true
+    dataSource: {
+        type: "XML",
+        source: "Data/StudentsTable.xml",
+        writePerEntry: true
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -1155,19 +1020,20 @@ ActionRule actionRule = new ActionRule()
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "XML")
-            .setSource(source: "Data/json.xml")
-            .setWritePerEntity(isPerEntry: true)
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("XML")
+            .setSource("Data/StudentsTable.xml"))
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
-
-***
 
 ## Examples: _Rest API_
 ### _Example no. 1_
-Extracts inner text of all root elements and send it to a Rest API using HTTP post. The saving will be done when the extraction rule execution completed.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and send it to a Rest API using HTTP post. The saving will be done when the extraction rule execution completed.
+
 > Authentication will be basic using the following formats.
 > 1. ```http://[user]:[password]@foo-bar.io/data```
 > 2. ```https://[user]:[password]@foo-bar.io/data```
@@ -1178,27 +1044,32 @@ Extracts inner text of all root elements and send it to a Rest API using HTTP po
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "RestApi",
         "source": "http://www.@foo-bar.io/data"
-    },
-    "rootElementToExtractFrom": "//div",
+    }    
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save on {http://www.@foo-bar.io/data} using {RestApi}
+```
 
 #### _CSharp_
 ```csharp
@@ -1206,12 +1077,6 @@ Not supported by literal engine.
 var actionRule = new ActionRule
 {
     ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
 };
 
 // extraction rule - option no.1
@@ -1222,30 +1087,12 @@ var extractionRule = new ExtractionRule
         Type = DataSourceType.RestApi,
         Source = "http://www.@foo-bar.io/data"
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "RestApi",
-        Source = "http://www.@foo-bar.io/data"
-    },
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -1264,10 +1111,10 @@ extraction_rule = {
         "type": "RestApi",
         "source": "http://www.@foo-bar.io/data"
     },
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -1282,14 +1129,14 @@ action_rule = {
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "RestApi",
-        "source": "http://www.@foo-bar.io/data"
+    dataSource: {
+        type: "RestApi",
+        source: "http://www.@foo-bar.io/data"
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -1299,21 +1146,25 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setActionType("ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "RestApi")
-            .setSource(source: "http://www.@foo-bar.io/data")
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("RestApi")
+            .setSource("http://www.@foo-bar.io/data")
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts inner text of all root elements and send it to a Rest API using HTTP post. The saving will be done when the content entry execution completed..
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
+
+Extract all students ```First Name``` into a table with ```FirstName``` column and send it to a Rest API using HTTP post. The saving will be done when the content entry execution completed.
+
 > Authentication will be basic using the following formats.
 > 1. ```http://[user]:[password]@foo-bar.io/data```
 > 2. ```https://[user]:[password]@foo-bar.io/data```
@@ -1324,28 +1175,33 @@ Extracts inner text of all root elements and send it to a Rest API using HTTP po
 
 #### _Action Rule, Extraction Rule (JSON)_
 ```js
+// action rule
 {
     "actionType": "ExtractFromSource",
 }
-```
-```js
+
+// extraction rule
 {
     "dataSource": {
         "type": "RestApi",
         "source": "http://www.@foo-bar.io/data",
         "writePerEntity": true
     },
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+    < save {{$ --write_per_entry}} on {http://www.@foo-bar.io/data} using {RestApi}
+```
 
 #### _CSharp_
 ```csharp
@@ -1353,12 +1209,6 @@ Not supported by literal engine.
 var actionRule = new ActionRule
 {
     ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
 };
 
 // extraction rule - option no.1
@@ -1370,31 +1220,12 @@ var extractionRule = new ExtractionRule
         Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },
-    RootElementToExtractFrom = "//div",
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
     ElementsToExtract = new ContentEntry[]
     {
         new ContentEntry
         { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    DataSource = new
-    {
-        Type = "RestApi",
-        Source = "http://www.@foo-bar.io/data",
-        WritePerEntity = true
-    },    
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
+            Key = "FirstName"
         }
     }
 };
@@ -1414,10 +1245,10 @@ extraction_rule = {
         "source": "http://www.@foo-bar.io/data",
         "writePerEntity": True
     },    
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         { 
-            "key": "data" 
+            "key": "FirstName" 
         }
     ]
 }
@@ -1432,15 +1263,15 @@ action_rule = {
 
 // extraction rule
 extraction_rule = {
-    "dataSource": {
-        "type": "RestApi",
-        "source": "http://www.@foo-bar.io/data",
-        "writePerEntity": true
+    dataSource: {
+        type: "RestApi",
+        source: "http://www.@foo-bar.io/data",
+        writePerEntity: true
     },    
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: [
         { 
-            "key": "data"
+            key: "FirstName"
         }
     ]
 };
@@ -1450,14 +1281,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setActionType("ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
-    .setDataSource(dataSource: new DataSource()
-            .setType(type: "RestApi")
-            .setSource(source: "http://www.@foo-bar.io/data")
-            .setWritePerEntity(isPerEntry: true)
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+    .setDataSource(new DataSource()
+            .setType("RestApi")
+            .setSource("http://www.@foo-bar.io/data")
+            .setWritePerEntity(true)
+    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .addElementToExtract(new ContentEntry("FirstName"));
 ```
