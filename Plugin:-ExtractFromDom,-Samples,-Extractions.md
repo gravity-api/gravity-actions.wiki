@@ -1,65 +1,51 @@
 ## Examples
 ### _Example no. 1_
-Extracts the inner text of all root elements, found in the page DOM.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract all students ```First Name``` into a table with ```FirstName``` column.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "key": "data"
+            "key": "FirstName"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName}
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var contentEntries = new[]
 {
-    ActionType = "ExtractFromSource"
+    new ContentEntry { Key = "FirstName" }
 };
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
+var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        { 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        { 
-            Key = "data"
-        }
-    }
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    ElementsToExtract = contentEntries
 };
 ```
 
@@ -67,116 +53,105 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        { 
-            "key": "data" 
-        }
-    ]
+content_entries = [
+    {
+        "key": "FirstName"
+    }
+]
+extraction = {
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "elementsToExtract": content_entries
 }
 ```
 
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        { 
-            "key": "data"
-        }
-    ]
-};
+var contentEntries = [
+    {
+        key: "FirstName"
+    }
+]
+var extraction = {
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: content_entries
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
-// extration rule
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(new ContentEntry(key: "data"));
+// extraction rule
+ContentEntry[] contentEntries = new EntriesBuilder()
+        .addEntries(new ContentEntry().setKey("FirstName"))
+        .build();
+
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+        .setElementsToExtract(contentEntries);
 ```
 
 ***
 
 ### _Example no. 2_
-Extracts the inner text of all root elements, found in the page DOM and apply a pattern on it.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract only the first character from all students ```First Name``` into a table with ```FirstName``` column.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "regularExpression": "foo bar",
-            "key": "data"
+            "key": "FirstName",
+            "regularExpression": "^\\w{1}"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName} filter {^\w{1}}
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var contentEntries = new[]
 {
-    ActionType = "ExtractFromSource"
+    new ContentEntry { Key = "FirstName", RegularExpression: "^\\w{1}" }
 };
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
+var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            RegularExpression = "foo bar", 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            RegularExpression = "foo bar", 
-            Key = "data"
-        }
-    }
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    ElementsToExtract = contentEntries
 };
 ```
 
@@ -184,121 +159,110 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "regularExpression": "foo bar", 
-            "key": "data" 
-        }
-    ]
+content_entries = [
+    {
+        "key": "FirstName",
+        "regularExpression": "^\\w{1}"
+    }
+]
+extraction = {
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "elementsToExtract": content_entries
 }
 ```
 
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "regularExpression": "foo bar", 
-            "key": "data"
-        }
-    ]
-};
+var contentEntries = [
+    {
+        key: "FirstName",
+        regularExpression: "^\\w{1}"
+    }
+]
+var extraction = {
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: content_entries
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setRegularExpression(expression: "foo bar");
+// extraction rule
+ContentEntry[] contentEntries = new EntriesBuilder()
+        .addEntries(
+            new ContentEntry()
+                    .setKey("FirstName")
+                    .setRegularExpression("^\\w{1}"))
+        .build();
 
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+        .setElementsToExtract(contentEntries);
 ```
 
 ***
 
 ### _Example no. 3_
-Extracts a value from a given attribute for all root elements, found in the page DOM.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract the HTML ``id`` property, from all students ```First Name``` HTML element, into a table with ```FirstName``` column.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "elementAttributeToActOn": "class",
-            "key": "data"
+            "key": "FirstName",
+            "elementAttributeToActOn": "id"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName} from {id}
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var contentEntries = new[]
 {
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
+    new ContentEntry { Key = "FirstName", ElementAttributeToActOn: "id" }
+}
+var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementAttributeToActOn = "class", 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementAttributeToActOn = "class", 
-            Key = "data"
-        }
-    }
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    ElementsToExtract = contentEntries
 };
 ```
 
@@ -306,125 +270,126 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementAttributeToActOn": "class", 
-            "key": "data" 
-        }
-    ]
+content_entries = [
+    {
+        "key": "FirstName",
+        "elementAttributeToActOn": "id"
+    }
+]
+extraction = {
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "elementsToExtract": content_entries
 }
 ```
 
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementAttributeToActOn": "class", 
-            "key": "data"
-        }
-    ]
-};
+var contentEntries = [
+    {
+        key: "FirstName",
+        elementAttributeToActOn: "id"
+    }
+]
+var extraction = {
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: content_entries
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementAttributeToActOn(onAttribute: "class")
-    .setRegularExpression(expression: "foo bar");
+// extraction rule
+ContentEntry[] contentEntries = new EntriesBuilder()
+        .addEntries(
+            new ContentEntry()
+                    .setKey("FirstName")
+                    .setElementAttributeToActOn("id"))
+        .build();
 
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+        .setElementsToExtract(contentEntries);
 ```
 
 ***
 
 ### _Example no. 4_
-Extracts a value from a given attribute for all root elements, found in the page DOM and apply a pattern on it.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract all students ```First Name``` and ```Last Name``` into a table with ```FirstName``` and ```Last Name``` columns.
+
+> :information_source: This approach caching the root element and performes a search in it, using relative ```XPath```. If you will use an absolute ```XPath```, the search will be performed on the page level and not within the cached element.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//tbody/tr",
     "elementsToExtract": [
         {
-            "elementAttributeToActOn": "class",
-            "regularExpression": "foo bar",
-            "key": "data"
-        }
+            "key": "FirstName",
+            "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+        },
+        {
+            "key": "LastName",
+            "elementToActOn": ".//td[contains(@id,'student_last_name')]"
+        }        
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName} take {.//td[contains(@id,'student_first_name')]}
+    < column {LastName} take {.//td[contains(@id,'student_last_name')]}
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var contentEntries = new[]
 {
-    ActionType = "ExtractFromSource"
+    new ContentEntry
+    { 
+        Key = "FirstName",
+        ElementToActOn: ".//td[contains(@id,'student_first_name')]"
+    },
+    new ContentEntry
+    { 
+        Key = "LastName",
+        ElementToActOn: ".//td[contains(@id,'student_last_name')]"
+    }    
 };
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
+var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            RegularExpression = "foo bar",
-            ElementAttributeToActOn = "class", 
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            RegularExpression = "foo bar",
-            ElementAttributeToActOn = "class", 
-            Key = "data"
-        }
-    }
+    RootElementToExtractFrom = "//tbody/tr",
+    ElementsToExtract = contentEntries
 };
 ```
 
@@ -432,124 +397,119 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "regularExpression": "foo bar",
-            "elementAttributeToActOn": "class", 
-            "key": "data" 
-        }
-    ]
+content_entries = [
+    {
+        "key": "FirstName",
+        "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+    },
+    {
+        "key": "LastName",
+        "elementToActOn": ".//td[contains(@id,'student_last_name')]"
+    } 
+]
+extraction = {
+    "rootElementToExtractFrom": "//tbody/tr",
+    "elementsToExtract": content_entries
 }
 ```
 
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "regularExpression": "foo bar",
-            "elementAttributeToActOn": "class", 
-            "key": "data"
-        }
-    ]
-};
+var contentEntries = [
+    {
+        key: "FirstName",
+        elementToActOn: ".//td[contains(@id,'student_first_name')]"
+    },
+    {
+        key: "LastName",
+        elementToActOn: ".//td[contains(@id,'student_last_name')]"
+    } 
+]
+var extraction = {
+    rootElementToExtractFrom: "//tbody/tr",
+    elementsToExtract: content_entries
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementAttributeToActOn(onAttribute: "class")
-    .setRegularExpression(expression: "foo bar");
+// extraction rule
+ContentEntry[] contentEntries = new EntriesBuilder()
+        .addEntries(
+            new ContentEntry()
+                    .setKey("FirstName")
+                    .setElementToActOn(".//td[contains(@id,'student_first_name')]"),
+            new ContentEntry()
+                    .setKey("LastName")
+                    .setElementToActOn(".//td[contains(@id,'student_last_name')]"))
+        .build();
 
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//tbody/tr")
+        .setElementsToExtract(contentEntries);
 ```
-
-***
 
 ### _Example no. 5_
-Extracts the inner text of the given element under all root elements, found in the page DOM.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract the ```HTML Markup``` of all students ```First Name``` HTML element, into a table with ```FirstName``` column.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
     "elementsToExtract": [
         {
-            "elementToActOn": "./span[1]",
-            "key": "data"
+            "key": "FirstName",
+            "elementAttributeToActOn": "html"
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//td[contains(@id,'student_first_name')]}
+    < column {FirstName} from {html}
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var contentEntries = new[]
 {
-    ActionType = "ExtractFromSource"
+    new ContentEntry { Key = "FirstName", ElementAttributeToActOn: "html" }
 };
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
+var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            Key = "data"
-        }
-    }
+    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    ElementsToExtract = contentEntries
 };
 ```
 
@@ -557,246 +517,154 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "key": "data" 
-        }
-    ]
+content_entries = [
+    {
+        "key": "FirstName",
+        "elementAttributeToActOn": "html"
+    }
+]
+extraction = {
+    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "elementsToExtract": content_entries
 }
 ```
 
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "key": "data"
-        }
-    ]
-};
+var contentEntries = [
+    {
+        key: "FirstName",
+        elementAttributeToActOn: "html"
+    }
+]
+var extraction = {
+    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    elementsToExtract: content_entries
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .elementToActOn(onElement: "./span[1]");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
-
-***
-
-### _Example no. 5_
-Extracts the inner text of the given element under all root elements, found in the page DOM.
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "key": "data"
-        }
-    ]
-};
-```
+ContentEntry[] contentEntries = new EntriesBuilder()
+        .addEntries(
+            new ContentEntry()
+                    .setKey("FirstName")
+                    .setElementAttributeToActOn("html"))
+        .build();
 
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .elementToActOn(onElement: "./span[1]");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+        .setElementsToExtract(contentEntries);
 ```
 
 ***
 
 ### _Example no. 6_
-Extracts the inner text of the given element under all root elements, found in the page DOM and apply a pattern on it.
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract all students ```First Name``` and ```First Course``` from ```Details``` page, into a table with ```FirstName``` column.
+
+> This sample includes sub actions under ```ContentEntry``` and de-stale the elements once navigating back.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//tbody/tr",
     "elementsToExtract": [
         {
-            "elementToActOn": "./span[1]",
-            "regularExpression": "foo bar",
-            "key": "data"
+            "key": "FirstName",
+            "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+            "actions": [
+                {
+                    "actionType": "Click",
+                    "elementToActOn": "Details",
+                    "locator": "LinkText"
+                }
+            ]
+        },
+        {
+            "key": "Course",
+            "elementToActOn": "//tbody/tr/td[1]",
+            "actions": [
+                {
+                    "actionType": "NavigateBack"
+                }
+            ]            
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//tbody/tr}
+    < column {FirstName} take {ht.//td[contains(@id,'student_first_name')]ml}
+          > click on {Details} using {link text}
+    < column {Course} take {"//tbody/tr/td[1]"}
+          > navigate back
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var firstNameEntryActions = new[]
 {
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
+    new ActionRule
     {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            RegularExpression = "foo bar",
-            Key = "data"
-        }
+        ActionType = CommonPlugins.Click,
+        ElementToActOn = "Details",
+        Locator = LocatorType.LinkText
     }
 };
-
-// extraction rule - option no.2
-var extractionRule = new
+var firstNameEntry = new ContentEntry
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            RegularExpression = "foo bar",
-            Key = "data"
-        }
-    }
+    Key = "FirstName",
+    ElementToActOn = ".//td[contains(@id,'student_first_name')]",
+    Actions = firstNameEntryActions
+};
+
+var courseEntryActions = new[]
+{
+    new ActionRule { ActionType = WebPlugins.NavigateBack }
+};
+var courseEntry = new ContentEntry
+{
+    Key = "Course",
+    ElementToActOn = "//tbody/tr/td[1]",
+    Actions = courseEntryActions
+};
+
+var extraction = new ExtractionRule
+{
+    RootElementToExtractFrom = "//tbody/tr",
+    ElementsToExtract = new[] { firstNameEntry, courseEntry }
 };
 ```
 
@@ -804,18 +672,39 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
+first_name_entry_actions = [
+    {
+        "actionType": "Click",
+        "elementToActOn": "Details",
+        "locator": "LinkText"
+    }
+]
+first_name_entry = {
+    "key": "FirstName",
+    "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+    "actions": first_name_entry_actions
+}
+
+course_entry_actions = [
+    {
+        "actionType": "NavigateBack"
+    }
+]
+course_entry = {
+    "key": "Course",
+    "elementToActOn": "//tbody/tr/td[1]",
+    "actions": course_entry_actions
+}
+
+extraction = {
+    "rootElementToExtractFrom": "//tbody/tr",
     "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "regularExpression": "foo bar",
-            "key": "data" 
-        }
+        first_name_entry,
+        course_entry
     ]
 }
 ```
@@ -823,108 +712,178 @@ extraction_rule = {
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "regularExpression": "foo bar",
-            "key": "data"
-        }
+var firstNameEntryActions = [
+    {
+        actionType: "Click",
+        elementToActOn: "Details",
+        locator: "LinkText"
+    }
+]
+var firstNameEntry = {
+    key: "FirstName",
+    elementToActOn: ".//td[contains(@id,'student_first_name')]",
+    actions: firstNameEntryActions
+}
+
+var courseEntryActions = [
+    {
+        actionType: "NavigateBack"
+    }
+]
+var courseEntry = {
+    key: "Course",
+    elementToActOn: "//tbody/tr/td[1]",
+    actions: courseEntryActions
+}
+
+var extraction = {
+    rootElementToExtractFrom: "//tbody/tr",
+    elementsToExtract: [
+        firstNameEntry,
+        courseEntry
     ]
-};
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .elementToActOn(onElement: "./span[1]")
-    .setRegularExpression(expression: "foo bar");
+// extraction rule
+ActionRule firstNameEntryActions = new ActionRule()
+        .setActionType("Click").setElementToActOn("Details").setLocator("LinkText"));
 
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ContentEntry firstNameEntry = new ContentEntry()
+        .setKey("FirstName")
+        .setElementToActOn(".//td[contains(@id,'student_first_name')]")
+        .setActions(firstNameEntryActions);
+
+ActionRule courseEntryActions = new ActionRule().setActionType("NavigateBack");
+
+ContentEntry courseEntry = new ContentEntry()
+        .setKey("Course")
+        .setElementToActOn("//tbody/tr/td[1]")
+        .setActions(courseEntryActions);
+
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//tbody/tr")
+        .setElementsToExtract(firstNameEntry, courseEntry);
 ```
 
 ***
 
-### _Example no. 7_
-Extracts the attribute value of the given element under all root elements, found in the page DOM.
+### _Example no. 6_
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/Student
 
-#### _Action Rule, Extraction Rule (JSON)_
+Extract all students ```First Name``` and ```First Course``` from ```Details``` page, into a table with ```FirstName``` column.
+
+> This sample includes sub actions under ```ContentEntry``` without de-stale the elements once switching back.
+
+#### _Action Rule (JSON)_
 ```js
+// action rule
 {
-    "actionType": "ExtractFromSource",
+    "actionType": "ExtractFromDom"
 }
-```
-```js
+
+// extraction rule
 {
-    "rootElementToExtractFrom": "//div",
+    "rootElementToExtractFrom": "//tbody/tr",
     "elementsToExtract": [
         {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "key": "data"
+            "key": "FirstName",
+            "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+            "actions": [
+                {
+                    "actionType": "GoToUrl",
+                    "argument": "{{$ --blank}}",
+                    "elementAttributeToActOn": "href",
+                    "elementToActOn": "Details",
+                    "locator": "LinkText"
+                },
+                {
+                    "actionType": "SwitchToWindow",
+                    "argument": "1"
+                }
+            ]
+        },
+        {
+            "key": "Course",
+            "elementToActOn": "//tbody/tr/td[1]",
+            "actions": [
+                {
+                    "actionType": "CloseAllChildWindows"
+                }
+            ]            
         }
     ]
 }
 ```
 
 #### _Rhino Literal_
-Not supported by literal engine.
+```
+extract from dom on {//tbody/tr}
+    < column {FirstName} take {ht.//td[contains(@id,'student_first_name')]ml}
+          > go to url {{$ --blank}} take {Details} using {link text} from {href}
+          > switch to window {1}
+    < column {Course} take {"//tbody/tr/td[1]"}
+          > close all child windows
+```
 
 #### _CSharp_
 ```csharp
-// action rule - option no.1
+// action rule
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    ActionType = CommonPlugins.ExtractFromDom
 };
 
-// action rule - option no.2
-var actionRule = new
+// extraction rule
+var firstNameEntryActions = new[]
 {
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
+    new ActionRule
     {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "class",
-            Key = "data"
-        }
+        ActionType = WebPlugins.GoToUrl,
+        Argument = "{{$ --blank}}",
+        ElementToActOn = "Details",
+        ElementAttributeToActOn = "href",
+        Locator = LocatorType.LinkText
+    },
+    new ActionRule
+    {
+        ActionType = WebPlugins.SwitchToWindow,
+        Argument = "1"
     }
 };
-
-// extraction rule - option no.2
-var extractionRule = new
+var firstNameEntry = new ContentEntry
 {
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "class",
-            Key = "data"
-        }
-    }
+    Key = "FirstName",
+    ElementToActOn = ".//td[contains(@id,'student_first_name')]",
+    Actions = firstNameEntryActions
+};
+
+var courseEntryActions = new[]
+{
+    new ActionRule { ActionType = WebPlugins.CloseAllChildWindows }
+};
+var courseEntry = new ContentEntry
+{
+    Key = "Course",
+    ElementToActOn = "//tbody/tr/td[1]",
+    Actions = courseEntryActions
+};
+
+var extraction = new ExtractionRule
+{
+    RootElementToExtractFrom = "//tbody/tr",
+    ElementsToExtract = new[] { firstNameEntry, courseEntry }
 };
 ```
 
@@ -932,18 +891,45 @@ var extractionRule = new
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "actionType": "ExtractFromDom"
 }
 
 # extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
+first_name_entry_actions = [
+    {
+        "actionType": "GoToUrl",
+        "argument": "{{$ --blank}}",
+        "elementAttributeToActOn": "href",
+        "elementToActOn": "Details",
+        "locator": "LinkText"
+    },
+    {
+        "actionType": "SwitchToWindow",
+        "argument": "1"
+    }
+]
+first_name_entry = {
+    "key": "FirstName",
+    "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+    "actions": first_name_entry_actions
+}
+
+course_entry_actions = [
+    {
+        "actionType": "CloseAllChildWindows"
+    }
+]
+course_entry = {
+    "key": "Course",
+    "elementToActOn": "//tbody/tr/td[1]",
+    "actions": course_entry_actions
+}
+
+extraction = {
+    "rootElementToExtractFrom": "//tbody/tr",
     "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "key": "data" 
-        }
+        first_name_entry,
+        course_entry
     ]
 }
 ```
@@ -951,669 +937,79 @@ extraction_rule = {
 #### _Java Script_
 ```js
 // action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+var actionRule = {
+    actionType: "ExtractFromDom"
+}
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "key": "data"
-        }
+var firstNameEntryActions = [
+    {
+        actionType: "GoToUrl",
+        argument: "{{$ --blank}}",
+        elementAttributeToActOn: "href",
+        elementToActOn: "Details",
+        locator: "LinkText"
+    },
+    {
+        actionType: "SwitchToWindow",
+        argument: "1"
+    }
+]
+var firstNameEntry = {
+    key: "FirstName",
+    elementToActOn: ".//td[contains(@id,'student_first_name')]",
+    actions: firstNameEntryActions
+}
+
+var courseEntryActions = [
+    {
+        actionType: "CloseAllChildWindows"
+    }
+]
+var courseEntry = {
+    key: "Course",
+    elementToActOn: "//tbody/tr/td[1]",
+    actions: courseEntryActions
+}
+
+var extraction = {
+    rootElementToExtractFrom: "//tbody/tr",
+    elementsToExtract: [
+        firstNameEntry,
+        courseEntry
     ]
-};
+}
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .elementToActOn(onElement: "./span[1]")
-    .setElementAttributeToActOn(onAttribute: "class");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
-
-***
-
-### _Example no. 8_
-Extracts the attribute value of the given element under all root elements, found in the page DOM and apply a pattern on it.
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "regularExpression": "foo bar",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "class",
-            RegularExpression = "foo bar",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "class",
-            RegularExpression = "foo bar",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "regularExpression": "foo bar",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
+ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
 
 // extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "class",
-            "regularExpression": "foo bar",
-            "key": "data"
-        }
-    ]
-};
-```
+ActionRule firstNameEntryActions1 = new ActionRule()
+        .setActionType("GoToUrl")
+        .setArgument("{{$ --blank}}")
+        .setElementToActOn("Details")
+        .setElementAttributeToActOn("href")
+        .setLocator("LinkText"));
 
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+ActionRule firstNameEntryActions2 = new ActionRule()
+        .setActionType("SwitchToWindow").setArgument("1"));   
 
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .elementToActOn(onElement: "./span[1]")
-    .setElementAttributeToActOn(onAttribute: "class")
-    .setRegularExpression(expression: "foo bar");
+ContentEntry firstNameEntry = new ContentEntry()
+        .setKey("FirstName")
+        .setElementToActOn(".//td[contains(@id,'student_first_name')]")
+        .setActions(firstNameEntryActions1, firstNameEntryActions2);
 
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
+ActionRule courseEntryActions = new ActionRule().setActionType("CloseAllChildWindows");
 
-***
+ContentEntry courseEntry = new ContentEntry()
+        .setKey("Course")
+        .setElementToActOn("//tbody/tr/td[1]")
+        .setActions(courseEntryActions);
 
-### _Example no. 9_
-Extracts the outer HTML of all root elements.
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementAttributeToActOn": "html",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementAttributeToActOn = "html",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementAttributeToActOn = "html",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementAttributeToActOn": "html",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
-
-// extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementAttributeToActOn": "html",
-            "key": "data"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementAttributeToActOn(onAttribute: "html");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
-
-***
-
-### _Example no. 10_
-Extracts the outer HTML of the given element under all root elements.
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "html",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "html",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "./span[1]",
-            ElementAttributeToActOn = "html",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "html",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
-
-// extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "./span[1]",
-            "elementAttributeToActOn": "html",
-            "key": "data"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementToActOn("./span[1]")
-    .setElementAttributeToActOn(onAttribute: "html");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
-
-***
-
-### _Example no. 11_
-Extracts inner text of the given absolute element for all root elements (will be the same for all extractions on the same page).
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "//p[1]",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "//p[1]",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
-
-// extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "key": "data"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementToActOn("//p[1]");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
-```
-
-***
-
-### _Example no. 11_
-Extracts the attribute value of the given absolute element for all root elements (will be the same for all extractions on the same page).
-
-#### _Action Rule, Extraction Rule (JSON)_
-```js
-{
-    "actionType": "ExtractFromSource",
-}
-```
-```js
-{
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "elementAttributeToActOn": "id",
-            "key": "data"
-        }
-    ]
-}
-```
-
-#### _Rhino Literal_
-Not supported by literal engine.
-
-#### _CSharp_
-```csharp
-// action rule - option no.1
-var actionRule = new ActionRule
-{
-    ActionType = WebPlugins.ExtractFromSource
-};
-
-// action rule - option no.2
-var actionRule = new
-{
-    ActionType = "ExtractFromSource"
-};
-
-// extraction rule - option no.1
-var extractionRule = new ExtractionRule
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new ContentEntry[]
-    {
-        new ContentEntry
-        {
-            ElementToActOn = "//p[1]",
-            ElementAttributeToActOn = "id",
-            Key = "data"
-        }
-    }
-};
-
-// extraction rule - option no.2
-var extractionRule = new
-{
-    RootElementToExtractFrom = "//div",
-    ElementsToExtract = new[]
-    {
-        new
-        {
-            ElementToActOn = "//p[1]",
-            ElementAttributeToActOn = "id",
-            Key = "data"
-        }
-    }
-};
-```
-
-#### _Python_
-```python
-# action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-}
-
-# extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "elementAttributeToActOn": "id",
-            "key": "data" 
-        }
-    ]
-}
-```
-
-#### _Java Script_
-```js
-// action rule
-action_rule = {
-    "actionType": "ExtractFromSource"
-};
-
-// extraction rule
-extraction_rule = {
-    "rootElementToExtractFrom": "//div",
-    "elementsToExtract": [
-        {
-            "elementToActOn": "//p[1]",
-            "elementAttributeToActOn": "id",
-            "key": "data"
-        }
-    ]
-};
-```
-
-#### _Java_
-```java
-// action rule
-ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
-
-// extration rule
-ContentEntry contentEntry = new ContentEntry(key: "data")
-    .setElementToActOn("//p[1]")
-    .setElementAttributeToActOn("id");
-
-ExtractionRule extractionRule = new ExtractionRule()
-    .setRootElementToExtractFrom(onElement: "//div")
-    .addElementToExtract(contentEntry);
+ExtractionRule extraction = new ExtractionRule()
+        .setRootElementToExtractFrom("//tbody/tr")
+        .setElementsToExtract(firstNameEntry, courseEntry);
 ```
