@@ -10,7 +10,7 @@ Executes JavaScript in the context of the currently selected frame or window.
 | Property             | Description                                                                      |
 |----------------------|----------------------------------------------------------------------------------|
 | _**argument**_       | Plugin conditions and additional information.                                    |
-| _**elementToActOn**_ | The locator value by which the element will be found.                            |
+| _**onElement**_ | The locator value by which the element will be found.                            |
 | _**locator**_        | The locator type by which the element will be found.                             |
 
 ## Command Line Arguments (CLI)
@@ -41,7 +41,7 @@ Executes script to change an element value, from ```document``` level.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}"
 }
 ```
@@ -55,7 +55,7 @@ execute script {document.getElementById('input_enabled').setAttribute('value', '
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExecuteScript,
+    Action = Plugins.ExecuteScript,
     Argument = "{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}"
 };
 ```
@@ -63,7 +63,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}"
 }
 ```
@@ -71,7 +71,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ExecuteScript",
+    action: "ExecuteScript",
     argument: "{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}"
 };
 ```
@@ -79,7 +79,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ExecuteScript")
+        .setAction("ExecuteScript")
         .setArgument("{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}");
 ```
 
@@ -94,9 +94,9 @@ Executes script to click on an element from ```Action Rule``` level.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{arguments[0].click();}",
-    "elementToActOn": "click_button",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -110,19 +110,19 @@ execute script {arguments[0].click();} on {click_button} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExecuteScript,
+    Action = Plugins.ExecuteScript,
     Argument = "{arguments[0].click();}",
-    ElementToActOn = "click_button",
-    Locator = LocatorType.Id
+    OnElement = "click_button",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{arguments[0].click();}",
-    "elementToActOn": "click_button",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -130,9 +130,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ExecuteScript",
+    action: "ExecuteScript",
     argument: "{arguments[0].click();}",
-    elementToActOn: "click_button",
+    onElement: "click_button",
     locator: "Id"
 };
 ```
@@ -140,9 +140,9 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ExecuteScript")
+        .setAction("ExecuteScript")
         .setArgument("{arguments[0].click();}")
-        .setElementToActOn("click_button")
+        .setOnElement("click_button")
         .setLocator("Id");
 ```
 
@@ -157,7 +157,7 @@ Executes script to scroll the page document, from ```document``` level with addi
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}"    
 }
 ```
@@ -171,7 +171,7 @@ execute script {{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0,
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExecuteScript,
+    Action = Plugins.ExecuteScript,
     Argument = "{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}",  
 };
 ```
@@ -179,7 +179,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ExecuteScript",
+    "action": "ExecuteScript",
     "argument": "{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}"   
 }
 ```
@@ -187,7 +187,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ExecuteScript",
+    action: "ExecuteScript",
     argument: "{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}"
 };
 ```
@@ -195,7 +195,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ExecuteScript")
+        .setAction("ExecuteScript")
         .setArgument("{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}");
 ```
 
@@ -211,18 +211,18 @@ Check the element under extraction. This action applies on current element when 
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"   
+    "action": "ExtractFromDom"   
 }
 
 // extraction rule
 {
     "rootElementToExtractFrom": "//input[@id='input_selected']",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "inner_text",
             "actions": [
                 {
-                    "actionType": "ExecuteScript",
+                    "action": "ExecuteScript",
                     "argument": ".checked=false;"
                 }
             ]
@@ -243,14 +243,14 @@ extract from page on {//input[@id='input_selected']}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
 var extraction = new ExtractionRule
 {
     RootElementToExtractFrom = "//input[@id='input_selected']",
-    ElementsToExtract = new[]
+    OnElements = new[]
     {
         new ContentEntry
         {
@@ -259,7 +259,7 @@ var extraction = new ExtractionRule
             {
                 new ActionRule
                 {
-                    ActionType = CommonPlugins.ExecuteScript,
+                    Action = Plugins.ExecuteScript,
                     Argument = ".checked=false;"
                 }
             }
@@ -272,18 +272,18 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"  
+    "action": "ExtractFromDom"  
 }
 
 # extraction rule
 extraction_rule = {
     "rootElementToExtractFrom": "//input[@id='input_selected']",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "inner_text",
             "actions": [
                 {
-                    "actionType": "ExecuteScript",
+                    "action": "ExecuteScript",
                     "argument": ".checked=false;"                    
                 }
             ]
@@ -296,18 +296,18 @@ extraction_rule = {
 ```js
 // action rule
 actionRule = {
-    actionType: "ExtractFromDom"  
+    action: "ExtractFromDom"  
 }
 
 // extraction rule
 extractionRule = {
     rootElementToExtractFrom: "//input[@id='input_selected']",
-    elementsToExtract: [
+    onElements: [
         {
             key: "inner_text",
             actions: [
                 {
-                    actionType: "ExecuteScript",
+                    action: "ExecuteScript",
                     argument: ".checked=false;"
                 }
             ]
@@ -319,16 +319,16 @@ extractionRule = {
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ActionRule actionRule = new ActionRule()
-        .setActionType("ExecuteScript")
+        .setAction("ExecuteScript")
         .setArgument(".checked=false;");
 
 ContentEntry contentEntry = new ContentEntry().setKey("inner_text").setActions(actionRule);
 
 ExtractionRule extractionRule = new ExtractionRule()
         .setRooElementToExtractFrom("//input[@id='input_selected']")
-        .setElementsToExtract(contentEntry);
+        .setOnElements(contentEntry);
 ```
