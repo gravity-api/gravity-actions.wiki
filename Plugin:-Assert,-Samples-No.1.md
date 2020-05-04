@@ -16,9 +16,9 @@ Assert that ```class``` attribute of an element _**equals**_ ```nav-link text-da
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --eq:nav-link text-dark}}",
-    "elementToActOn": "ul > li:nth-child(1) > a",
+    "onElement": "ul > li:nth-child(1) > a",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -33,9 +33,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --eq:nav-link text-dark}}",
-    ElementToActOn = "ul > li:nth-child(1) > a",
+    OnElement = "ul > li:nth-child(1) > a",
     Locator: LocatorType.CssSelector,
-    ElementAttributeToActOn = "class"
+    OnAttribute = "class"
 };
 ```
 
@@ -44,9 +44,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --eq:nav-link text-dark}}",
-    "elementToActOn": "ul > li:nth-child(1) > a",
+    "onElement": "ul > li:nth-child(1) > a",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -55,9 +55,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --eq:nav-link text-dark}}",
-    elementToActOn: "ul > li:nth-child(1) > a",
+    onElement: "ul > li:nth-child(1) > a",
     locator: "CssSelector",
-    elementAttributeToActOn: "class"
+    onAttribute: "class"
 };
 ```
 
@@ -66,9 +66,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --eq:nav-link text-dark}}")
-        .setElementToActOn("ul > li:nth-child(1) > a")
+        .setOnElement("ul > li:nth-child(1) > a")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("class");
+        .setOnAttribute("class");
 ```
 
 ***
@@ -81,9 +81,9 @@ Assert that ```class``` attribute of an element _**not equals**_ ```btn-default 
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --ne:btn-default btn}}",
-    "elementToActOn": "p:nth-child(3) > a",
+    "onElement": "p:nth-child(3) > a",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -98,9 +98,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --ne:btn-default btn}}",
-    ElementToActOn = "p:nth-child(3) > a",
+    OnElement = "p:nth-child(3) > a",
     Locator = LocatorType.CssSelector,
-    ElementAttributeToActOn = "class"
+    OnAttribute = "class"
 };
 ```
 
@@ -109,9 +109,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument" = "{{$ --attribute --ne:btn-default btn}}",
-    "elementToActOn": "p:nth-child(3) > a",
+    "onElement": "p:nth-child(3) > a",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -120,9 +120,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --ne:btn-default btn}}",
-    elementToActOn: "p:nth-child(3) > a",
+    onElement: "p:nth-child(3) > a",
     locator: "CssSelector",
-    elementAttributeToActOn: "class"
+    onAttribute: "class"
 };
 ```
 
@@ -131,9 +131,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --ne:btn-default btn}}")
-        .setElementToActOn("p:nth-child(3) > a")
+        .setOnElement("p:nth-child(3) > a")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("class");
+        .setOnAttribute("class");
 ```
 
 ***
@@ -146,9 +146,9 @@ Assert that ```class``` attribute of an element _**match**_ ```^btn btn-default$
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
-    "elementToActOn": "See the tutorial »",
+    "onElement": "See the tutorial »",
     "locator": "LinkText",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -163,9 +163,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --match:^btn btn-default$}}",
-    ElementToActOn = "See the tutorial »",
+    OnElement = "See the tutorial »",
     Locator = LocatorType.LinkText,
-    ElementAttributeToActOn = "class"
+    OnAttribute = "class"
 };
 ```
 
@@ -174,9 +174,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
-    "elementToActOn": "See the tutorial »",
+    "onElement": "See the tutorial »",
     "locator": "LinkText",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -185,9 +185,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --match:^btn btn-default$}}",
-    elementToActOn: "See the tutorial »",
+    onElement: "See the tutorial »",
     locator: "LinkText",
-    elementAttributeToActOn: "class"
+    onAttribute: "class"
 };
 ```
 
@@ -196,9 +196,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --match:^btn btn-default$}}")
-        .setElementToActOn("See the tutorial »")
+        .setOnElement("See the tutorial »")
         .setLocator("LinkText")
-        .setElementAttributeToActOn("class");
+        .setOnAttribute("class");
 ```
 
 ***
@@ -211,9 +211,9 @@ Assert that ```class``` attribute of an element _**not match**_ ```^btn-default 
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
-    "elementToActOn": "See the tutorial »",
+    "onElement": "See the tutorial »",
     "locator": "LinkText",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -228,9 +228,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --not_match:^btn-default btn$}}",
-    ElementToActOn = "See the tutorial »",
+    OnElement = "See the tutorial »",
     Locator = LocatorType.LinkText,
-    ElementAttributeToActOn = "class"
+    OnAttribute = "class"
 };
 ```
 
@@ -239,9 +239,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
-    "elementToActOn": "See the tutorial »",
+    "onElement": "See the tutorial »",
     "locator": "LinkText",
-    "elementAttributeToActOn": "class"
+    "onAttribute": "class"
 }
 ```
 
@@ -250,9 +250,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --not_match:^btn-default btn$}}",
-    elementToActOn: "See the tutorial »",
+    onElement: "See the tutorial »",
     locator: "LinkText",
-    elementAttributeToActOn: "class"
+    onAttribute: "class"
 };
 ```
 
@@ -261,9 +261,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --not_match:^btn-default btn$}}")
-        .setElementToActOn("See the tutorial »")
+        .setOnElement("See the tutorial »")
         .setLocator("LinkText")
-        .setElementAttributeToActOn("class");
+        .setOnAttribute("class");
 ```
 
 ***
@@ -276,9 +276,9 @@ Assert that ```number``` attribute of an element is _**greater than**_ ```1```.
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -293,9 +293,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --gt:1}}",
-    ElementToActOn = "#attribute_div",
+    OnElement = "#attribute_div",
     Locator = LocatorType.CssSelector,
-    ElementAttributeToActOn = "number"
+    OnAttribute = "number"
 };
 ```
 
@@ -304,9 +304,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -315,9 +315,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --gt:1}}",
-    elementToActOn: "#attribute_div",
+    onElement: "#attribute_div",
     locator: "CssSelector",
-    elementAttributeToActOn: "number"
+    onAttribute: "number"
 };
 ```
 
@@ -326,9 +326,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --gt:1}}")
-        .setElementToActOn("#attribute_div")
+        .setOnElement("#attribute_div")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("number");
+        .setOnAttribute("number");
 ```
 
 ***
@@ -341,9 +341,9 @@ Assert that ```number``` attribute of an element is _**lower than**_ ```1```.
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -358,9 +358,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --lt:1}}",
-    ElementToActOn = "#attribute_div",
+    OnElement = "#attribute_div",
     Locator = LocatorType.CssSelector,
-    ElementAttributeToActOn = "number"
+    OnAttribute = "number"
 };
 ```
 
@@ -369,9 +369,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -380,9 +380,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --lt:1}}",
-    elementToActOn: "#attribute_div",
+    onElement: "#attribute_div",
     locator: "CssSelector",
-    elementAttributeToActOn: "number"
+    onAttribute: "number"
 };
 ```
 
@@ -391,9 +391,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --lt:1}}")
-        .setElementToActOn("#attribute_div")
+        .setOnElement("#attribute_div")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("number");
+        .setOnAttribute("number");
 ```
 
 ***
@@ -406,9 +406,9 @@ Assert that ```number``` attribute of an element is _**greater or equal**_ ```1`
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -423,9 +423,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --ge:1}}",
-    ElementToActOn = "#attribute_div",
+    OnElement = "#attribute_div",
     Locator = LocatorType.CssSelector,
-    ElementAttributeToActOn = "number"
+    OnAttribute = "number"
 };
 ```
 
@@ -434,9 +434,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -445,9 +445,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --ge:1}}",
-    elementToActOn: "#attribute_div",
+    onElement: "#attribute_div",
     locator: "CssSelector",
-    elementAttributeToActOn: "number"
+    onAttribute: "number"
 };
 ```
 
@@ -456,9 +456,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --ge:1}}")
-        .setElementToActOn("#attribute_div")
+        .setOnElement("#attribute_div")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("number");
+        .setOnAttribute("number");
 ```
 
 ***
@@ -471,9 +471,9 @@ Assert that ```number``` attribute of an element is _**lower or equal**_ ```1```
 {
     "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -488,9 +488,9 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --attribute --le:1}}",
-    ElementToActOn = "#attribute_div",
+    OnElement = "#attribute_div",
     Locator = LocatorType.CssSelector,
-    ElementAttributeToActOn = "number"
+    OnAttribute = "number"
 };
 ```
 
@@ -499,9 +499,9 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "#attribute_div",
+    "onElement": "#attribute_div",
     "locator": "CssSelector",
-    "elementAttributeToActOn": "number"
+    "onAttribute": "number"
 }
 ```
 
@@ -510,9 +510,9 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --attribute --le:1}}",
-    elementToActOn: "#attribute_div",
+    onElement: "#attribute_div",
     locator: "CssSelector",
-    elementAttributeToActOn: "number"
+    onAttribute: "number"
 };
 ```
 
@@ -521,9 +521,9 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --attribute --le:1}}")
-        .setElementToActOn("#attribute_div")
+        .setOnElement("#attribute_div")
         .setLocator("CssSelector")
-        .setElementAttributeToActOn("number");
+        .setOnAttribute("number");
 ```
 
 ## Examples: _count_
@@ -538,7 +538,7 @@ Assert that ```//tbody/tr``` elements count _**equals**_ ```7```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --eq:7}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -553,7 +553,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --eq:7}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -562,7 +562,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --eq:7}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -571,7 +571,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --eq:7}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -580,7 +580,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --eq:7}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -593,7 +593,7 @@ Assert that ```//tbody/tr``` elements count _**not equals**_ ```10```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --ne:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -608,7 +608,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --ne:10}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -617,7 +617,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --ne:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -626,7 +626,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --ne:10}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -635,7 +635,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --ne:10}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -648,7 +648,7 @@ Assert that ```//tbody/tr``` elements count _**match**_ ```^\d{1}$```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --match:^\\d{1}$}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -663,7 +663,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --match:^\\d{1}$}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -672,7 +672,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --match:^\\d{1}$}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -681,7 +681,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --match:^\\d{1}$}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -690,7 +690,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --match:^\\d{1}$}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -703,7 +703,7 @@ Assert that ```//tbody/tr``` elements count _**not match**_ ```^1\d+$```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --not_match:^1\\d+$}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -718,7 +718,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --not_match:^1\\d+$}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -727,7 +727,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --not_match:^1\\d+$}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -736,7 +736,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --not_match:^1\\d+$}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -745,7 +745,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --not_match:^1\\d+$}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -758,7 +758,7 @@ Assert that ```//tbody/tr``` elements count is _**greater than**_ ```1```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -773,7 +773,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --gt:1}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -782,7 +782,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -791,7 +791,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --gt:1}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -800,7 +800,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --gt:1}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -813,7 +813,7 @@ Assert that ```//tbody/tr``` elements count is _**lower than**_ ```10```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --lt:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -828,7 +828,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --lt:10}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -837,7 +837,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --lt:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -846,7 +846,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --lt:10}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -855,7 +855,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --lt:10}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -868,7 +868,7 @@ Assert that ```//tbody/tr``` elements count is _**greater or equal**_ ```1```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -883,7 +883,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --ge:1}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -892,7 +892,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -901,7 +901,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --ge:1}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -910,7 +910,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --ge:1}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ***
@@ -923,7 +923,7 @@ Assert that ```//tbody/tr``` elements count is _**lower or equal**_ ```[10]```.
 {
     "actionType": "Assert",
     "argument": "{{$ --count --le:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -938,7 +938,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --count --le:10}}",
-    ElementToActOn = "//tbody/tr"
+    OnElement = "//tbody/tr"
 };
 ```
 
@@ -947,7 +947,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --count --le:10}}",
-    "elementToActOn": "//tbody/tr"
+    "onElement": "//tbody/tr"
 }
 ```
 
@@ -956,7 +956,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --count --le:10}}",
-    elementToActOn: "//tbody/tr"
+    onElement: "//tbody/tr"
 };
 ```
 
@@ -965,7 +965,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --count --le:10}}")
-        .setElementToActOn("//tbody/tr");
+        .setOnElement("//tbody/tr");
 ```
 
 ## Examples: _disabled_
@@ -980,7 +980,7 @@ Assert that ```<input id="input_disabled">``` element is ```disabled```.
 {
     "actionType": "Assert",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "input_disabled",
+    "onElement": "input_disabled",
     "locator": "Id"
 }
 ```
@@ -996,7 +996,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --disabled}}",
-    ElementToActOn = "input_disabled",
+    OnElement = "input_disabled",
     Locator = LocatorType.Id
 };
 ```
@@ -1006,7 +1006,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "input_disabled",
+    "onElement": "input_disabled",
     "locator": "Id"
 }
 ```
@@ -1016,7 +1016,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --disabled}}",
-    elementToActOn: "input_disabled",
+    onElement: "input_disabled",
     locator: "Id"
 };
 ```
@@ -1026,6 +1026,6 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --disabled}}")
-        .setElementToActOn("input_disabled")
+        .setOnElement("input_disabled")
         .setLocator("Id")
 ```
