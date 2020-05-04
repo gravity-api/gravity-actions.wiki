@@ -44,22 +44,22 @@ condition {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -164,22 +164,22 @@ condition {{$ --driver --ne:not_a_driver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --driver --ne:not_a_driver}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -284,22 +284,22 @@ condition {{$ --driver --match:RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --driver --match:RemoteWebDriver}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -404,22 +404,22 @@ condition {{$ --driver --not_match:not_a_driver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --driver --not_match:not_a_driver}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -519,18 +519,18 @@ condition {{$ --enabled}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "argument": "{{$ --enabled}}",
     OnElement = "input_enabled",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -622,18 +622,18 @@ condition {{$ --exists}} on {input_hidden} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "argument": "{{$ --exists}}",
     OnElement = "input_hidden",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -725,18 +725,18 @@ condition {{$ --hidden}} on {input_hidden} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "argument": "{{$ --hidden}}",
     OnElement = "input_hidden",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -828,18 +828,18 @@ condition {{$ --not_exists}} on {no_element} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "argument": "{{$ --not_exists}}",
     OnElement = "no_element",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -933,18 +933,18 @@ condition {{$ --not_selected}} on {input_not_selected} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "argument": "{{$ --not_selected}}",
     OnElement = "input_not_selected",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
