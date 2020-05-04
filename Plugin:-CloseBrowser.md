@@ -23,7 +23,7 @@ Quits this driver, closing every associated window.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "CloseBrowser"
+    "action": "CloseBrowser"
 }
 ```
 
@@ -37,31 +37,31 @@ close browser
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.CloseBrowser
+    Action = Plugins.CloseBrowser
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "CloseBrowser"
+    Action = "CloseBrowser"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "CloseBrowser"
+    "action": "CloseBrowser"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "CloseBrowser"
+    action: "CloseBrowser"
 };
 ```
 
 #### _Java_
 ```java
-ActionRule actionRule = new ActionRule().setActionType("CloseBrowser");
+ActionRule actionRule = new ActionRule().setAction("CloseBrowser");
 ```
