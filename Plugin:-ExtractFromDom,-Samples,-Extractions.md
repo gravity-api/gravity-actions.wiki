@@ -9,13 +9,13 @@ Extract all students ```First Name``` into a table with ```FirstName``` column.
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -34,7 +34,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
@@ -44,8 +44,8 @@ var contentEntries = new[]
 };
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = contentEntries
+    OnRootElements = "//td[contains(@id,'student_first_name')]",
+    OnElements = contentEntries
 };
 ```
 
@@ -53,7 +53,7 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
@@ -63,8 +63,8 @@ content_entries = [
     }
 ]
 extraction = {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": content_entries
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": content_entries
 }
 ```
 
@@ -72,7 +72,7 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
@@ -82,15 +82,15 @@ var contentEntries = [
     }
 ]
 var extraction = {
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: content_entries
+    onRootElements: "//td[contains(@id,'student_first_name')]",
+    onElements: content_entries
 }
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ContentEntry[] contentEntries = new EntriesBuilder()
@@ -98,8 +98,8 @@ ContentEntry[] contentEntries = new EntriesBuilder()
         .build();
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
-        .setElementsToExtract(contentEntries);
+        .setOnRootElements("//td[contains(@id,'student_first_name')]")
+        .setOnElements(contentEntries);
 ```
 
 ***
@@ -114,13 +114,13 @@ Extract only the first character from all students ```First Name``` into a table
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": [
         {
             "key": "FirstName",
             "regularExpression": "^\\w{1}"
@@ -140,7 +140,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
@@ -150,8 +150,8 @@ var contentEntries = new[]
 };
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = contentEntries
+    OnRootElements = "//td[contains(@id,'student_first_name')]",
+    OnElements = contentEntries
 };
 ```
 
@@ -159,7 +159,7 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
@@ -170,8 +170,8 @@ content_entries = [
     }
 ]
 extraction = {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": content_entries
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": content_entries
 }
 ```
 
@@ -179,7 +179,7 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
@@ -190,15 +190,15 @@ var contentEntries = [
     }
 ]
 var extraction = {
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: content_entries
+    onRootElements: "//td[contains(@id,'student_first_name')]",
+    onElements: content_entries
 }
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ContentEntry[] contentEntries = new EntriesBuilder()
@@ -209,8 +209,8 @@ ContentEntry[] contentEntries = new EntriesBuilder()
         .build();
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
-        .setElementsToExtract(contentEntries);
+        .setOnRootElements("//td[contains(@id,'student_first_name')]")
+        .setOnElements(contentEntries);
 ```
 
 ***
@@ -225,16 +225,16 @@ Extract the HTML ``id`` property, from all students ```First Name``` HTML elemen
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": [
         {
             "key": "FirstName",
-            "elementAttributeToActOn": "id"
+            "onAttribute": "id"
         }
     ]
 }
@@ -251,18 +251,18 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
 var contentEntries = new[]
 {
-    new ContentEntry { Key = "FirstName", ElementAttributeToActOn: "id" }
+    new ContentEntry { Key = "FirstName", OnAttribute: "id" }
 }
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = contentEntries
+    OnRootElements = "//td[contains(@id,'student_first_name')]",
+    OnElements = contentEntries
 };
 ```
 
@@ -270,19 +270,19 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
 content_entries = [
     {
         "key": "FirstName",
-        "elementAttributeToActOn": "id"
+        "onAttribute": "id"
     }
 ]
 extraction = {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": content_entries
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": content_entries
 }
 ```
 
@@ -290,38 +290,38 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
 var contentEntries = [
     {
         key: "FirstName",
-        elementAttributeToActOn: "id"
+        onAttribute: "id"
     }
 ]
 var extraction = {
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: content_entries
+    onRootElements: "//td[contains(@id,'student_first_name')]",
+    onElements: content_entries
 }
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ContentEntry[] contentEntries = new EntriesBuilder()
         .addEntries(
             new ContentEntry()
                     .setKey("FirstName")
-                    .setElementAttributeToActOn("id"))
+                    .setOnAttribute("id"))
         .build();
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
-        .setElementsToExtract(contentEntries);
+        .setOnRootElements("//td[contains(@id,'student_first_name')]")
+        .setOnElements(contentEntries);
 ```
 
 ***
@@ -338,20 +338,20 @@ Extract all students ```First Name``` and ```Last Name``` into a table with ```F
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": [
+    "onRootElements": "//tbody/tr",
+    "onElements": [
         {
             "key": "FirstName",
-            "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+            "onElement": ".//td[contains(@id,'student_first_name')]"
         },
         {
             "key": "LastName",
-            "elementToActOn": ".//td[contains(@id,'student_last_name')]"
+            "onElement": ".//td[contains(@id,'student_last_name')]"
         }        
     ]
 }
@@ -369,7 +369,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
@@ -378,18 +378,18 @@ var contentEntries = new[]
     new ContentEntry
     { 
         Key = "FirstName",
-        ElementToActOn: ".//td[contains(@id,'student_first_name')]"
+        OnElement: ".//td[contains(@id,'student_first_name')]"
     },
     new ContentEntry
     { 
         Key = "LastName",
-        ElementToActOn: ".//td[contains(@id,'student_last_name')]"
+        OnElement: ".//td[contains(@id,'student_last_name')]"
     }    
 };
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//tbody/tr",
-    ElementsToExtract = contentEntries
+    OnRootElements = "//tbody/tr",
+    OnElements = contentEntries
 };
 ```
 
@@ -397,23 +397,23 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
 content_entries = [
     {
         "key": "FirstName",
-        "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+        "onElement": ".//td[contains(@id,'student_first_name')]"
     },
     {
         "key": "LastName",
-        "elementToActOn": ".//td[contains(@id,'student_last_name')]"
+        "onElement": ".//td[contains(@id,'student_last_name')]"
     } 
 ]
 extraction = {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": content_entries
+    "onRootElements": "//tbody/tr",
+    "onElements": content_entries
 }
 ```
 
@@ -421,45 +421,45 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
 var contentEntries = [
     {
         key: "FirstName",
-        elementToActOn: ".//td[contains(@id,'student_first_name')]"
+        onElement: ".//td[contains(@id,'student_first_name')]"
     },
     {
         key: "LastName",
-        elementToActOn: ".//td[contains(@id,'student_last_name')]"
+        onElement: ".//td[contains(@id,'student_last_name')]"
     } 
 ]
 var extraction = {
-    rootElementToExtractFrom: "//tbody/tr",
-    elementsToExtract: content_entries
+    onRootElements: "//tbody/tr",
+    onElements: content_entries
 }
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ContentEntry[] contentEntries = new EntriesBuilder()
         .addEntries(
             new ContentEntry()
                     .setKey("FirstName")
-                    .setElementToActOn(".//td[contains(@id,'student_first_name')]"),
+                    .setOnElement(".//td[contains(@id,'student_first_name')]"),
             new ContentEntry()
                     .setKey("LastName")
-                    .setElementToActOn(".//td[contains(@id,'student_last_name')]"))
+                    .setOnElement(".//td[contains(@id,'student_last_name')]"))
         .build();
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//tbody/tr")
-        .setElementsToExtract(contentEntries);
+        .setOnRootElements("//tbody/tr")
+        .setOnElements(contentEntries);
 ```
 
 ### _Example no. 5_
@@ -472,16 +472,16 @@ Extract the ```HTML Markup``` of all students ```First Name``` HTML element, int
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": [
         {
             "key": "FirstName",
-            "elementAttributeToActOn": "html"
+            "onAttribute": "html"
         }
     ]
 }
@@ -498,18 +498,18 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
 var contentEntries = new[]
 {
-    new ContentEntry { Key = "FirstName", ElementAttributeToActOn: "html" }
+    new ContentEntry { Key = "FirstName", OnAttribute: "html" }
 };
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = contentEntries
+    OnRootElements = "//td[contains(@id,'student_first_name')]",
+    OnElements = contentEntries
 };
 ```
 
@@ -517,19 +517,19 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
 content_entries = [
     {
         "key": "FirstName",
-        "elementAttributeToActOn": "html"
+        "onAttribute": "html"
     }
 ]
 extraction = {
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": content_entries
+    "onRootElements": "//td[contains(@id,'student_first_name')]",
+    "onElements": content_entries
 }
 ```
 
@@ -537,38 +537,38 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
 var contentEntries = [
     {
         key: "FirstName",
-        elementAttributeToActOn: "html"
+        onAttribute: "html"
     }
 ]
 var extraction = {
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: content_entries
+    onRootElements: "//td[contains(@id,'student_first_name')]",
+    onElements: content_entries
 }
 ```
 
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ContentEntry[] contentEntries = new EntriesBuilder()
         .addEntries(
             new ContentEntry()
                     .setKey("FirstName")
-                    .setElementAttributeToActOn("html"))
+                    .setOnAttribute("html"))
         .build();
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
-        .setElementsToExtract(contentEntries);
+        .setOnRootElements("//td[contains(@id,'student_first_name')]")
+        .setOnElements(contentEntries);
 ```
 
 ***
@@ -585,30 +585,30 @@ Extract all students ```First Name``` and ```First Course``` from ```Details``` 
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": [
+    "onRootElements": "//tbody/tr",
+    "onElements": [
         {
             "key": "FirstName",
-            "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+            "onElement": ".//td[contains(@id,'student_first_name')]",
             "actions": [
                 {
-                    "actionType": "Click",
-                    "elementToActOn": "Details",
+                    "action": "Click",
+                    "onElement": "Details",
                     "locator": "LinkText"
                 }
             ]
         },
         {
             "key": "Course",
-            "elementToActOn": "//tbody/tr/td[1]",
+            "onElement": "//tbody/tr/td[1]",
             "actions": [
                 {
-                    "actionType": "NavigateBack"
+                    "action": "NavigateBack"
                 }
             ]            
         }
@@ -630,7 +630,7 @@ extract from dom on {//tbody/tr}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
@@ -638,33 +638,33 @@ var firstNameEntryActions = new[]
 {
     new ActionRule
     {
-        ActionType = CommonPlugins.Click,
-        ElementToActOn = "Details",
-        Locator = LocatorType.LinkText
+        Action = Plugins.Click,
+        OnElement = "Details",
+        Locator = Locators.LinkText
     }
 };
 var firstNameEntry = new ContentEntry
 {
     Key = "FirstName",
-    ElementToActOn = ".//td[contains(@id,'student_first_name')]",
+    OnElement = ".//td[contains(@id,'student_first_name')]",
     Actions = firstNameEntryActions
 };
 
 var courseEntryActions = new[]
 {
-    new ActionRule { ActionType = WebPlugins.NavigateBack }
+    new ActionRule { Action = Plugins.NavigateBack }
 };
 var courseEntry = new ContentEntry
 {
     Key = "Course",
-    ElementToActOn = "//tbody/tr/td[1]",
+    OnElement = "//tbody/tr/td[1]",
     Actions = courseEntryActions
 };
 
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//tbody/tr",
-    ElementsToExtract = new[] { firstNameEntry, courseEntry }
+    OnRootElements = "//tbody/tr",
+    OnElements = new[] { firstNameEntry, courseEntry }
 };
 ```
 
@@ -672,37 +672,37 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
 first_name_entry_actions = [
     {
-        "actionType": "Click",
-        "elementToActOn": "Details",
+        "action": "Click",
+        "onElement": "Details",
         "locator": "LinkText"
     }
 ]
 first_name_entry = {
     "key": "FirstName",
-    "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+    "onElement": ".//td[contains(@id,'student_first_name')]",
     "actions": first_name_entry_actions
 }
 
 course_entry_actions = [
     {
-        "actionType": "NavigateBack"
+        "action": "NavigateBack"
     }
 ]
 course_entry = {
     "key": "Course",
-    "elementToActOn": "//tbody/tr/td[1]",
+    "onElement": "//tbody/tr/td[1]",
     "actions": course_entry_actions
 }
 
 extraction = {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": [
+    "onRootElements": "//tbody/tr",
+    "onElements": [
         first_name_entry,
         course_entry
     ]
@@ -713,37 +713,37 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
 var firstNameEntryActions = [
     {
-        actionType: "Click",
-        elementToActOn: "Details",
+        action: "Click",
+        onElement: "Details",
         locator: "LinkText"
     }
 ]
 var firstNameEntry = {
     key: "FirstName",
-    elementToActOn: ".//td[contains(@id,'student_first_name')]",
+    onElement: ".//td[contains(@id,'student_first_name')]",
     actions: firstNameEntryActions
 }
 
 var courseEntryActions = [
     {
-        actionType: "NavigateBack"
+        action: "NavigateBack"
     }
 ]
 var courseEntry = {
     key: "Course",
-    elementToActOn: "//tbody/tr/td[1]",
+    onElement: "//tbody/tr/td[1]",
     actions: courseEntryActions
 }
 
 var extraction = {
-    rootElementToExtractFrom: "//tbody/tr",
-    elementsToExtract: [
+    onRootElements: "//tbody/tr",
+    onElements: [
         firstNameEntry,
         courseEntry
     ]
@@ -753,27 +753,27 @@ var extraction = {
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ActionRule firstNameEntryActions = new ActionRule()
-        .setActionType("Click").setElementToActOn("Details").setLocator("LinkText"));
+        .setAction("Click").setOnElement("Details").setLocator("LinkText"));
 
 ContentEntry firstNameEntry = new ContentEntry()
         .setKey("FirstName")
-        .setElementToActOn(".//td[contains(@id,'student_first_name')]")
+        .setOnElement(".//td[contains(@id,'student_first_name')]")
         .setActions(firstNameEntryActions);
 
-ActionRule courseEntryActions = new ActionRule().setActionType("NavigateBack");
+ActionRule courseEntryActions = new ActionRule().setAction("NavigateBack");
 
 ContentEntry courseEntry = new ContentEntry()
         .setKey("Course")
-        .setElementToActOn("//tbody/tr/td[1]")
+        .setOnElement("//tbody/tr/td[1]")
         .setActions(courseEntryActions);
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//tbody/tr")
-        .setElementsToExtract(firstNameEntry, courseEntry);
+        .setOnRootElements("//tbody/tr")
+        .setOnElements(firstNameEntry, courseEntry);
 ```
 
 ***
@@ -790,36 +790,36 @@ Extract all students ```First Name``` and ```First Course``` from ```Details``` 
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": [
+    "onRootElements": "//tbody/tr",
+    "onElements": [
         {
             "key": "FirstName",
-            "elementToActOn": ".//td[contains(@id,'student_first_name')]"
+            "onElement": ".//td[contains(@id,'student_first_name')]"
             "actions": [
                 {
-                    "actionType": "GoToUrl",
+                    "action": "GoToUrl",
                     "argument": "{{$ --blank}}",
-                    "elementAttributeToActOn": "href",
-                    "elementToActOn": "Details",
+                    "onAttribute": "href",
+                    "onElement": "Details",
                     "locator": "LinkText"
                 },
                 {
-                    "actionType": "SwitchToWindow",
+                    "action": "SwitchToWindow",
                     "argument": "1"
                 }
             ]
         },
         {
             "key": "Course",
-            "elementToActOn": "//tbody/tr/td[1]",
+            "onElement": "//tbody/tr/td[1]",
             "actions": [
                 {
-                    "actionType": "CloseAllChildWindows"
+                    "action": "CloseAllChildWindows"
                 }
             ]            
         }
@@ -842,7 +842,7 @@ extract from dom on {//tbody/tr}
 // action rule
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ExtractFromDom
+    Action = Plugins.ExtractFromDom
 };
 
 // extraction rule
@@ -850,40 +850,40 @@ var firstNameEntryActions = new[]
 {
     new ActionRule
     {
-        ActionType = WebPlugins.GoToUrl,
+        Action = Plugins.GoToUrl,
         Argument = "{{$ --blank}}",
-        ElementToActOn = "Details",
-        ElementAttributeToActOn = "href",
-        Locator = LocatorType.LinkText
+        OnElement = "Details",
+        OnAttribute = "href",
+        Locator = Locators.LinkText
     },
     new ActionRule
     {
-        ActionType = WebPlugins.SwitchToWindow,
+        Action = Plugins.SwitchToWindow,
         Argument = "1"
     }
 };
 var firstNameEntry = new ContentEntry
 {
     Key = "FirstName",
-    ElementToActOn = ".//td[contains(@id,'student_first_name')]",
+    OnElement = ".//td[contains(@id,'student_first_name')]",
     Actions = firstNameEntryActions
 };
 
 var courseEntryActions = new[]
 {
-    new ActionRule { ActionType = WebPlugins.CloseAllChildWindows }
+    new ActionRule { Action = Plugins.CloseAllChildWindows }
 };
 var courseEntry = new ContentEntry
 {
     Key = "Course",
-    ElementToActOn = "//tbody/tr/td[1]",
+    OnElement = "//tbody/tr/td[1]",
     Actions = courseEntryActions
 };
 
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//tbody/tr",
-    ElementsToExtract = new[] { firstNameEntry, courseEntry }
+    OnRootElements = "//tbody/tr",
+    OnElements = new[] { firstNameEntry, courseEntry }
 };
 ```
 
@@ -891,43 +891,43 @@ var extraction = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 # extraction rule
 first_name_entry_actions = [
     {
-        "actionType": "GoToUrl",
+        "action": "GoToUrl",
         "argument": "{{$ --blank}}",
-        "elementAttributeToActOn": "href",
-        "elementToActOn": "Details",
+        "onAttribute": "href",
+        "onElement": "Details",
         "locator": "LinkText"
     },
     {
-        "actionType": "SwitchToWindow",
+        "action": "SwitchToWindow",
         "argument": "1"
     }
 ]
 first_name_entry = {
     "key": "FirstName",
-    "elementToActOn": ".//td[contains(@id,'student_first_name')]",
+    "onElement": ".//td[contains(@id,'student_first_name')]",
     "actions": first_name_entry_actions
 }
 
 course_entry_actions = [
     {
-        "actionType": "CloseAllChildWindows"
+        "action": "CloseAllChildWindows"
     }
 ]
 course_entry = {
     "key": "Course",
-    "elementToActOn": "//tbody/tr/td[1]",
+    "onElement": "//tbody/tr/td[1]",
     "actions": course_entry_actions
 }
 
 extraction = {
-    "rootElementToExtractFrom": "//tbody/tr",
-    "elementsToExtract": [
+    "onRootElements": "//tbody/tr",
+    "onElements": [
         first_name_entry,
         course_entry
     ]
@@ -938,43 +938,43 @@ extraction = {
 ```js
 // action rule
 var actionRule = {
-    actionType: "ExtractFromDom"
+    action: "ExtractFromDom"
 }
 
 // extraction rule
 var firstNameEntryActions = [
     {
-        actionType: "GoToUrl",
+        action: "GoToUrl",
         argument: "{{$ --blank}}",
-        elementAttributeToActOn: "href",
-        elementToActOn: "Details",
+        onAttribute: "href",
+        onElement: "Details",
         locator: "LinkText"
     },
     {
-        actionType: "SwitchToWindow",
+        action: "SwitchToWindow",
         argument: "1"
     }
 ]
 var firstNameEntry = {
     key: "FirstName",
-    elementToActOn: ".//td[contains(@id,'student_first_name')]",
+    onElement: ".//td[contains(@id,'student_first_name')]",
     actions: firstNameEntryActions
 }
 
 var courseEntryActions = [
     {
-        actionType: "CloseAllChildWindows"
+        action: "CloseAllChildWindows"
     }
 ]
 var courseEntry = {
     key: "Course",
-    elementToActOn: "//tbody/tr/td[1]",
+    onElement: "//tbody/tr/td[1]",
     actions: courseEntryActions
 }
 
 var extraction = {
-    rootElementToExtractFrom: "//tbody/tr",
-    elementsToExtract: [
+    onRootElements: "//tbody/tr",
+    onElements: [
         firstNameEntry,
         courseEntry
     ]
@@ -984,32 +984,32 @@ var extraction = {
 #### _Java_
 ```java
 // action rule
-ActionRule actionRule = new ActionRule().setActionType("ExtractFromDom");
+ActionRule actionRule = new ActionRule().setAction("ExtractFromDom");
 
 // extraction rule
 ActionRule firstNameEntryActions1 = new ActionRule()
-        .setActionType("GoToUrl")
+        .setAction("GoToUrl")
         .setArgument("{{$ --blank}}")
-        .setElementToActOn("Details")
-        .setElementAttributeToActOn("href")
+        .setOnElement("Details")
+        .setOnAttribute("href")
         .setLocator("LinkText"));
 
 ActionRule firstNameEntryActions2 = new ActionRule()
-        .setActionType("SwitchToWindow").setArgument("1"));   
+        .setAction("SwitchToWindow").setArgument("1"));   
 
 ContentEntry firstNameEntry = new ContentEntry()
         .setKey("FirstName")
-        .setElementToActOn(".//td[contains(@id,'student_first_name')]")
+        .setOnElement(".//td[contains(@id,'student_first_name')]")
         .setActions(firstNameEntryActions1, firstNameEntryActions2);
 
-ActionRule courseEntryActions = new ActionRule().setActionType("CloseAllChildWindows");
+ActionRule courseEntryActions = new ActionRule().setAction("CloseAllChildWindows");
 
 ContentEntry courseEntry = new ContentEntry()
         .setKey("Course")
-        .setElementToActOn("//tbody/tr/td[1]")
+        .setOnElement("//tbody/tr/td[1]")
         .setActions(courseEntryActions);
 
 ExtractionRule extraction = new ExtractionRule()
-        .setRootElementToExtractFrom("//tbody/tr")
-        .setElementsToExtract(firstNameEntry, courseEntry);
+        .setOnRootElements("//tbody/tr")
+        .setOnElements(firstNameEntry, courseEntry);
 ```
