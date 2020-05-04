@@ -49,7 +49,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -57,7 +57,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.SQLServer,
+        Type = DataSourcesList.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         Repository = "StudentsTable"
     },
@@ -180,7 +180,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -188,7 +188,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.SQLServer,
+        Type = DataSourcesList.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         Repository = "StudentsTable",
         WritePerEntry = true
@@ -311,7 +311,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -319,7 +319,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.CSV,
+        Type = DataSourcesList.CSV,
         Source = "Data/StudentsTable.csv"
     },
     OnRootElement = "//td[contains(@id,'student_first_name')]",
@@ -437,7 +437,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -445,7 +445,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.CSV,
+        Type = DataSourcesList.CSV,
         Source = "Data/StudentsTable.csv",
         WritePerEntry = true
     },
@@ -564,7 +564,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -572,7 +572,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.JSON,
+        Type = DataSourcesList.JSON,
         Source = "Data/StudentsTable.json"
     },
     OnRootElement = "//td[contains(@id,'student_first_name')]",
@@ -690,7 +690,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -698,7 +698,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.JSON,
+        Type = DataSourcesList.JSON,
         Source = "Data/StudentsTable.json",
         WritePerEntry = true
     },
@@ -817,7 +817,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -825,7 +825,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.XML,
+        Type = DataSourcesList.XML,
         Source = "Data/StudentsTable.xml"
     },
     OnRootElement = "//td[contains(@id,'student_first_name')]",
@@ -943,7 +943,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -951,7 +951,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.XML,
+        Type = DataSourcesList.XML,
         Source = "Data/StudentsTable.xml",
         WritePerEntry = true
     },
@@ -1076,7 +1076,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -1084,7 +1084,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.RestApi,
+        Type = DataSourcesList.RestApi,
         Source = "http://www.@foo-bar.io/data"
     },
     OnRootElement = "//td[contains(@id,'student_first_name')]",
@@ -1208,7 +1208,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromSource
+    Action = PluginsList.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -1216,7 +1216,7 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceTypes.RestApi,
+        Type = DataSourcesList.RestApi,
         Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },
