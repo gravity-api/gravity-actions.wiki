@@ -25,7 +25,7 @@ Close the given window by it's position index, quitting the browser if it is the
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "CloseWindow",
+    "action": "CloseWindow",
     "argument": "2"
 }
 ```
@@ -40,14 +40,14 @@ close window {2}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.CloseWindow,
+    Action = Plugins.CloseWindow,
     Argument = "2"
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "CloseBrowser",
+    Action = "CloseBrowser",
     Argument = "2"
 };
 ```
@@ -55,7 +55,7 @@ var actionRule = new
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "CloseWindow",
+    "action": "CloseWindow",
     "argument": "2"
 }
 ```
@@ -63,7 +63,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "CloseWindow",
+    action: "CloseWindow",
     argument: "2"
 };
 ```
@@ -71,6 +71,6 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("CloseWindow")
+        .setAction("CloseWindow")
         .setArgument("2");
 ```
