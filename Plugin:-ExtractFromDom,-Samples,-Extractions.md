@@ -34,7 +34,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -140,7 +140,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -251,7 +251,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -369,7 +369,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -498,7 +498,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -630,7 +630,7 @@ extract from dom on {//tbody/tr}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -638,9 +638,9 @@ var firstNameEntryActions = new[]
 {
     new ActionRule
     {
-        Action = Plugins.Click,
+        Action = PluginsList.Click,
         OnElement = "Details",
-        Locator = Locators.LinkText
+        Locator = LocatorsList.LinkText
     }
 };
 var firstNameEntry = new ContentEntry
@@ -652,7 +652,7 @@ var firstNameEntry = new ContentEntry
 
 var courseEntryActions = new[]
 {
-    new ActionRule { Action = Plugins.NavigateBack }
+    new ActionRule { Action = PluginsList.NavigateBack }
 };
 var courseEntry = new ContentEntry
 {
@@ -842,7 +842,7 @@ extract from dom on {//tbody/tr}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
@@ -850,15 +850,15 @@ var firstNameEntryActions = new[]
 {
     new ActionRule
     {
-        Action = Plugins.GoToUrl,
+        Action = PluginsList.GoToUrl,
         Argument = "{{$ --blank}}",
         OnElement = "Details",
         OnAttribute = "href",
-        Locator = Locators.LinkText
+        Locator = LocatorsList.LinkText
     },
     new ActionRule
     {
-        Action = Plugins.SwitchToWindow,
+        Action = PluginsList.SwitchToWindow,
         Argument = "1"
     }
 };
@@ -871,7 +871,7 @@ var firstNameEntry = new ContentEntry
 
 var courseEntryActions = new[]
 {
-    new ActionRule { Action = Plugins.CloseAllChildWindows }
+    new ActionRule { Action = PluginsList.CloseAllChildWindows }
 };
 var courseEntry = new ContentEntry
 {
