@@ -14,7 +14,7 @@ Assert that ```class``` attribute of an element _**equals**_ ```nav-link text-da
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --eq:nav-link text-dark}}",
     "onElement": "ul > li:nth-child(1) > a",
     "locator": "CssSelector",
@@ -31,10 +31,10 @@ assert {{$ --attribute --eq:btn btn-default}} from {class} on {ul > li:nth-child
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --eq:nav-link text-dark}}",
     OnElement = "ul > li:nth-child(1) > a",
-    Locator: LocatorType.CssSelector,
+    Locator: Locators.CssSelector,
     OnAttribute = "class"
 };
 ```
@@ -42,7 +42,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --eq:nav-link text-dark}}",
     "onElement": "ul > li:nth-child(1) > a",
     "locator": "CssSelector",
@@ -53,7 +53,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --eq:nav-link text-dark}}",
     onElement: "ul > li:nth-child(1) > a",
     locator: "CssSelector",
@@ -64,7 +64,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --eq:nav-link text-dark}}")
         .setOnElement("ul > li:nth-child(1) > a")
         .setLocator("CssSelector")
@@ -79,7 +79,7 @@ Assert that ```class``` attribute of an element _**not equals**_ ```btn-default 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --ne:btn-default btn}}",
     "onElement": "p:nth-child(3) > a",
     "locator": "CssSelector",
@@ -96,10 +96,10 @@ assert {{$ --attribute --ne:btn btn-default}} from {class} on {ul > li:nth-child
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --ne:btn-default btn}}",
     OnElement = "p:nth-child(3) > a",
-    Locator = LocatorType.CssSelector,
+    Locator = Locators.CssSelector,
     OnAttribute = "class"
 };
 ```
@@ -107,7 +107,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument" = "{{$ --attribute --ne:btn-default btn}}",
     "onElement": "p:nth-child(3) > a",
     "locator": "CssSelector",
@@ -118,7 +118,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --ne:btn-default btn}}",
     onElement: "p:nth-child(3) > a",
     locator: "CssSelector",
@@ -129,7 +129,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --ne:btn-default btn}}")
         .setOnElement("p:nth-child(3) > a")
         .setLocator("CssSelector")
@@ -144,7 +144,7 @@ Assert that ```class``` attribute of an element _**match**_ ```^btn btn-default$
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
     "onElement": "See the tutorial »",
     "locator": "LinkText",
@@ -161,10 +161,10 @@ assert {{$ --attribute --match:^btn btn-default$}} from {class} on {See the tuto
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --match:^btn btn-default$}}",
     OnElement = "See the tutorial »",
-    Locator = LocatorType.LinkText,
+    Locator = Locators.LinkText,
     OnAttribute = "class"
 };
 ```
@@ -172,7 +172,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
     "onElement": "See the tutorial »",
     "locator": "LinkText",
@@ -183,7 +183,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --match:^btn btn-default$}}",
     onElement: "See the tutorial »",
     locator: "LinkText",
@@ -194,7 +194,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --match:^btn btn-default$}}")
         .setOnElement("See the tutorial »")
         .setLocator("LinkText")
@@ -209,7 +209,7 @@ Assert that ```class``` attribute of an element _**not match**_ ```^btn-default 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
     "onElement": "See the tutorial »",
     "locator": "LinkText",
@@ -226,10 +226,10 @@ assert {{$ --attribute --not_match:^btn-default btn$}} from {class} on {See the 
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --not_match:^btn-default btn$}}",
     OnElement = "See the tutorial »",
-    Locator = LocatorType.LinkText,
+    Locator = Locators.LinkText,
     OnAttribute = "class"
 };
 ```
@@ -237,7 +237,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
     "onElement": "See the tutorial »",
     "locator": "LinkText",
@@ -248,7 +248,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --not_match:^btn-default btn$}}",
     onElement: "See the tutorial »",
     locator: "LinkText",
@@ -259,7 +259,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --not_match:^btn-default btn$}}")
         .setOnElement("See the tutorial »")
         .setLocator("LinkText")
@@ -274,7 +274,7 @@ Assert that ```number``` attribute of an element is _**greater than**_ ```1```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -291,10 +291,10 @@ assert {{$ --attribute --gt:1}} from {number} on {#attribute_div} using {css sel
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --gt:1}}",
     OnElement = "#attribute_div",
-    Locator = LocatorType.CssSelector,
+    Locator = Locators.CssSelector,
     OnAttribute = "number"
 };
 ```
@@ -302,7 +302,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --gt:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -313,7 +313,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --gt:1}}",
     onElement: "#attribute_div",
     locator: "CssSelector",
@@ -324,7 +324,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --gt:1}}")
         .setOnElement("#attribute_div")
         .setLocator("CssSelector")
@@ -339,7 +339,7 @@ Assert that ```number``` attribute of an element is _**lower than**_ ```1```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -356,10 +356,10 @@ assert {{$ --attribute --lt:1}} from {number} on {#attribute_div} using {css sel
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --lt:1}}",
     OnElement = "#attribute_div",
-    Locator = LocatorType.CssSelector,
+    Locator = Locators.CssSelector,
     OnAttribute = "number"
 };
 ```
@@ -367,7 +367,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --lt:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -378,7 +378,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --lt:1}}",
     onElement: "#attribute_div",
     locator: "CssSelector",
@@ -389,7 +389,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --lt:1}}")
         .setOnElement("#attribute_div")
         .setLocator("CssSelector")
@@ -404,7 +404,7 @@ Assert that ```number``` attribute of an element is _**greater or equal**_ ```1`
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -421,10 +421,10 @@ assert {{$ --attribute --ge:1}} from {number} on {#attribute_div} using {css sel
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --ge:1}}",
     OnElement = "#attribute_div",
-    Locator = LocatorType.CssSelector,
+    Locator = Locators.CssSelector,
     OnAttribute = "number"
 };
 ```
@@ -432,7 +432,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --ge:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -443,7 +443,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --ge:1}}",
     onElement: "#attribute_div",
     locator: "CssSelector",
@@ -454,7 +454,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --ge:1}}")
         .setOnElement("#attribute_div")
         .setLocator("CssSelector")
@@ -469,7 +469,7 @@ Assert that ```number``` attribute of an element is _**lower or equal**_ ```1```
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --le:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -486,10 +486,10 @@ assert {{$ --attribute --le:1}} from {number} on {#attribute_div} using {css sel
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --attribute --le:1}}",
     OnElement = "#attribute_div",
-    Locator = LocatorType.CssSelector,
+    Locator = Locators.CssSelector,
     OnAttribute = "number"
 };
 ```
@@ -497,7 +497,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --attribute --le:1}}",
     "onElement": "#attribute_div",
     "locator": "CssSelector",
@@ -508,7 +508,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --attribute --le:1}}",
     onElement: "#attribute_div",
     locator: "CssSelector",
@@ -519,7 +519,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --attribute --le:1}}")
         .setOnElement("#attribute_div")
         .setLocator("CssSelector")
@@ -536,7 +536,7 @@ Assert that ```//tbody/tr``` elements count _**equals**_ ```7```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --eq:7}}",
     "onElement": "//tbody/tr"
 }
@@ -551,7 +551,7 @@ assert {{$ --count --eq:7}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --eq:7}}",
     OnElement = "//tbody/tr"
 };
@@ -560,7 +560,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --eq:7}}",
     "onElement": "//tbody/tr"
 }
@@ -569,7 +569,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --eq:7}}",
     onElement: "//tbody/tr"
 };
@@ -578,7 +578,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --eq:7}}")
         .setOnElement("//tbody/tr");
 ```
@@ -591,7 +591,7 @@ Assert that ```//tbody/tr``` elements count _**not equals**_ ```10```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --ne:10}}",
     "onElement": "//tbody/tr"
 }
@@ -606,7 +606,7 @@ assert {{$ --count --ne:10}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --ne:10}}",
     OnElement = "//tbody/tr"
 };
@@ -615,7 +615,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --ne:10}}",
     "onElement": "//tbody/tr"
 }
@@ -624,7 +624,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --ne:10}}",
     onElement: "//tbody/tr"
 };
@@ -633,7 +633,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --ne:10}}")
         .setOnElement("//tbody/tr");
 ```
@@ -646,7 +646,7 @@ Assert that ```//tbody/tr``` elements count _**match**_ ```^\d{1}$```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --match:^\\d{1}$}}",
     "onElement": "//tbody/tr"
 }
@@ -661,7 +661,7 @@ assert {{$ --count --match:^\d{1}$}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --match:^\\d{1}$}}",
     OnElement = "//tbody/tr"
 };
@@ -670,7 +670,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --match:^\\d{1}$}}",
     "onElement": "//tbody/tr"
 }
@@ -679,7 +679,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --match:^\\d{1}$}}",
     onElement: "//tbody/tr"
 };
@@ -688,7 +688,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --match:^\\d{1}$}}")
         .setOnElement("//tbody/tr");
 ```
@@ -701,7 +701,7 @@ Assert that ```//tbody/tr``` elements count _**not match**_ ```^1\d+$```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --not_match:^1\\d+$}}",
     "onElement": "//tbody/tr"
 }
@@ -716,7 +716,7 @@ assert {{$ --count --not_match:^1\d+$}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --not_match:^1\\d+$}}",
     OnElement = "//tbody/tr"
 };
@@ -725,7 +725,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --not_match:^1\\d+$}}",
     "onElement": "//tbody/tr"
 }
@@ -734,7 +734,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --not_match:^1\\d+$}}",
     onElement: "//tbody/tr"
 };
@@ -743,7 +743,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --not_match:^1\\d+$}}")
         .setOnElement("//tbody/tr");
 ```
@@ -756,7 +756,7 @@ Assert that ```//tbody/tr``` elements count is _**greater than**_ ```1```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --gt:1}}",
     "onElement": "//tbody/tr"
 }
@@ -771,7 +771,7 @@ assert {{$ --count --gt:1}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --gt:1}}",
     OnElement = "//tbody/tr"
 };
@@ -780,7 +780,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --gt:1}}",
     "onElement": "//tbody/tr"
 }
@@ -789,7 +789,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --gt:1}}",
     onElement: "//tbody/tr"
 };
@@ -798,7 +798,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --gt:1}}")
         .setOnElement("//tbody/tr");
 ```
@@ -811,7 +811,7 @@ Assert that ```//tbody/tr``` elements count is _**lower than**_ ```10```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --lt:10}}",
     "onElement": "//tbody/tr"
 }
@@ -826,7 +826,7 @@ assert {{$ --count --lt:10}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --lt:10}}",
     OnElement = "//tbody/tr"
 };
@@ -835,7 +835,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --lt:10}}",
     "onElement": "//tbody/tr"
 }
@@ -844,7 +844,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --lt:10}}",
     onElement: "//tbody/tr"
 };
@@ -853,7 +853,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --lt:10}}")
         .setOnElement("//tbody/tr");
 ```
@@ -866,7 +866,7 @@ Assert that ```//tbody/tr``` elements count is _**greater or equal**_ ```1```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --ge:1}}",
     "onElement": "//tbody/tr"
 }
@@ -881,7 +881,7 @@ assert {{$ --count --ge:1}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --ge:1}}",
     OnElement = "//tbody/tr"
 };
@@ -890,7 +890,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --ge:1}}",
     "onElement": "//tbody/tr"
 }
@@ -899,7 +899,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --ge:1}}",
     onElement: "//tbody/tr"
 };
@@ -908,7 +908,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --ge:1}}")
         .setOnElement("//tbody/tr");
 ```
@@ -921,7 +921,7 @@ Assert that ```//tbody/tr``` elements count is _**lower or equal**_ ```[10]```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --le:10}}",
     "onElement": "//tbody/tr"
 }
@@ -936,7 +936,7 @@ assert {{$ --count --le:1}} on {//tbody/tr}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --count --le:10}}",
     OnElement = "//tbody/tr"
 };
@@ -945,7 +945,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --count --le:10}}",
     "onElement": "//tbody/tr"
 }
@@ -954,7 +954,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --count --le:10}}",
     onElement: "//tbody/tr"
 };
@@ -963,7 +963,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --count --le:10}}")
         .setOnElement("//tbody/tr");
 ```
@@ -978,7 +978,7 @@ Assert that ```<input id="input_disabled">``` element is ```disabled```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --disabled}}",
     "onElement": "input_disabled",
     "locator": "Id"
@@ -994,17 +994,17 @@ assert {{$ --disabled}} on {input_disabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "{{$ --disabled}}",
     OnElement = "input_disabled",
-    Locator = LocatorType.Id
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --disabled}}",
     "onElement": "input_disabled",
     "locator": "Id"
@@ -1014,7 +1014,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --disabled}}",
     onElement: "input_disabled",
     locator: "Id"
@@ -1024,7 +1024,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --disabled}}")
         .setOnElement("input_disabled")
         .setLocator("Id")
