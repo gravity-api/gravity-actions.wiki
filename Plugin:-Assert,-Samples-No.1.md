@@ -916,7 +916,7 @@ ActionRule actionRule = new ActionRule()
 ***
 
 ### _Example no. 8_
-Assert that ```//tbody/tr``` elements count is _**lower or equal**_ ```[10]```.
+Assert that ```//tbody/tr``` elements count is _**lower or equal**_ ```10```.
 
 #### _Action Rule (JSON)_
 ```js
