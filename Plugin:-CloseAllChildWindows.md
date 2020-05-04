@@ -23,7 +23,7 @@ Close all open tabs/windows and switch to the main (first) window.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "CloseAllChildWindows"
+    "action": "CloseAllChildWindows"
 }
 ```
 
@@ -37,32 +37,32 @@ close all child windows
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.CloseAllChildWindows
+    Action = Plugins.CloseAllChildWindows
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "CloseAllChildWindows"
+    Action = "CloseAllChildWindows"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "CloseAllChildWindows"
+    "action": "CloseAllChildWindows"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "CloseAllChildWindows"
+    action: "CloseAllChildWindows"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("CloseAllChildWindows");
+        .setAction("CloseAllChildWindows");
 ```
