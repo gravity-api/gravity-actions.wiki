@@ -46,7 +46,7 @@ click on {//a[.='Departments']}
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.Click,
+    Action = PluginsList.Click,
     OnElement = "//a[.='Departments']"
 };
 
@@ -106,7 +106,7 @@ click
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.Click
+    Action = PluginsList.Click
 };
 
 // option no.2
@@ -167,10 +167,10 @@ click {{$ --until:no_alert}} on {pop_alert} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.Click,
+    Action = PluginsList.Click,
     Argument = "{{$ --until:no_alert}}",
     OnElement = "pop_alert",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 
 // option no.2
