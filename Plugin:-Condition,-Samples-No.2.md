@@ -8,480 +8,203 @@
 ## Examples: _driver_
 ### _Example no. 1_
 Can be tested on
-* https://gravitymvctestapplication.azurewebsites.net/student
+* https://gravitymvctestapplication.azurewebsites.net/
 
-Executes nested actions if ```IWebDriver.FullName``` _**equals**_ ```OpenQA.Selenium.Remote.RemoteWebDriver```.
+Assert that ```IWebDriver.FullName``` _**equals**_ ```OpenQA.Selenium.Remote.RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
-    > type {Carson} into {SearchString} using {id}
-    > click on {SearchButton} using {id}
+assert {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "Carson",
-            elementToActOn: "SearchString",
-            locator: "Id"
-        },
-        {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
-            locator: "Id"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("Carson")
-                    .setElementToActOn("SearchString")
-                    .setLocator("Id"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
-                    .setLocator("Id"));
+        .setActionType("Assert")
+        .setArgument("{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}");
 ```
 
 ***
 
 ### _Example no. 2_
-Can be tested on
-* https://gravitymvctestapplication.azurewebsites.net/student
-
-Executes nested actions if ```IWebDriver.FullName``` _**not equals**_ ```not_a_driver```.
+Assert that ```IWebDriver.FullName``` _**not equals**_ ```OpenQA.Selenium.Chrome.ChromeDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --ne:not_a_driver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --driver --ne:not_a_driver}}
-    > type {Carson} into {SearchString} using {id}
-    > click on {SearchButton} using {id}
+assert {{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "{{$ --driver --ne:not_a_driver}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --ne:not_a_driver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --ne:not_a_driver}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "Carson",
-            elementToActOn: "SearchString",
-            locator: "Id"
-        },
-        {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
-            locator: "Id"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --ne:not_a_driver}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("Carson")
-                    .setElementToActOn("SearchString")
-                    .setLocator("Id"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
-                    .setLocator("Id"));
+        .setActionType("Assert")
+        .setArgument("{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}");
 ```
 
 ***
 
 ### _Example no. 3_
-Can be tested on
-* https://gravitymvctestapplication.azurewebsites.net/student
-
-Executes nested actions if ```IWebDriver.FullName``` _**match**_ ```RemoteWebDriver```.
+Assert that ```IWebDriver.FullName``` _**match**_ ```RemoteWebDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --match:RemoteWebDriver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --driver --match:RemoteWebDriver}}
-    > type {Carson} into {SearchString} using {id}
-    > click on {SearchButton} using {id}
+assert {{$ --driver --match:RemoteWebDriver}}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "{{$ --driver --match:RemoteWebDriver}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --match:RemoteWebDriver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --match:RemoteWebDriver}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "Carson",
-            elementToActOn: "SearchString",
-            locator: "Id"
-        },
-        {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
-            locator: "Id"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --match:RemoteWebDriver}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("Carson")
-                    .setElementToActOn("SearchString")
-                    .setLocator("Id"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
-                    .setLocator("Id"));
+        .setActionType("Assert")
+        .setArgument("{{$ --driver --RemoteWebDriver}}")
 ```
 
 ***
 
 ### _Example no. 4_
-Can be tested on
-* https://gravitymvctestapplication.azurewebsites.net/student
-
-Executes nested actions if ```IWebDriver.FullName``` _**not match**_ ```not_a_driver```.
+Assert that ```IWebDriver.FullName``` _**not match**_ ```ChromeDriver```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --not_match:not_a_driver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --not_match:ChromeDriver}}"
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --driver --not_match:not_a_driver}}
-    > type {Carson} into {SearchString} using {id}
-    > click on {SearchButton} using {id}
+assert {{$ --driver --not_match:ChromeDriver}}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
-    Argument = "{{$ --driver --not_match:not_a_driver}}",
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
-        },
-        new ActionRule
-        {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
-        }
-    }
+    ActionType = CommonPlugins.Assert,
+    Argument = "argument": "{{$ --driver --not_match:ChromeDriver}}"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
-    "argument": "{{$ --driver --not_match:not_a_driver}}",
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "Carson",
-            "elementToActOn": "SearchString",
-            "locator": "Id"
-        },
-        {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
-            "locator": "Id"
-        }
-    ]
+    "actionType": "Assert",
+    "argument": "{{$ --driver --not_match:ChromeDriver}}"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
-    argument: "{{$ --driver --not_match:not_a_driver}}",
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "Carson",
-            elementToActOn: "SearchString",
-            locator: "Id"
-        },
-        {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
-            locator: "Id"
-        }
-    ]
+    actionType: "Assert",
+    argument: "{{$ --driver --not_match:ChromeDriver}}"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
-        .setArgument("{{$ --driver --not_match:not_a_driver}}")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("Carson")
-                    .setElementToActOn("SearchString")
-                    .setLocator("Id"),
-            new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
-                    .setLocator("Id"));
+        .setActionType("Assert")
+        .setArgument("{{$ --driver --not_match:ChromeDriver}}");
 ```
 
 ## Examples: _enabled_
@@ -489,102 +212,61 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="input_enabled">``` element is ```enabled```.
+Assert that ```<input id="input_enabled">``` element is ```enabled```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --enabled}} on {input_enabled} using {id}
-    > type {20} into {number_of_alerts} using {id}
+assert {{$ --enabled}} on {input_enabled} using {id}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --enabled}}",
-    ElementToActOn = "input_enabled",
-    Locator = LocatorType.Id,
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
-        }
-    }
+    OnElement = "input_enabled",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --enabled}}",
-    elementToActOn: "input_enabled",
+    onElement: "input_enabled",
     locator: "Id"
-    actions: [
-        {
-            actionType: "SendKeys",
-            argument: "20",
-            elementToActOn: "number_of_alerts",
-            locator: "Id"
-        }
-    ]
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --enabled}}")
-        .setElementToActOn("input_enabled")
-        .setLocator("Id")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
-                    .setLocator("Id"));
+        .setOnElement("input_enabled")
+        .setLocator("Id");
 ```
 
 ## Examples: _exists_
@@ -592,102 +274,61 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="input_hidden">``` element is ```exists```.
+Assert that ```<input id="input_enabled">``` element is ```exists```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_enabled",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --exists}} on {input_hidden} using {id}
-    > type {20} into {number_of_alerts} using {id}
+assert {{$ --exists}} on {input_enabled} using {id}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --exists}}",
-    ElementToActOn = "input_hidden",
-    Locator = LocatorType.Id,
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
-        }
-    }
+    OnElement = "input_enabled",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_enabled",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --exists}}",
-    elementToActOn: "input_hidden",
+    onElement: "input_enabled",
     locator: "Id"
-    actions: [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --exists}}")
-        .setElementToActOn("input_hidden")
-        .setLocator("Id")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
-                    .setLocator("Id"));
+        .setOnElement("input_enabled")
+        .setLocator("Id");
 ```
 
 ## Examples: _hidden_
@@ -695,102 +336,61 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="input_hidden">``` element is ```hidden```.
+Assert that ```<input id="input_hidden">``` element is ```hidden```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_hidden",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --hidden}} on {input_hidden} using {id}
-    > type {20} into {number_of_alerts} using {id}
+assert {{$ --hidden}} on {input_hidden} using {id}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --hidden}}",
-    ElementToActOn = "input_hidden",
-    Locator = LocatorType.Id,
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
-        }
-    }
+    OnElement = "input_hidden",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_hidden",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --hidden}}",
-    elementToActOn: "input_hidden",
+    onElement: "input_hidden",
     locator: "Id"
-    actions: [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --hidden}}")
-        .setElementToActOn("input_hidden")
-        .setLocator("Id")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
-                    .setLocator("Id"));
+        .setOnElement("input_hidden")
+        .setLocator("Id");
 ```
 
 ## Examples: _not_exists_
@@ -798,102 +398,61 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="no_element">``` element is ```not exists```.
+Assert that ```<input id="no_element">``` element is ```not exists```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "no_element",
+    "onElement": "no_element",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --not_exists}} on {no_element} using {id}
-    > type {20} into {number_of_alerts} using {id}
+assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --not_exists}}",
-    ElementToActOn = "no_element",
-    Locator = LocatorType.Id,
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
-        }
-    }
+    OnElement = "no_element",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "no_element",
+    "onElement": "no_element",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --not_exists}}",
-    elementToActOn: "no_element",
+    onElement: "no_element",
     locator: "Id"
-    actions: [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --not_exists}}")
-        .setElementToActOn("no_element")
-        .setLocator("Id")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
-                    .setLocator("Id"));
+        .setOnElement("no_element")
+        .setLocator("Id");
 ```
 
 ***
@@ -903,100 +462,59 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Executes nested actions if ```<input id="input_not_selected">``` element is ```not selected```.
+Assert that ```<input id="input_not_selected">``` element is ```not selected```.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --not_selected}}",
-    "elementToActOn": "input_not_selected",
+    "onElement": "input_not_selected",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Rhino Literal_
 ```
-condition {{$ --not_selected}} on {input_not_selected} using {id}
-    > type {20} into {number_of_alerts} using {id}
+assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```
 
 #### _CSharp_
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    ActionType = CommonPlugins.Assert,
     Argument = "argument": "{{$ --not_selected}}",
-    ElementToActOn = "input_not_selected",
-    Locator = LocatorType.Id,
-    Actions = new[]
-    {
-        new ActionRule
-        {
-            ActionType = CommonPlugins.SendKeys,
-            Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
-        }
-    }
+    OnElement = "input_not_selected",
+    Locator = LocatorType.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "actionType": "Assert",
     "argument": "{{$ --not_selected}}",
-    "elementToActOn": "input_not_selected",
+    "onElement": "input_not_selected",
     "locator": "Id"
-    "actions": [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    actionType: "Assert",
     argument: "{{$ --not_selected}}",
-    elementToActOn: "input_not_selected",
+    onElement: "input_not_selected",
     locator: "Id"
-    actions: [
-        {
-            "actionType": "SendKeys",
-            "argument": "20",
-            "elementToActOn": "number_of_alerts",
-            "locator": "Id"
-        }
-    ]
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setActionType("Assert")
         .setArgument("{{$ --not_selected}}")
-        .setElementToActOn("input_not_selected")
-        .setLocator("Id")
-        .setActions(
-            new ActionRule()
-                    .setActionType("SendKeys")
-                    .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
-                    .setLocator("Id"));
+        .setOnElement("input_not_selected")
+        .setLocator("Id");
 ```
