@@ -15,7 +15,7 @@ Assert that ```IWebDriver.FullName``` _**equals**_ ```OpenQA.Selenium.Remote.Rem
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
@@ -29,7 +29,7 @@ assert {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
@@ -37,7 +37,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 }
 ```
@@ -45,7 +45,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
@@ -53,7 +53,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}");
 ```
 
@@ -65,7 +65,7 @@ Assert that ```IWebDriver.FullName``` _**not equals**_ ```OpenQA.Selenium.Chrome
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 }
 ```
@@ -79,7 +79,7 @@ assert {{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 };
 ```
@@ -87,7 +87,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 }
 ```
@@ -95,7 +95,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 };
 ```
@@ -103,7 +103,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}");
 ```
 
@@ -115,7 +115,7 @@ Assert that ```IWebDriver.FullName``` _**match**_ ```RemoteWebDriver```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
@@ -129,7 +129,7 @@ assert {{$ --driver --match:RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
@@ -137,7 +137,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --match:RemoteWebDriver}}"
 }
 ```
@@ -145,7 +145,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
@@ -153,7 +153,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --driver --RemoteWebDriver}}")
 ```
 
@@ -165,7 +165,7 @@ Assert that ```IWebDriver.FullName``` _**not match**_ ```ChromeDriver```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --not_match:ChromeDriver}}"
 }
 ```
@@ -179,7 +179,7 @@ assert {{$ --driver --not_match:ChromeDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --driver --not_match:ChromeDriver}}"
 };
 ```
@@ -187,7 +187,7 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --driver --not_match:ChromeDriver}}"
 }
 ```
@@ -195,7 +195,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --driver --not_match:ChromeDriver}}"
 };
 ```
@@ -203,7 +203,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --driver --not_match:ChromeDriver}}");
 ```
 
@@ -217,9 +217,9 @@ Assert that ```<input id="input_enabled">``` element is ```enabled```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -233,19 +233,19 @@ assert {{$ --enabled}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --enabled}}",
-    ElementToActOn = "input_enabled",
-    Locator = LocatorType.Id
+    OnElement = "input_enabled",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --enabled}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -253,9 +253,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --enabled}}",
-    elementToActOn: "input_enabled",
+    onElement: "input_enabled",
     locator: "Id"
 };
 ```
@@ -263,9 +263,9 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --enabled}}")
-        .setElementToActOn("input_enabled")
+        .setOnElement("input_enabled")
         .setLocator("Id");
 ```
 
@@ -279,9 +279,9 @@ Assert that ```<input id="input_enabled">``` element is ```exists```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -295,19 +295,19 @@ assert {{$ --exists}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --exists}}",
-    ElementToActOn = "input_enabled",
-    Locator = LocatorType.Id
+    OnElement = "input_enabled",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --exists}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -315,9 +315,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --exists}}",
-    elementToActOn: "input_enabled",
+    onElement: "input_enabled",
     locator: "Id"
 };
 ```
@@ -325,9 +325,9 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --exists}}")
-        .setElementToActOn("input_enabled")
+        .setOnElement("input_enabled")
         .setLocator("Id");
 ```
 
@@ -341,9 +341,9 @@ Assert that ```<input id="input_hidden">``` element is ```hidden```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_hidden",
     "locator": "Id"
 }
 ```
@@ -357,19 +357,19 @@ assert {{$ --hidden}} on {input_hidden} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --hidden}}",
-    ElementToActOn = "input_hidden",
-    Locator = LocatorType.Id
+    OnElement = "input_hidden",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --hidden}}",
-    "elementToActOn": "input_hidden",
+    "onElement": "input_hidden",
     "locator": "Id"
 }
 ```
@@ -377,9 +377,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --hidden}}",
-    elementToActOn: "input_hidden",
+    onElement: "input_hidden",
     locator: "Id"
 };
 ```
@@ -387,9 +387,9 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --hidden}}")
-        .setElementToActOn("input_hidden")
+        .setOnElement("input_hidden")
         .setLocator("Id");
 ```
 
@@ -403,9 +403,9 @@ Assert that ```<input id="no_element">``` element is ```not exists```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "no_element",
+    "onElement": "no_element",
     "locator": "Id"
 }
 ```
@@ -419,19 +419,19 @@ assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --not_exists}}",
-    ElementToActOn = "no_element",
-    Locator = LocatorType.Id
+    OnElement = "no_element",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --not_exists}}",
-    "elementToActOn": "no_element",
+    "onElement": "no_element",
     "locator": "Id"
 }
 ```
@@ -439,9 +439,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --not_exists}}",
-    elementToActOn: "no_element",
+    onElement: "no_element",
     locator: "Id"
 };
 ```
@@ -449,9 +449,9 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --not_exists}}")
-        .setElementToActOn("no_element")
+        .setOnElement("no_element")
         .setLocator("Id");
 ```
 
@@ -467,9 +467,9 @@ Assert that ```<input id="input_not_selected">``` element is ```not selected```.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --not_selected}}",
-    "elementToActOn": "input_not_selected",
+    "onElement": "input_not_selected",
     "locator": "Id"
 }
 ```
@@ -483,19 +483,19 @@ assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Assert,
+    Action = Plugins.Assert,
     Argument = "argument": "{{$ --not_selected}}",
-    ElementToActOn = "input_not_selected",
-    Locator = LocatorType.Id
+    OnElement = "input_not_selected",
+    Locator = Locators.Id
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Assert",
+    "action": "Assert",
     "argument": "{{$ --not_selected}}",
-    "elementToActOn": "input_not_selected",
+    "onElement": "input_not_selected",
     "locator": "Id"
 }
 ```
@@ -503,9 +503,9 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Assert",
+    action: "Assert",
     argument: "{{$ --not_selected}}",
-    elementToActOn: "input_not_selected",
+    onElement: "input_not_selected",
     locator: "Id"
 };
 ```
@@ -513,8 +513,8 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Assert")
+        .setAction("Assert")
         .setArgument("{{$ --not_selected}}")
-        .setElementToActOn("input_not_selected")
+        .setOnElement("input_not_selected")
         .setLocator("Id");
 ```
