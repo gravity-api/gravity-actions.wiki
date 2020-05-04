@@ -31,7 +31,7 @@ Clicks the mouse on the specified element.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Click",
+    "action": "Click",
     "onElement": "//a[.='Departments']"
 }
 ```
@@ -46,14 +46,14 @@ click on {//a[.='Departments']}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Click,
+    Action = Plugins.Click,
     OnElement = "//a[.='Departments']"
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "Click",
+    Action = "Click",
     OnElement = "//a[.='Departments']"
 };
 ```
@@ -61,7 +61,7 @@ var actionRule = new
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Click",
+    "action": "Click",
     "onElement": "//a[.='Departments']"
 }
 ```
@@ -69,7 +69,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Click",
+    action: "Click",
     onElement: "//a[.='Departments']"
 };
 ```
@@ -77,7 +77,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Click")
+        .setAction("Click")
         .setOnElement("//a[.='Departments']");
 ```
 
@@ -92,7 +92,7 @@ Clicks the mouse at the last known mouse coordinates.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Click"
+    "action": "Click"
 }
 ```
 
@@ -106,33 +106,33 @@ click
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Click
+    Action = Plugins.Click
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "Click"
+    Action = "Click"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Click"
+    "action": "Click"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Click"
+    action: "Click"
 };
 ```
 
 #### _Java_
 ```java
-ActionRule actionRule = new ActionRule().setActionType("Click");
+ActionRule actionRule = new ActionRule().setAction("Click");
 ```
 
 ***
@@ -150,7 +150,7 @@ Clicks the mouse on the specified element. If alert is present after that click,
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Click",
+    "action": "Click",
     "argument": "{{$ --until:no_alert}}",
     "onElement": "pop_alert",
     "locator": "Id"
@@ -167,16 +167,16 @@ click {{$ --until:no_alert}} on {pop_alert} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Click,
+    Action = Plugins.Click,
     Argument = "{{$ --until:no_alert}}",
     OnElement = "pop_alert",
-    Locator = LocatorType.Id
+    Locator = Locators.Id
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "Click",
+    Action = "Click",
     Argument = "{{$ --until:no_alert}}",
     OnElement = "pop_alert",
     Locator = "Id"
@@ -186,7 +186,7 @@ var actionRule = new
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Click",
+    "action": "Click",
     "argument": "{{$ --until:no_alert}}",
     "onElement": "pop_alert",
     "locator": "Id"
@@ -196,7 +196,7 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Click",
+    action: "Click",
     argument: "{{$ --until:no_alert}}",
     onElement: "pop_alert",
     locator: "Id"
@@ -206,7 +206,7 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Click")
+        .setAction("Click")
         .setArgument("{{$ --until:no_alert}}")
         .setOnElement("pop_alert")
         .setLocator("Id");
