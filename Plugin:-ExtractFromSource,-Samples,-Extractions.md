@@ -595,5 +595,3 @@ ExtractionRule extraction = new ExtractionRule()
         .setPageSource(true)
         .setOnElements(contentEntries);
 ```
-
-***
