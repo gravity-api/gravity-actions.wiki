@@ -43,9 +43,9 @@ double click on {click_button} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.DoubleClick,
+    Action = PluginsList.DoubleClick,
     OnElement = "click_button",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 
 // option no.2
@@ -108,7 +108,7 @@ double click
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.DoubleClick
+    Action = PluginsList.DoubleClick
 };
 
 // option no.2
