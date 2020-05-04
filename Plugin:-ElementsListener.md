@@ -8,7 +8,7 @@ Listens to element or elements ```exists``` state and perform action or actions 
 | Property             | Description                                                                      |
 |----------------------|----------------------------------------------------------------------------------|
 | _**argument**_       | Plugin conditions and additional information.                                    |
-| _**elementToActOn**_ | The locator value by which the element will be found.                            |
+| _**onElement**_ | The locator value by which the element will be found.                            |
 | _**locator**_        | The locator type by which the element will be found.                             |
 | _**actions**_        | An array of actions which will be executed when the listener finds the elements. |
 
@@ -46,9 +46,9 @@ Every ```500 milliseconds```, the ```ElementsListener``` will search for ```//di
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "500",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]"
 }
 ```
 
@@ -61,36 +61,36 @@ elements listener {500} on {//div[./strong[contains(.,'Random Element.')]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ElementsListener,
+    Action = Plugins.ElementsListener,
     Argument = "500",
-    ElementToActOn = "//div[./strong[contains(.,'Random Element.')]]"
+    OnElement = "//div[./strong[contains(.,'Random Element.')]]"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "500",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ElementsListener",
+    action: "ElementsListener",
     argument: "500",
-    elementToActOn: "//div[./strong[contains(.,'Random Element.')]]"
+    onElement: "//div[./strong[contains(.,'Random Element.')]]"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ElementsListener")
+        .setAction("ElementsListener")
         .setArgument("500")
-        .setElementToActOn("//div[./strong[contains(.,'Random Element.')]]");
+        .setOnElement("//div[./strong[contains(.,'Random Element.')]]");
 ```
 
 ***
@@ -104,9 +104,9 @@ Every ```500 milliseconds``` and for total time of ```30000 milliseconds```, the
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "{{$ --interval:500 --timeout:30000}}",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]"
 }
 ```
 
@@ -119,36 +119,36 @@ elements listener {{$ --interval:500 --timeout:30000}} on {//div[./strong[contai
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ElementsListener,
+    Action = Plugins.ElementsListener,
     Argument = "{{$ --interval:500 --timeout:30000}}",
-    ElementToActOn = "//div[./strong[contains(.,'Random Element.')]]"
+    OnElement = "//div[./strong[contains(.,'Random Element.')]]"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "{{$ --interval:500 --timeout:30000}}",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ElementsListener",
+    action: "ElementsListener",
     argument: "{{$ --interval:500 --timeout:30000}}",
-    elementToActOn: "//div[./strong[contains(.,'Random Element.')]]"
+    onElement: "//div[./strong[contains(.,'Random Element.')]]"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ElementsListener")
+        .setAction("ElementsListener")
         .setArgument("{{$ --interval:500 --timeout:30000}}")
-        .setElementToActOn("//div[./strong[contains(.,'Random Element.')]]");
+        .setOnElement("//div[./strong[contains(.,'Random Element.')]]");
 ```
 
 ***
@@ -162,19 +162,19 @@ Every ```1 second(s)``` and for total time of ```30 second(s)```, the ```Element
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "{{$ --interval:00:00:01 --timeout:00:00:30}}",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]",
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "dismissed",
-            "elementToActOn": "input_enabled",
+            "onElement": "input_enabled",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+            "action": "Click",
+            "onElement": "//div[./strong[contains(.,'Random Element.')]]"
         }
     ]        
 }
@@ -191,19 +191,19 @@ elements listener {{$ --interval:00:00:01 --timeout:00:00:30}} on {//div[./stron
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ElementsListener,
+    Action = Plugins.ElementsListener,
     Argument = "{{$ --interval:00:00:01 --timeout:00:00:30}}",
-    ElementToActOn = "//div[./strong[contains(.,'Random Element.')]]"
+    OnElement = "//div[./strong[contains(.,'Random Element.')]]"
     actions: [
         {
-            actionType: CommonPlugins.SendKeys,
+            action: Plugins.SendKeys,
             argument: "dismissed",
-            elementToActOn: "input_enabled",
-            locator: LocatorType.Id
+            onElement: "input_enabled",
+            locator: Locators.Id
         },
         {
-            actionType: CommonPlugins.Click,
-            elementToActOn: "//div[./strong[contains(.,'Random Element.')]]"
+            action: Plugins.Click,
+            onElement: "//div[./strong[contains(.,'Random Element.')]]"
         }
     ]      
 };
@@ -212,19 +212,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ElementsListener",
+    "action": "ElementsListener",
     "argument": "{{$ --interval:00:00:01 --timeout:00:00:30}}",
-    "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]",
+    "onElement": "//div[./strong[contains(.,'Random Element.')]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "dismissed",
-            "elementToActOn": "input_enabled",
+            "onElement": "input_enabled",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "//div[./strong[contains(.,'Random Element.')]]"
+            "action": "Click",
+            "onElement": "//div[./strong[contains(.,'Random Element.')]]"
         }
     ]    
 }
@@ -233,19 +233,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ElementsListener",
+    action: "ElementsListener",
     argument: "{{$ --interval:00:00:01 --timeout:00:00:30}}",
-    elementToActOn: "//div[./strong[contains(.,'Random Element.')]]",
+    onElement: "//div[./strong[contains(.,'Random Element.')]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "dismissed",
-            elementToActOn: "input_enabled",
+            onElement: "input_enabled",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "//div[./strong[contains(.,'Random Element.')]]"
+            action: "Click",
+            onElement: "//div[./strong[contains(.,'Random Element.')]]"
         }
     ]     
 };
@@ -254,17 +254,17 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ElementsListener")
+        .setAction("ElementsListener")
         .setArgument("{{$ --interval:00:00:01 --timeout:00:00:30}}")
-        .setElementToActOn("//div[./strong[contains(.,'Random Element.')]]")
+        .setOnElement("//div[./strong[contains(.,'Random Element.')]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton"))
+                    .setAction("Click")
+                    .setOnElement("SearchButton"))
                     .setLocator("Id"));        
 ```
