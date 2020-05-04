@@ -55,7 +55,7 @@ execute script {document.getElementById('input_enabled').setAttribute('value', '
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExecuteScript,
+    Action = PluginsList.ExecuteScript,
     Argument = "{document.getElementById('input_enabled').setAttribute('value', 'foo bar')}"
 };
 ```
@@ -110,10 +110,10 @@ execute script {arguments[0].click();} on {click_button} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExecuteScript,
+    Action = PluginsList.ExecuteScript,
     Argument = "{arguments[0].click();}",
     OnElement = "click_button",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
@@ -171,7 +171,7 @@ execute script {{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0,
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExecuteScript,
+    Action = PluginsList.ExecuteScript,
     Argument = "{{$ --src:window.scrollTo(arguments[0], arguments[1]); --args:[0, 100]}}",  
 };
 ```
@@ -216,7 +216,7 @@ Check the element under extraction. This action applies on current element when 
 
 // extraction rule
 {
-    "rootElementToExtractFrom": "//input[@id='input_selected']",
+    "onRootElement": "//input[@id='input_selected']",
     "onElements": [
         {
             "key": "inner_text",
@@ -243,13 +243,13 @@ extract from page on {//input[@id='input_selected']}
 // action rule
 var actionRule = new ActionRule
 {
-    Action = Plugins.ExtractFromDom
+    Action = PluginsList.ExtractFromDom
 };
 
 // extraction rule
 var extraction = new ExtractionRule
 {
-    RootElementToExtractFrom = "//input[@id='input_selected']",
+    OnRootElement = "//input[@id='input_selected']",
     OnElements = new[]
     {
         new ContentEntry
@@ -259,7 +259,7 @@ var extraction = new ExtractionRule
             {
                 new ActionRule
                 {
-                    Action = Plugins.ExecuteScript,
+                    Action = PluginsList.ExecuteScript,
                     Argument = ".checked=false;"
                 }
             }
@@ -277,7 +277,7 @@ action_rule = {
 
 # extraction rule
 extraction_rule = {
-    "rootElementToExtractFrom": "//input[@id='input_selected']",
+    "onRootElement": "//input[@id='input_selected']",
     "onElements": [
         {
             "key": "inner_text",
@@ -301,7 +301,7 @@ actionRule = {
 
 // extraction rule
 extractionRule = {
-    rootElementToExtractFrom: "//input[@id='input_selected']",
+    onRootElement: "//input[@id='input_selected']",
     onElements: [
         {
             key: "inner_text",
