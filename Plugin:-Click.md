@@ -8,7 +8,7 @@ Clicks the mouse at the last known mouse coordinates or on the specified element
 | Property             | Description                                           |
 |----------------------|-------------------------------------------------------|
 | _**argument**_       | Plugin conditions and additional information.         |
-| _**elementToActOn**_ | The locator value by which the element will be found. |
+| _**onElement**_      | The locator value by which the element will be found. |
 | _**locator**_        | The locator type by which the element will be found.  |
 
 ## Command Line Arguments (CLI)
@@ -32,7 +32,7 @@ Clicks the mouse on the specified element.
 ```js
 {
     "actionType": "Click",
-    "elementToActOn": "//a[.='Departments']"
+    "onElement": "//a[.='Departments']"
 }
 ```
 
@@ -47,14 +47,14 @@ click on {//a[.='Departments']}
 var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Click,
-    ElementToActOn = "//a[.='Departments']"
+    OnElement = "//a[.='Departments']"
 };
 
 // option no.2
 var actionRule = new
 {
     ActionType = "Click",
-    ElementToActOn = "//a[.='Departments']"
+    OnElement = "//a[.='Departments']"
 };
 ```
 
@@ -62,7 +62,7 @@ var actionRule = new
 ```python
 action_rule = {
     "actionType": "Click",
-    "elementToActOn": "//a[.='Departments']"
+    "onElement": "//a[.='Departments']"
 }
 ```
 
@@ -70,7 +70,7 @@ action_rule = {
 ```js
 var actionRule = {
     actionType: "Click",
-    elementToActOn: "//a[.='Departments']"
+    onElement: "//a[.='Departments']"
 };
 ```
 
@@ -78,7 +78,7 @@ var actionRule = {
 ```java
 ActionRule actionRule = new ActionRule()
         .setActionType("Click")
-        .setElementToActOn("//a[.='Departments']");
+        .setOnElement("//a[.='Departments']");
 ```
 
 ***
@@ -152,7 +152,7 @@ Clicks the mouse on the specified element. If alert is present after that click,
 {
     "actionType": "Click",
     "argument": "{{$ --until:no_alert}}",
-    "elementToActOn": "pop_alert",
+    "onElement": "pop_alert",
     "locator": "Id"
 }
 ```
@@ -169,7 +169,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Click,
     Argument = "{{$ --until:no_alert}}",
-    ElementToActOn = "pop_alert",
+    OnElement = "pop_alert",
     Locator = LocatorType.Id
 };
 
@@ -178,7 +178,7 @@ var actionRule = new
 {
     ActionType = "Click",
     Argument = "{{$ --until:no_alert}}",
-    ElementToActOn = "pop_alert",
+    OnElement = "pop_alert",
     Locator = "Id"
 };
 ```
@@ -188,7 +188,7 @@ var actionRule = new
 action_rule = {
     "actionType": "Click",
     "argument": "{{$ --until:no_alert}}",
-    "elementToActOn": "pop_alert",
+    "onElement": "pop_alert",
     "locator": "Id"
 }
 ```
@@ -198,7 +198,7 @@ action_rule = {
 var actionRule = {
     actionType: "Click",
     argument: "{{$ --until:no_alert}}",
-    elementToActOn: "pop_alert",
+    onElement: "pop_alert",
     locator: "Id"
 };
 ```
@@ -208,6 +208,6 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Click")
         .setArgument("{{$ --until:no_alert}}")
-        .setElementToActOn("pop_alert")
+        .setOnElement("pop_alert")
         .setLocator("Id");
 ```
