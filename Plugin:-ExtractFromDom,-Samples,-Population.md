@@ -18,7 +18,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -29,7 +29,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "repository": "StudentsTable"
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -49,7 +49,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -57,12 +57,12 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.SQLServer,
+        Type = DataSourceTypes.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         Repository = "StudentsTable"
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -76,7 +76,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -87,7 +87,7 @@ extraction_rule = {
         "repository": "StudentsTable"
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -99,7 +99,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -110,7 +110,7 @@ extraction_rule = {
         repository: "StudentsTable"
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -122,7 +122,7 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
@@ -130,7 +130,7 @@ ExtractionRule extractionRule = new ExtractionRule()
             .setType("SQLServer")
             .setSource("Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
             .setRepository("StudentsTable"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -148,7 +148,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -160,7 +160,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "writePerEntry": true
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -180,7 +180,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -188,13 +188,13 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.SQLServer,
+        Type = DataSourceTypes.SQLServer,
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         Repository = "StudentsTable",
         WritePerEntry = true
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -208,7 +208,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -220,7 +220,7 @@ extraction_rule = {
         "writePerEntry": True
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -232,7 +232,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -244,7 +244,7 @@ extraction_rule = {
         writePerEntry: true
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -256,7 +256,7 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
@@ -264,7 +264,7 @@ ExtractionRule extractionRule = new ExtractionRule()
             .setType("SQLServer")
             .setSource("Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True")
             .setRepository("StudentsTable"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -281,7 +281,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -291,7 +291,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.csv"
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -311,7 +311,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -319,11 +319,11 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.CSV,
+        Type = DataSourceTypes.CSV,
         Source = "Data/StudentsTable.csv"
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -337,7 +337,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -347,7 +347,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.csv"
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -359,7 +359,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -369,7 +369,7 @@ extraction_rule = {
         source: "Data/StudentsTable.csv"
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -381,14 +381,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("CSV")
             .setSource("Data/StudentsTable.csv"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -406,7 +406,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -417,7 +417,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "writePerEntry": true
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -437,7 +437,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -445,12 +445,12 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.CSV,
+        Type = DataSourceTypes.CSV,
         Source = "Data/StudentsTable.csv",
         WritePerEntry = true
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -464,7 +464,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -475,7 +475,7 @@ extraction_rule = {
         "writePerEntry": True
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -487,7 +487,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -498,7 +498,7 @@ extraction_rule = {
         writePerEntry: true
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -510,14 +510,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("CSV")
             .setSource("Data/StudentsTable.csv"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -534,7 +534,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -544,7 +544,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.json"
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -564,7 +564,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -572,11 +572,11 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.JSON,
+        Type = DataSourceTypes.JSON,
         Source = "Data/StudentsTable.json"
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -590,7 +590,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -600,7 +600,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.json"
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -612,7 +612,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -622,7 +622,7 @@ extraction_rule = {
         source: "Data/StudentsTable.json"
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -634,14 +634,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("JSON")
             .setSource("Data/StudentsTable.json"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -659,7 +659,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -670,7 +670,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "writePerEntry": true
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -690,7 +690,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -698,12 +698,12 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.JSON,
+        Type = DataSourceTypes.JSON,
         Source = "Data/StudentsTable.json",
         WritePerEntry = true
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -717,7 +717,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -728,7 +728,7 @@ extraction_rule = {
         "writePerEntry": True
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -740,7 +740,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -751,7 +751,7 @@ extraction_rule = {
         writePerEntry: true
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -763,14 +763,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("JSON")
             .setSource("Data/StudentsTable.json"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -787,7 +787,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -797,7 +797,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.xml"
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -817,7 +817,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -825,11 +825,11 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.XML,
+        Type = DataSourceTypes.XML,
         Source = "Data/StudentsTable.xml"
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -843,7 +843,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -853,7 +853,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.xml"
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -865,7 +865,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -875,7 +875,7 @@ extraction_rule = {
         source: "Data/StudentsTable.xml"
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -887,14 +887,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("XML")
             .setSource("Data/StudentsTable.xml"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -912,7 +912,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -923,7 +923,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "writePerEntry": true
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -943,7 +943,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -951,12 +951,12 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.XML,
+        Type = DataSourceTypes.XML,
         Source = "Data/StudentsTable.xml",
         WritePerEntry = true
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -970,7 +970,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -981,7 +981,7 @@ extraction_rule = {
         "writePerEntry": True
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -993,7 +993,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    actionType: "ExtractFromSource"
+    action: "ExtractFromSource"
 };
 
 // extraction rule
@@ -1004,7 +1004,7 @@ extraction_rule = {
         writePerEntry: true
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -1016,14 +1016,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType(actionType: "ExtractFromSource");
+    .setAction(action: "ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("XML")
             .setSource("Data/StudentsTable.xml"))
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -1046,7 +1046,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromDom"
+    "action": "ExtractFromDom"
 }
 
 // extraction rule
@@ -1056,7 +1056,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "http://www.@foo-bar.io/data"
     }    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -1076,7 +1076,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -1084,11 +1084,11 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.RestApi,
+        Type = DataSourceTypes.RestApi,
         Source = "http://www.@foo-bar.io/data"
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -1102,7 +1102,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -1112,7 +1112,7 @@ extraction_rule = {
         "source": "http://www.@foo-bar.io/data"
     },
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -1124,7 +1124,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 };
 
 // extraction rule
@@ -1134,7 +1134,7 @@ extraction_rule = {
         source: "http://www.@foo-bar.io/data"
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -1146,14 +1146,14 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType("ExtractFromSource");
+    .setAction("ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
     .setDataSource(new DataSource()
             .setType("RestApi")
             .setSource("http://www.@foo-bar.io/data")
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
 
@@ -1177,7 +1177,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
 ```js
 // action rule
 {
-    "actionType": "ExtractFromSource",
+    "action": "ExtractFromSource",
 }
 
 // extraction rule
@@ -1188,7 +1188,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "writePerEntity": true
     },
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         {
             "key": "FirstName"
         }
@@ -1208,7 +1208,7 @@ extract from dom on {//td[contains(@id,'student_first_name')]}
 // action rule - option no.1
 var actionRule = new ActionRule
 {
-    ActionType = WebPlugins.ExtractFromSource
+    Action = Plugins.ExtractFromSource
 };
 
 // extraction rule - option no.1
@@ -1216,12 +1216,12 @@ var extractionRule = new ExtractionRule
 {
     DataSource = new DataSource
     {
-        Type = DataSourceType.RestApi,
+        Type = DataSourceTypes.RestApi,
         Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },
     RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
-    ElementsToExtract = new ContentEntry[]
+    OnElements = new ContentEntry[]
     {
         new ContentEntry
         { 
@@ -1235,7 +1235,7 @@ var extractionRule = new ExtractionRule
 ```python
 # action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 }
 
 # extraction rule
@@ -1246,7 +1246,7 @@ extraction_rule = {
         "writePerEntity": True
     },    
     "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
-    "elementsToExtract": [
+    "onElements": [
         { 
             "key": "FirstName" 
         }
@@ -1258,7 +1258,7 @@ extraction_rule = {
 ```js
 // action rule
 action_rule = {
-    "actionType": "ExtractFromSource"
+    "action": "ExtractFromSource"
 };
 
 // extraction rule
@@ -1269,7 +1269,7 @@ extraction_rule = {
         writePerEntity: true
     },    
     rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
-    elementsToExtract: [
+    onElements: [
         { 
             key: "FirstName"
         }
@@ -1281,7 +1281,7 @@ extraction_rule = {
 ```java
 // action rule
 ActionRule actionRule = new ActionRule()
-    .setActionType("ExtractFromSource");
+    .setAction("ExtractFromSource");
 
 // extration rule
 ExtractionRule extractionRule = new ExtractionRule()
@@ -1289,6 +1289,6 @@ ExtractionRule extractionRule = new ExtractionRule()
             .setType("RestApi")
             .setSource("http://www.@foo-bar.io/data")
             .setWritePerEntity(true)
-    .setRootElementToExtractFrom("//td[contains(@id,'student_first_name')]")
+    .setOnRootElements("//td[contains(@id,'student_first_name')]")
     .addElementToExtract(new ContentEntry("FirstName"));
 ```
