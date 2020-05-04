@@ -28,7 +28,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         "repository": "StudentsTable"
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -61,7 +61,7 @@ var extractionRule = new ExtractionRule
         Source = @"Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         Repository = "StudentsTable"
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -86,7 +86,7 @@ extraction_rule = {
         "source": "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         "repository": "StudentsTable"
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -109,7 +109,7 @@ extraction_rule = {
         source: "Data Source=.\\SQLEXPRESS;Initial Catalog=FooDatabase;Integrated Security=True",
         repository: "StudentsTable"
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -159,7 +159,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "repository": "StudentsTable",
         "writePerEntry": true
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -193,7 +193,7 @@ var extractionRule = new ExtractionRule
         Repository = "StudentsTable",
         WritePerEntry = true
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -219,7 +219,7 @@ extraction_rule = {
         "repository": "StudentsTable",
         "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -243,7 +243,7 @@ extraction_rule = {
         repository: "StudentsTable",
         writePerEntry: true
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -290,7 +290,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "type": "CSV",
         "source": "Data/StudentsTable.csv"
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -322,7 +322,7 @@ var extractionRule = new ExtractionRule
         Type = DataSourceTypes.CSV,
         Source = "Data/StudentsTable.csv"
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -346,7 +346,7 @@ extraction_rule = {
         "type": "CSV",
         "source": "Data/StudentsTable.csv"
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -368,7 +368,7 @@ extraction_rule = {
         type: "CSV",
         source: "Data/StudentsTable.csv"
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -416,7 +416,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.csv",
         "writePerEntry": true
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -449,7 +449,7 @@ var extractionRule = new ExtractionRule
         Source = "Data/StudentsTable.csv",
         WritePerEntry = true
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -474,7 +474,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.csv",
         "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -497,7 +497,7 @@ extraction_rule = {
         source: "Data/StudentsTable.csv",
         writePerEntry: true
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -543,7 +543,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "type": "JSON",
         "source": "Data/StudentsTable.json"
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -575,7 +575,7 @@ var extractionRule = new ExtractionRule
         Type = DataSourceTypes.JSON,
         Source = "Data/StudentsTable.json"
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -599,7 +599,7 @@ extraction_rule = {
         "type": "JSON",
         "source": "Data/StudentsTable.json"
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -621,7 +621,7 @@ extraction_rule = {
         type: "JSON",
         source: "Data/StudentsTable.json"
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -669,7 +669,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.json",
         "writePerEntry": true
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -702,7 +702,7 @@ var extractionRule = new ExtractionRule
         Source = "Data/StudentsTable.json",
         WritePerEntry = true
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -727,7 +727,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.json",
         "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -750,7 +750,7 @@ extraction_rule = {
         source: "Data/StudentsTable.json",
         writePerEntry: true
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -796,7 +796,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "type": "XML",
         "source": "Data/StudentsTable.xml"
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -828,7 +828,7 @@ var extractionRule = new ExtractionRule
         Type = DataSourceTypes.XML,
         Source = "Data/StudentsTable.xml"
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -852,7 +852,7 @@ extraction_rule = {
         "type": "XML",
         "source": "Data/StudentsTable.xml"
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -874,7 +874,7 @@ extraction_rule = {
         type: "XML",
         source: "Data/StudentsTable.xml"
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -922,7 +922,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "Data/StudentsTable.xml",
         "writePerEntry": true
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -955,7 +955,7 @@ var extractionRule = new ExtractionRule
         Source = "Data/StudentsTable.xml",
         WritePerEntry = true
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -980,7 +980,7 @@ extraction_rule = {
         "source": "Data/StudentsTable.xml",
         "writePerEntry": True
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -1003,7 +1003,7 @@ extraction_rule = {
         source: "Data/StudentsTable.xml",
         writePerEntry: true
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -1055,7 +1055,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "type": "RestApi",
         "source": "http://www.@foo-bar.io/data"
     }    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -1087,7 +1087,7 @@ var extractionRule = new ExtractionRule
         Type = DataSourceTypes.RestApi,
         Source = "http://www.@foo-bar.io/data"
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -1111,7 +1111,7 @@ extraction_rule = {
         "type": "RestApi",
         "source": "http://www.@foo-bar.io/data"
     },
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -1133,7 +1133,7 @@ extraction_rule = {
         type: "RestApi",
         source: "http://www.@foo-bar.io/data"
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
@@ -1187,7 +1187,7 @@ Extract all students ```First Name``` into a table with ```FirstName``` column a
         "source": "http://www.@foo-bar.io/data",
         "writePerEntity": true
     },
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         {
             "key": "FirstName"
@@ -1220,7 +1220,7 @@ var extractionRule = new ExtractionRule
         Source = "http://www.@foo-bar.io/data",
         WritePerEntity = true
     },
-    RootElementToExtractFrom = "//td[contains(@id,'student_first_name')]",
+    OnRootElement = "//td[contains(@id,'student_first_name')]",
     OnElements = new ContentEntry[]
     {
         new ContentEntry
@@ -1245,7 +1245,7 @@ extraction_rule = {
         "source": "http://www.@foo-bar.io/data",
         "writePerEntity": True
     },    
-    "rootElementToExtractFrom": "//td[contains(@id,'student_first_name')]",
+    "onRootElement": "//td[contains(@id,'student_first_name')]",
     "onElements": [
         { 
             "key": "FirstName" 
@@ -1268,7 +1268,7 @@ extraction_rule = {
         source: "http://www.@foo-bar.io/data",
         writePerEntity: true
     },    
-    rootElementToExtractFrom: "//td[contains(@id,'student_first_name')]",
+    onRootElement: "//td[contains(@id,'student_first_name')]",
     onElements: [
         { 
             key: "FirstName"
