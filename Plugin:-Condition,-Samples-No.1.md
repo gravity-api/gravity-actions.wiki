@@ -13,21 +13,21 @@ Executes nested actions if ```class``` attribute of an element _**equals**_ ```b
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --eq:btn btn-default}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -45,25 +45,25 @@ condition {{$ --attribute --eq:btn btn-default}} on {SearchButton} from {class} 
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --eq:btn btn-default}}",
-    ElementToActOn = "SearchButton",
-    ElementAttributeToActOn = "class",
-    Locator = LocatorType.Id,
+    OnElement = "SearchButton",
+    OnAttribute = "class",
+    Locator = Locators.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -72,21 +72,21 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --eq:btn btn-default}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -96,21 +96,21 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --eq:btn btn-default}}",
-    elementToActOn: "SearchButton",
-    elementAttributeToActOn: "class",
+    onElement: "SearchButton",
+    onAttribute: "class",
     locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -120,20 +120,20 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --eq:btn btn-default}}")
-        .setElementToActOn("SearchButton")
-        .setElementAttributeToActOn("class")
+        .setOnElement("SearchButton")
+        .setOnAttribute("class")
         .setLocator("Id")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -148,21 +148,21 @@ Executes nested actions if ```class``` attribute of an element _**not equals**_ 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --ne:btn-default btn}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -180,25 +180,25 @@ condition {{$ --attribute --ne:btn-default btn}} on {SearchButton} from {class} 
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --ne:btn-default btn}}",
-    ElementToActOn = "SearchButton",
-    ElementAttributeToActOn = "class",
-    Locator = LocatorType.Id,
+    OnElement = "SearchButton",
+    OnAttribute = "class",
+    Locator = Locators.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -207,21 +207,21 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --ne:btn-default btn}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -231,21 +231,21 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --ne:btn-default btn}}",
-    elementToActOn: "SearchButton",
-    elementAttributeToActOn: "class",
+    onElement: "SearchButton",
+    onAttribute: "class",
     locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -255,20 +255,20 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --ne:btn-default btn}}")
-        .setElementToActOn("SearchButton")
-        .setElementAttributeToActOn("class")
+        .setOnElement("SearchButton")
+        .setOnAttribute("class")
         .setLocator("Id")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -283,21 +283,21 @@ Executes nested actions if ```class``` attribute of an element _**match**_ ```^b
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -315,25 +315,25 @@ condition {{$ --attribute --match:^btn btn-default$}} on {SearchButton} from {cl
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --match:^btn btn-default$}}",
-    ElementToActOn = "SearchButton",
-    ElementAttributeToActOn = "class",
-    Locator = LocatorType.Id,
+    OnElement = "SearchButton",
+    OnAttribute = "class",
+    Locator = Locators.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -342,21 +342,21 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --match:^btn btn-default$}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -366,21 +366,21 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --match:^btn btn-default$}}",
-    elementToActOn: "SearchButton",
-    elementAttributeToActOn: "class",
+    onElement: "SearchButton",
+    onAttribute: "class",
     locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -390,20 +390,20 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --match:^btn btn-default$}}")
-        .setElementToActOn("SearchButton")
-        .setElementAttributeToActOn("class")
+        .setOnElement("SearchButton")
+        .setOnAttribute("class")
         .setLocator("Id")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -418,21 +418,21 @@ Executes nested actions if ```class``` attribute of an element _**not match**_ `
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -450,25 +450,25 @@ condition {{$ --attribute --not_match:^btn-default btn$}} on {SearchButton} from
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --not_match:^btn-default btn$}}",
-    ElementToActOn = "SearchButton",
-    ElementAttributeToActOn = "class",
-    Locator = LocatorType.Id,
+    OnElement = "SearchButton",
+    OnAttribute = "class",
+    Locator = Locators.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -477,21 +477,21 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --not_match:^btn-default btn$}}",
-    "elementToActOn": "SearchButton",
-    "elementAttributeToActOn": "class",
+    "onElement": "SearchButton",
+    "onAttribute": "class",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -501,21 +501,21 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --not_match:^btn-default btn$}}",
-    elementToActOn: "SearchButton",
-    elementAttributeToActOn: "class",
+    onElement: "SearchButton",
+    onAttribute: "class",
     locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -525,20 +525,20 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --not_match:^btn-default btn$}}")
-        .setElementToActOn("SearchButton")
-        .setElementAttributeToActOn("class")
+        .setOnElement("SearchButton")
+        .setOnAttribute("class")
         .setLocator("Id")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -553,22 +553,22 @@ Executes nested actions if ```href``` attribute of an element filtered by ```\d+
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --gt:0}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -586,26 +586,26 @@ condition {{$ --attribute --gt:0}} on {Edit} from {href} using {link text} filte
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --gt:0}}",
-    ElementToActOn = "Edit",
-    ElementAttributeToActOn = "href",
-    Locator = LocatorType.LinkText,
+    OnElement = "Edit",
+    OnAttribute = "href",
+    Locator = Locators.LinkText,
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -614,22 +614,22 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --gt:0}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -639,22 +639,22 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --gt:0}}",
-    elementToActOn: "Edit",
-    elementAttributeToActOn: "href",
+    onElement: "Edit",
+    onAttribute: "href",
     locator: "LinkText",
     regularExpression: "\\d+"
     actions: [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -664,21 +664,21 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --gt:0}}")
-        .setElementToActOn("Edit")
-        .setElementAttributeToActOn("href")
+        .setOnElement("Edit")
+        .setOnAttribute("href")
         .setLocator("LinkText")
         .setRegularExpression("\\d+")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -693,22 +693,22 @@ Executes nested actions if ```href``` attribute of an element filtered by ```\d+
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --lt:1000}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -726,26 +726,26 @@ condition {{$ --attribute --lt:1000}} on {Edit} from {href} using {link text} fi
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --lt:1000}}",
-    ElementToActOn = "Edit",
-    ElementAttributeToActOn = "href",
-    Locator = LocatorType.LinkText,
+    OnElement = "Edit",
+    OnAttribute = "href",
+    Locator = Locators.LinkText,
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -754,22 +754,22 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --lt:1000}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -779,22 +779,22 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --lt:1000}}",
-    elementToActOn: "Edit",
-    elementAttributeToActOn: "href",
+    onElement: "Edit",
+    onAttribute: "href",
     locator: "LinkText",
     regularExpression: "\\d+"
     actions: [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -804,21 +804,21 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --lt:1000}}")
-        .setElementToActOn("Edit")
-        .setElementAttributeToActOn("href")
+        .setOnElement("Edit")
+        .setOnAttribute("href")
         .setLocator("LinkText")
         .setRegularExpression("\\d+")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -833,22 +833,22 @@ Executes nested actions if ```href``` attribute of an element filtered by ```\d+
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --ge:0}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -866,26 +866,26 @@ condition {{$ --attribute --ge:0}} on {Edit} from {href} using {link text} filte
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --ge:0}}",
-    ElementToActOn = "Edit",
-    ElementAttributeToActOn = "href",
-    Locator = LocatorType.LinkText,
+    OnElement = "Edit",
+    OnAttribute = "href",
+    Locator = Locators.LinkText,
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -894,22 +894,22 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --ge:0}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -919,22 +919,22 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --ge:0}}",
-    elementToActOn: "Edit",
-    elementAttributeToActOn: "href",
+    onElement: "Edit",
+    onAttribute: "href",
     locator: "LinkText",
     regularExpression: "\\d+"
     actions: [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -944,21 +944,21 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --ge:0}}")
-        .setElementToActOn("Edit")
-        .setElementAttributeToActOn("href")
+        .setOnElement("Edit")
+        .setOnAttribute("href")
         .setLocator("LinkText")
         .setRegularExpression("\\d+")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -973,22 +973,22 @@ Executes nested actions if ```href``` attribute of an element filtered by ```\d+
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1006,26 +1006,26 @@ condition {{$ --attribute --le:1}} on {Edit} from {href} using {link text} filte
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --attribute --le:1}}",
-    ElementToActOn = "Edit",
-    ElementAttributeToActOn = "href",
-    Locator = LocatorType.LinkText,
+    OnElement = "Edit",
+    OnAttribute = "href",
+    Locator = Locators.LinkText,
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1034,22 +1034,22 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --attribute --le:1}}",
-    "elementToActOn": "Edit",
-    "elementAttributeToActOn": "href",
+    "onElement": "Edit",
+    "onAttribute": "href",
     "locator": "LinkText",
     "regularExpression": "\\d+"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1059,22 +1059,22 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --attribute --le:1}}",
-    elementToActOn: "Edit",
-    elementAttributeToActOn: "href",
+    onElement: "Edit",
+    onAttribute: "href",
     locator: "LinkText",
     regularExpression: "\\d+"
     actions: [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1084,21 +1084,21 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --attribute --le:1}}")
-        .setElementToActOn("Edit")
-        .setElementAttributeToActOn("href")
+        .setOnElement("Edit")
+        .setOnAttribute("href")
         .setLocator("LinkText")
         .setRegularExpression("\\d+")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1112,19 +1112,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**equals**_ ```
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --eq:3}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1142,23 +1142,23 @@ condition {{$ --count --eq:3}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --eq:3}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1167,19 +1167,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --eq:3}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1189,19 +1189,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --eq:3}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1211,18 +1211,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --eq:3}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1237,19 +1237,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**not equals**_
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --ne:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1267,23 +1267,23 @@ condition {{$ --count --ne:1}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --ne:1}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1292,19 +1292,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --ne:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1314,19 +1314,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --ne:1}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1336,18 +1336,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --ne:1}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1362,19 +1362,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**match**_ ```\
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --match:\\d{1}}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1392,23 +1392,23 @@ condition {{$ --count --match:\d{1}}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --match:\\d{1}}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1417,19 +1417,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --match:\\d{1}}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1439,19 +1439,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --match:\\d{1}}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1461,18 +1461,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --match:\\d{1}}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1487,19 +1487,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**not match**_ 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --not_match:\\d{2}}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1517,23 +1517,23 @@ condition {{$ --count --not_match:\d{2}}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --not_match:\\d{2}}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1542,19 +1542,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --not_match:\\d{2}}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1564,19 +1564,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --not_match:\\d{2}}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1586,18 +1586,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --not_match:\\d{2}}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1612,19 +1612,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**greater than*
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1642,23 +1642,23 @@ condition {{$ --count --gt:1}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --gt:1}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1667,19 +1667,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --gt:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1689,19 +1689,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --gt:1}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1711,18 +1711,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --gt:1}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1737,19 +1737,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**lower than**_
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --lt:1000}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1767,23 +1767,23 @@ condition {{$ --count --lt:1000}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --lt:1000}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1792,19 +1792,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --lt:1000}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1814,19 +1814,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --lt:1000}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1836,18 +1836,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --lt:1000}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1862,19 +1862,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**greater or eq
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1892,23 +1892,23 @@ condition {{$ --count --ge:1}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --ge:1}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -1917,19 +1917,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --ge:1}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -1939,19 +1939,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --ge:1}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -1961,18 +1961,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --ge:1}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -1987,19 +1987,19 @@ Executes nested actions if ```//tr[./td[@id]]``` elements count _**lower or equa
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --le:1000}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -2017,23 +2017,23 @@ condition {{$ --count --le:1000}} on {//tr[./td[@id]]}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "{{$ --count --le:1000}}",
-    ElementToActOn = "//tr[./td[@id]]",
+    OnElement = "//tr[./td[@id]]",
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "Carson",
-            ElementToActOn = "SearchString",
-            Locator = LocatorType.Id,
+            OnElement = "SearchString",
+            Locator = Locators.Id,
         },
         new ActionRule
         {
-            ActionType = CommonPlugins.Click,
-            ElementToActOn = "SearchButton",
-            Locator = LocatorType.Id,
+            Action = Plugins.Click,
+            OnElement = "SearchButton",
+            Locator = Locators.Id,
         }
     }
 };
@@ -2042,19 +2042,19 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --count --le:1000}}",
-    "elementToActOn": "//tr[./td[@id]]",
+    "onElement": "//tr[./td[@id]]",
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "Carson",
-            "elementToActOn": "SearchString",
+            "onElement": "SearchString",
             "locator": "Id"
         },
         {
-            "actionType": "Click",
-            "elementToActOn": "SearchButton",
+            "action": "Click",
+            "onElement": "SearchButton",
             "locator": "Id"
         }
     ]
@@ -2064,19 +2064,19 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --count --le:1000}}",
-    elementToActOn: "//tr[./td[@id]]",
+    onElement: "//tr[./td[@id]]",
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "Carson",
-            elementToActOn: "SearchString",
+            onElement: "SearchString",
             locator: "Id"
         },
         {
-            actionType: "Click",
-            elementToActOn: "SearchButton",
+            action: "Click",
+            onElement: "SearchButton",
             locator: "Id"
         }
     ]
@@ -2086,18 +2086,18 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --count --le:1000}}")
-        .setElementToActOn("//tr[./td[@id]]")
+        .setOnElement("//tr[./td[@id]]")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("Carson")
-                    .setElementToActOn("SearchString")
+                    .setOnElement("SearchString")
                     .setLocator("Id"),
             new ActionRule()
-                    .setActionType("Click")
-                    .setElementToActOn("SearchButton")
+                    .setAction("Click")
+                    .setOnElement("SearchButton")
                     .setLocator("Id"));
 ```
 
@@ -2111,15 +2111,15 @@ Executes nested actions if ```<input id="input_disabled">``` element is ```disab
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "input_disabled",
+    "onElement": "input_disabled",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "20",
-            "elementToActOn": "number_of_alerts",
+            "onElement": "number_of_alerts",
             "locator": "Id"
         }
     ]
@@ -2136,18 +2136,18 @@ condition {{$ --disabled}} on {input_disabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.Condition,
+    Action = Plugins.Condition,
     Argument = "argument": "{{$ --disabled}}",
-    ElementToActOn = "input_disabled",
-    Locator = LocatorType.Id,
+    OnElement = "input_disabled",
+    Locator = Locators.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            ActionType = CommonPlugins.SendKeys,
+            Action = Plugins.SendKeys,
             Argument = "20",
-            ElementToActOn = "number_of_alerts",
-            Locator = LocatorType.Id
+            OnElement = "number_of_alerts",
+            Locator = Locators.Id
         }
     }
 };
@@ -2156,15 +2156,15 @@ var actionRule = new ActionRule
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "Condition",
+    "action": "Condition",
     "argument": "{{$ --disabled}}",
-    "elementToActOn": "input_disabled",
+    "onElement": "input_disabled",
     "locator": "Id"
     "actions": [
         {
-            "actionType": "SendKeys",
+            "action": "SendKeys",
             "argument": "20",
-            "elementToActOn": "number_of_alerts",
+            "onElement": "number_of_alerts",
             "locator": "Id"
         }
     ]
@@ -2174,15 +2174,15 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "Condition",
+    action: "Condition",
     argument: "{{$ --disabled}}",
-    elementToActOn: "input_disabled",
+    onElement: "input_disabled",
     locator: "Id"
     actions: [
         {
-            actionType: "SendKeys",
+            action: "SendKeys",
             argument: "20",
-            elementToActOn: "number_of_alerts",
+            onElement: "number_of_alerts",
             locator: "Id"
         }
     ]
@@ -2192,14 +2192,14 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("Condition")
+        .setAction("Condition")
         .setArgument("{{$ --disabled}}")
-        .setElementToActOn("input_disabled")
+        .setOnElement("input_disabled")
         .setLocator("Id")
         .setActions(
             new ActionRule()
-                    .setActionType("SendKeys")
+                    .setAction("SendKeys")
                     .setArgument("20")
-                    .setElementToActOn("number_of_alerts")
+                    .setOnElement("number_of_alerts")
                     .setLocator("Id"));
 ```
