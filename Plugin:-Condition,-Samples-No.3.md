@@ -43,18 +43,18 @@ condition {{$ --selected}} on {input_selected} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --selected}}",
     OnElement = "input_selected",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -145,18 +145,18 @@ condition {{$ --stale}} on {for_stale_element} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --stale}}",
     OnElement = "for_stale_element",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -253,23 +253,23 @@ condition {{$ --text --eq:Students}} on {//h2}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --eq:Students}}",
     OnElement = "//h2",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -378,23 +378,23 @@ condition {{$ --text --ne:Not Students}} on {//h2}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --ne:Not Students}}",
     OnElement = "//h2",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -502,23 +502,23 @@ condition {{$ --text --match:^Students$}} on {//h2}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --match:^Students$}}",
     OnElement = "//h2",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -627,23 +627,23 @@ condition {{$ --text --not_match:^Not Students$}} on {//h2}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --not_match:^Not Students$}}",
     OnElement = "//h2",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -747,18 +747,18 @@ condition {{$ --text --gt:1}} on {number for testing} using {name}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --gt:1}}",
     OnElement = "number for testing",
-    Locator = Locators.Name,
+    Locator = LocatorsList.Name,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -851,18 +851,18 @@ condition {{$ --text --lt:1000}} on {number for testing} using {name}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --lt:1000}}",
     OnElement = "number for testing",
-    Locator = Locators.Name,
+    Locator = LocatorsList.Name,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -955,18 +955,18 @@ condition {{$ --text --ge:10}} on {number for testing} using {name}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --ge:10}}",
     OnElement = "number for testing",
-    Locator = Locators.Name,
+    Locator = LocatorsList.Name,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1059,18 +1059,18 @@ condition {{$ --text --le:10}} on {number for testing} using {name}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --text --le:10}}",
     OnElement = "number for testing",
-    Locator = Locators.Name,
+    Locator = LocatorsList.Name,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1166,22 +1166,22 @@ condition {{$ --title --eq:Students - Contoso University}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --eq:Students - Contoso University}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1286,22 +1286,22 @@ condition {{$ --title --ne:Contoso University - Students}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --ne:Contoso University - Students}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1406,22 +1406,22 @@ condition {{$ --title --match:^Students - Contoso University$}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --match:^Students - Contoso University$}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1526,22 +1526,22 @@ condition {{$ --title --not_match:^Contoso University - Students$}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --not_match:^Contoso University - Students$}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -1641,17 +1641,17 @@ condition {{$ --title --gt:1}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --gt:1}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -1740,17 +1740,17 @@ condition {{$ --title --lt:1000}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --lt:1000}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -1839,17 +1839,17 @@ condition {{$ --title --ge:10}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --ge:10}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -1938,17 +1938,17 @@ condition {{$ --title --le:10}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --title --le:10}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -2041,22 +2041,22 @@ condition {{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/stu
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --eq:https://gravitymvctestapplication.azurewebsites.net/student/}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -2161,22 +2161,22 @@ condition {{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --ne:https://gravitymvctestapplication.azurewebsites.net/}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -2281,22 +2281,22 @@ condition {{$ --url --match:student/$}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --match:student/$}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -2401,22 +2401,22 @@ condition {{$ --url --not_match:^student/}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --not_match:^student/}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "Carson",
             OnElement = "SearchString",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         },
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "SearchButton",
-            Locator = Locators.Id,
+            Locator = LocatorsList.Id,
         }
     }
 };
@@ -2515,16 +2515,16 @@ condition {{$ --url --gt:0}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --gt:1}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "Back to List",
-            Locator = Locators.LinkText
+            Locator = LocatorsList.LinkText
         }
     }
 };
@@ -2609,16 +2609,16 @@ condition {{$ --url --le:10}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --le:10}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "Back to List",
-            Locator = Locators.LinkText
+            Locator = LocatorsList.LinkText
         }
     }
 };
@@ -2703,16 +2703,16 @@ condition {{$ --url --ge:1}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --ge:1}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "Back to List",
-            Locator = Locators.LinkText
+            Locator = LocatorsList.LinkText
         }
     }
 };
@@ -2797,16 +2797,16 @@ condition {{$ --url --le:1}} filter {\d+}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --url --le:1}}",
     RegularExpression = "\\d+",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.Click,
+            Action = PluginsList.Click,
             OnElement = "Back to List",
-            Locator = Locators.LinkText
+            Locator = LocatorsList.LinkText
         }
     }
 };
@@ -2892,18 +2892,18 @@ condition {{$ --visible}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --visible}}",
     OnElement = "input_enabled",
-    Locator = Locators.Id,
+    Locator = LocatorsList.Id,
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -2993,16 +2993,16 @@ condition {{$ --windows_count --eq:1}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --eq:1}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3087,16 +3087,16 @@ condition {{$ --windows_count --eq:1}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --ne:0}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3181,16 +3181,16 @@ condition {{$ --windows_count --match:^1$}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --match:^1$}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3275,16 +3275,16 @@ condition {{$ --windows_count --not_match:^0$}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --not_match:^0$}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3369,16 +3369,16 @@ condition {{$ --windows_count --gt:0}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --gt:0}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3463,16 +3463,16 @@ condition {{$ --windows_count --lt:10}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --lt:10}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3557,16 +3557,16 @@ condition {{$ --windows_count --ge:1}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --ge:1}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
@@ -3651,16 +3651,16 @@ condition {{$ --windows_count --le:1}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Condition,
+    Action = PluginsList.Condition,
     Argument = "{{$ --windows_count --le:1}}",
     Actions = new[]
     {
         new ActionRule
         {
-            Action = Plugins.SendKeys,
+            Action = PluginsList.SendKeys,
             Argument = "20",
             OnElement = "number_of_alerts",
-            Locator = Locators.Id
+            Locator = LocatorsList.Id
         }
     }
 };
