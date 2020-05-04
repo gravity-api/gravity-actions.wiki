@@ -8,7 +8,7 @@ Double clicks the mouse at the last known mouse coordinates or on the specified 
 | Property             | Description                                           |
 |----------------------|-------------------------------------------------------|
 | _**argument**_       | Plugin conditions and additional information.         |
-| _**elementToActOn**_ | The locator value by which the element will be found. |
+| _**onElement**_ | The locator value by which the element will be found. |
 | _**locator**_        | The locator type by which the element will be found.  |
 
 ## Command Line Arguments (CLI)
@@ -27,8 +27,8 @@ Double clicks the mouse on the specified element.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "DoubleClick",
-    "elementToActOn": "click_button",
+    "action": "DoubleClick",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -43,16 +43,16 @@ double click on {click_button} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.DoubleClick,
-    ElementToActOn = "click_button",
-    Locator = LocatorType.Id
+    Action = Plugins.DoubleClick,
+    OnElement = "click_button",
+    Locator = Locators.Id
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "DoubleClick",
-    ElementToActOn = "click_button",
+    Action = "DoubleClick",
+    OnElement = "click_button",
     Locator = "Id"
 };
 ```
@@ -60,8 +60,8 @@ var actionRule = new
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "DoubleClick",
-    "elementToActOn": "click_button",
+    "action": "DoubleClick",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -69,8 +69,8 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "DoubleClick",
-    elementToActOn: "click_button",
+    action: "DoubleClick",
+    onElement: "click_button",
     locator: "Id"
 };
 ```
@@ -78,8 +78,8 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("DoubleClick")
-        .setElementToActOn("click_button")
+        .setAction("DoubleClick")
+        .setOnElement("click_button")
         .setLocator("Id");
 ```
 
@@ -94,7 +94,7 @@ Double clicks the mouse at the last known mouse coordinates.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "DoubleClick"
+    "action": "DoubleClick"
 }
 ```
 
@@ -108,31 +108,31 @@ double click
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.DoubleClick
+    Action = Plugins.DoubleClick
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "DoubleClick"
+    Action = "DoubleClick"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "DoubleClick"
+    "action": "DoubleClick"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "DoubleClick"
+    action: "DoubleClick"
 };
 ```
 
 #### _Java_
 ```java
-ActionRule actionRule = new ActionRule().setActionType("DoubleClick");
+ActionRule actionRule = new ActionRule().setAction("DoubleClick");
 ```
