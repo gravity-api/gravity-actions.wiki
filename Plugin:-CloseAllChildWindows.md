@@ -37,7 +37,7 @@ close all child windows
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.CloseAllChildWindows
+    Action = PluginsList.CloseAllChildWindows
 };
 
 // option no.2
