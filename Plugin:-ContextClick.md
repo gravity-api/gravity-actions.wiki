@@ -46,9 +46,9 @@ right click on {click_button} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ContextClick,
+    Action = PluginsList.ContextClick,
     OnElement = "click_button",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 
 // option no.2
@@ -114,7 +114,7 @@ right click
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.ContextClick
+    Action = PluginsList.ContextClick
 };
 
 // option no.2
