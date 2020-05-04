@@ -20,7 +20,7 @@ Assert that ```<input id="input_selected">``` element is ```selected```.
 {
     "actionType": "Assert",
     "argument": "{{$ --selected}}",
-    "elementToActOn": "input_selected",
+    "onElement": "input_selected",
     "locator": "Id"
 }
 ```
@@ -36,7 +36,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --selected}}",
-    ElementToActOn = "input_selected",
+    OnElement = "input_selected",
     Locator = LocatorType.Id
 };
 ```
@@ -46,7 +46,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --selected}}",
-    "elementToActOn": "input_selected",
+    "onElement": "input_selected",
     "locator": "Id"
 }
 ```
@@ -56,7 +56,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --selected}}",
-    elementToActOn: "input_selected",
+    onElement: "input_selected",
     locator: "Id"
 };
 ```
@@ -66,7 +66,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --selected}}")
-        .setElementToActOn("input_selected")
+        .setOnElement("input_selected")
         .setLocator("Id");
 ```
 
@@ -82,7 +82,7 @@ Assert that ```<div id="for_stale_element">``` element is ```stale```.
 {
     "actionType": "Assert",
     "argument": "{{$ --stale}}",
-    "elementToActOn": "for_stale_element",
+    "onElement": "for_stale_element",
     "locator": "Id"
 }
 ```
@@ -98,7 +98,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --stale}}",
-    ElementToActOn = "for_stale_element",
+    OnElement = "for_stale_element",
     Locator = LocatorType.Id
 };
 ```
@@ -108,7 +108,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --stale}}",
-    "elementToActOn": "for_stale_element",
+    "onElement": "for_stale_element",
     "locator": "Id"
 }
 ```
@@ -118,7 +118,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --stale}}",
-    elementToActOn: "for_stale_element",
+    onElement: "for_stale_element",
     locator: "Id"
 };
 ```
@@ -128,7 +128,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --stale}}")
-        .setElementToActOn("for_stale_element")
+        .setOnElement("for_stale_element")
         .setLocator("Id");
 ```
 
@@ -144,7 +144,7 @@ Assert that ```text for testing``` inner text _**equals**_ ```Foo Bar```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --eq:Foo Bar}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -160,7 +160,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --eq:Foo Bar}}",
-    ElementToActOn = "text for testing",
+    OnElement = "text for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -170,7 +170,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --eq:Foo Bar}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -180,7 +180,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --eq:Foo Bar}}",
-    elementToActOn: "text for testing",
+    onElement: "text for testing",
     locator: "Name"
 };
 ```
@@ -190,7 +190,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --eq:Foo Bar}}")
-        .setElementToActOn("text for testing")
+        .setOnElement("text for testing")
         .setLocator("Name")
 ```
 
@@ -207,7 +207,7 @@ Assert that ```text for testing``` inner text _**not equals**_ ```Bar Foo```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --ne:Bar Foo}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -223,7 +223,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --ne:Bar Foo}}",
-    ElementToActOn = "text for testing",
+    OnElement = "text for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -233,7 +233,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --ne:Bar Foo}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -243,7 +243,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --ne:Bar Foo}}",
-    elementToActOn: "text for testing",
+    onElement: "text for testing",
     locator: "Name"
 };
 ```
@@ -253,7 +253,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --ne:Bar Foo}}")
-        .setElementToActOn("text for testing")
+        .setOnElement("text for testing")
         .setLocator("Name")
 ```
 
@@ -270,7 +270,7 @@ Assert that ```text for testing``` inner text _**matches**_ ```^Foo Bar$```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --match:^Foo Bar$}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -286,7 +286,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --match:^Foo Bar$}}",
-    ElementToActOn = "text for testing",
+    OnElement = "text for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -296,7 +296,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --match:^Foo Bar$}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -306,7 +306,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --match:^Foo Bar$}}",
-    elementToActOn: "text for testing",
+    onElement: "text for testing",
     locator: "Name"
 };
 ```
@@ -316,7 +316,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --match:^Foo Bar$}}")
-        .setElementToActOn("text for testing")
+        .setOnElement("text for testing")
         .setLocator("Name")
 ```
 
@@ -333,7 +333,7 @@ Assert that ```text for testing``` inner text _**not match**_ ```^Bar Foo$```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --not_match:^Bar Foo$}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -349,7 +349,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --not_match:^Bar Foo$}}",
-    ElementToActOn = "text for testing",
+    OnElement = "text for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -359,7 +359,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --not_match:^Bar Foo$}}",
-    "elementToActOn": "text for testing",
+    "onElement": "text for testing",
     "locator": "Name"
 }
 ```
@@ -369,7 +369,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --not_match:^Bar Foo$}}",
-    elementToActOn: "text for testing",
+    onElement: "text for testing",
     locator: "Name"
 };
 ```
@@ -379,7 +379,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --not_match:^Bar Foo$}}")
-        .setElementToActOn("text for testing")
+        .setOnElement("text for testing")
         .setLocator("Name")
 ```
 
@@ -396,7 +396,7 @@ Assert that ```number for testing``` inner text is _**greater than**_ ```1```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --gt:1}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -412,7 +412,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --gt:1}}",
-    ElementToActOn = "number for testing",
+    OnElement = "number for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -422,7 +422,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --gt:1}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -432,7 +432,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --gt:1}}",
-    elementToActOn: "number for testing",
+    onElement: "number for testing",
     locator: "Name"
 };
 ```
@@ -442,7 +442,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --gt:1}}")
-        .setElementToActOn("number for testing")
+        .setOnElement("number for testing")
         .setLocator("Name");
 ```
 
@@ -459,7 +459,7 @@ Assert that ```number for testing``` inner text is _**lower than**_ ```100```.
 {
     "actionType": "Assert",
     "argument": "{{$ --text --lt:100}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -475,7 +475,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --lt:100}}",
-    ElementToActOn = "number for testing",
+    OnElement = "number for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -485,7 +485,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --lt:100}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -495,7 +495,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --lt:100}}",
-    elementToActOn: "number for testing",
+    onElement: "number for testing",
     locator: "Name"
 };
 ```
@@ -505,7 +505,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --lt:100}}")
-        .setElementToActOn("number for testing")
+        .setOnElement("number for testing")
         .setLocator("Name");
 ```
 
@@ -522,7 +522,7 @@ Assert that ```number for testing``` inner text is _**greater or equal**_ ```10`
 {
     "actionType": "Assert",
     "argument": "{{$ --text --ge:10}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -538,7 +538,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --ge:10}}",
-    ElementToActOn = "number for testing",
+    OnElement = "number for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -548,7 +548,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --ge:10}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -558,7 +558,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --ge:10}}",
-    elementToActOn: "number for testing",
+    onElement: "number for testing",
     locator: "Name"
 };
 ```
@@ -568,7 +568,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --ge:10}}")
-        .setElementToActOn("number for testing")
+        .setOnElement("number for testing")
         .setLocator("Name");
 ```
 
@@ -585,7 +585,7 @@ Assert that ```number for testing``` inner text is _**lower or equal**_ ```10```
 {
     "actionType": "Assert",
     "argument": "{{$ --text --le:10}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -601,7 +601,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --text --le:10}}",
-    ElementToActOn = "number for testing",
+    OnElement = "number for testing",
     Locator = LocatorType.Name
 };
 ```
@@ -611,7 +611,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --text --le:10}}",
-    "elementToActOn": "number for testing",
+    "onElement": "number for testing",
     "locator": "Name"
 }
 ```
@@ -621,7 +621,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --text --le:10}}",
-    elementToActOn: "number for testing",
+    onElement: "number for testing",
     locator: "Name"
 };
 ```
@@ -631,7 +631,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --text --le:10}}")
-        .setElementToActOn("number for testing")
+        .setOnElement("number for testing")
         .setLocator("Name");
 ```
 
@@ -1533,7 +1533,7 @@ Assert that ```<input id="input_enabled">``` element is ```visible```.
 {
     "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -1549,7 +1549,7 @@ var actionRule = new ActionRule
 {
     ActionType = CommonPlugins.Assert,
     Argument = "{{$ --visible}}",
-    ElementToActOn = "input_enabled",
+    OnElement = "input_enabled",
     Locator = LocatorType.Id
 };
 ```
@@ -1559,7 +1559,7 @@ var actionRule = new ActionRule
 action_rule = {
     "actionType": "Assert",
     "argument": "{{$ --visible}}",
-    "elementToActOn": "input_enabled",
+    "onElement": "input_enabled",
     "locator": "Id"
 }
 ```
@@ -1569,7 +1569,7 @@ action_rule = {
 var actionRule = {
     actionType: "Assert",
     argument: "{{$ --visible}}",
-    elementToActOn: "input_enabled",
+    onElement: "input_enabled",
     locator: "Id"
 };
 ```
@@ -1579,7 +1579,7 @@ var actionRule = {
 ActionRule actionRule = new ActionRule()
         .setActionType("Assert")
         .setArgument("{{$ --visible}}")
-        .setElementToActOn("input_enabled")
+        .setOnElement("input_enabled")
         .setLocator("Id");
 ```
 
