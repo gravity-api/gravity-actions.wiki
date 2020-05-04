@@ -8,7 +8,7 @@ Right clicks the mouse at the last known mouse coordinates or on the specified e
 | Property             | Description                                           |
 |----------------------|-------------------------------------------------------|
 | _**argument**_       | Plugin conditions and additional information.         |
-| _**elementToActOn**_ | The locator value by which the element will be found. |
+| _**onElement**_ | The locator value by which the element will be found. |
 | _**locator**_        | The locator type by which the element will be found.  |
 
 ## Command Line Arguments (CLI)
@@ -27,8 +27,8 @@ Right clicks the mouse on the specified element.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ContextClick",
-    "elementToActOn": "click_button",
+    "action": "ContextClick",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -46,16 +46,16 @@ right click on {click_button} using {id}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ContextClick,
-    ElementToActOn = "click_button",
-    Locator = LocatorType.Id
+    Action = Plugins.ContextClick,
+    OnElement = "click_button",
+    Locator = Locators.Id
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "ContextClick",
-    ElementToActOn = "click_button",
+    Action = "ContextClick",
+    OnElement = "click_button",
     Locator = "Id"
 };
 ```
@@ -63,8 +63,8 @@ var actionRule = new
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ContextClick",
-    "elementToActOn": "click_button",
+    "action": "ContextClick",
+    "onElement": "click_button",
     "locator": "Id"
 }
 ```
@@ -72,8 +72,8 @@ action_rule = {
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ContextClick",
-    elementToActOn: "click_button",
+    action: "ContextClick",
+    onElement: "click_button",
     locator: "Id"
 };
 ```
@@ -81,8 +81,8 @@ var actionRule = {
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("ContextClick")
-        .setElementToActOn("click_button")
+        .setAction("ContextClick")
+        .setOnElement("click_button")
         .setLocator("Id");
 ```
 
@@ -97,7 +97,7 @@ Right clicks the mouse at the last known mouse coordinates.
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "ContextClick"
+    "action": "ContextClick"
 }
 ```
 
@@ -114,31 +114,31 @@ right click
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.ContextClick
+    Action = Plugins.ContextClick
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "ContextClick"
+    Action = "ContextClick"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "ContextClick"
+    "action": "ContextClick"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "ContextClick"
+    action: "ContextClick"
 };
 ```
 
 #### _Java_
 ```java
-ActionRule actionRule = new ActionRule().setActionType("ContextClick");
+ActionRule actionRule = new ActionRule().setAction("ContextClick");
 ```
