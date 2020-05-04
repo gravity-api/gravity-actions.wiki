@@ -37,7 +37,7 @@ close browser
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.CloseBrowser
+    Action = PluginsList.CloseBrowser
 };
 
 // option no.2
