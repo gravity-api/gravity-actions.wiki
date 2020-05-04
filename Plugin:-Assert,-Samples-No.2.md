@@ -29,7 +29,7 @@ assert {{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --driver --eq:OpenQA.Selenium.Remote.RemoteWebDriver}}"
 };
 ```
@@ -79,7 +79,7 @@ assert {{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --driver --ne:OpenQA.Selenium.Chrome.ChromeDriver}}"
 };
 ```
@@ -129,7 +129,7 @@ assert {{$ --driver --match:RemoteWebDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --driver --match:RemoteWebDriver}}"
 };
 ```
@@ -179,7 +179,7 @@ assert {{$ --driver --not_match:ChromeDriver}}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --driver --not_match:ChromeDriver}}"
 };
 ```
@@ -233,10 +233,10 @@ assert {{$ --enabled}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --enabled}}",
     OnElement = "input_enabled",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
@@ -295,10 +295,10 @@ assert {{$ --exists}} on {input_enabled} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --exists}}",
     OnElement = "input_enabled",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
@@ -357,10 +357,10 @@ assert {{$ --hidden}} on {input_hidden} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --hidden}}",
     OnElement = "input_hidden",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
@@ -419,10 +419,10 @@ assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --not_exists}}",
     OnElement = "no_element",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
@@ -483,10 +483,10 @@ assert {{$ --hidden}} on {{input_hidden}} using {id}
 ```csharp
 var actionRule = new ActionRule
 {
-    Action = Plugins.Assert,
+    Action = PluginsList.Assert,
     Argument = "argument": "{{$ --not_selected}}",
     OnElement = "input_not_selected",
-    Locator = Locators.Id
+    Locator = LocatorsList.Id
 };
 ```
 
