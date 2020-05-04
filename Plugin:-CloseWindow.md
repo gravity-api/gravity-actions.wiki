@@ -40,7 +40,7 @@ close window {2}
 // option no.1
 var actionRule = new ActionRule
 {
-    Action = Plugins.CloseWindow,
+    Action = PluginsList.CloseWindow,
     Argument = "2"
 };
 
