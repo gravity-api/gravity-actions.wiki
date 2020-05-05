@@ -56,7 +56,7 @@
 * [Double Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-DoubleClick)
 * [Elements Listener](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ElementsListener)
 * [Execute Script](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ExecuteScript)
-* Get Screenshot
+* [Get Screenshot](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GetScreenshot)
 * [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
 * [Register Parameter](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-RegisterParameter)
 * Send Keys
