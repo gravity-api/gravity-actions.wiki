@@ -22,7 +22,7 @@ _**None**_
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Clicks the mouse on the specified element.
+Saves a web driver screenshot as ```page.png``` (you can use different format, see below) to the given path (whole page - not including address bar).
 
 #### _Action Rule (JSON)_
 ```js
@@ -83,7 +83,7 @@ ActionRule actionRule = new ActionRule()
 Can be tested on
 * https://gravitymvctestapplication.azurewebsites.net/UiControls
 
-Clicks the mouse at the last known mouse coordinates.
+Saves a web element screenshot as ```element.png``` to the given path (you can use different format, see below).
 
 #### _Action Rule (JSON)_
 ```js
