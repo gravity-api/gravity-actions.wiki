@@ -65,7 +65,7 @@
 * Wait for Element
 
 ### User Interface Mobile
-* Hide Keyboard
+* [https://github.com/gravity-api/gravity-actions/wiki/Plugin:-HideKeyboard](Hide Keyboard)
 * Long Swipe
 * Set Geo Location
 
