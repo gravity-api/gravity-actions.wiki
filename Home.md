@@ -74,7 +74,7 @@
 * [Close Window](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-CloseWindow)
 * [Context Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ContextClick)
 * [Go To URL](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GoToUrl)
-* Keyboard
+* [Keyboard](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Keyboard)
 * Navigate Back
 * Navigate Forward
 * Refresh
