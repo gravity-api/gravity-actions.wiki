@@ -1,5 +1,5 @@
 ## Description
-Moves the mouse to the specified element. This action will trigger [mouseover] event.
+Moves the mouse to the specified element. This action will trigger ```mouseover``` event.
 
 ## Scope
 **Web**, **Mobile Web**, **Mobile Native** or any other Web Driver implementation which implements _**Actions**_.
@@ -15,19 +15,23 @@ Moves the mouse to the specified element. This action will trigger [mouseover] e
 
 ## Examples
 ### _Example no. 1_
+Can be tested on:
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
 Moves the mouse to the specified element.
 
 #### _Action Rule (JSON)_
 ```js
 {
-    "actionType": "MoveToElement",
-    "elementToActOn": "//tr[1]/td[6]/a[1]"
+    "action": "MoveToElement",
+    "onElement": "over_outcome",
+    "locator": "Id"
 }
 ```
 
 #### _Rhino Literal_
 ```
-move to element on {//tr[1]/td[6]/a[1]}
+move to element on {over_outcome} using {id}
 ```
 
 #### _CSharp_
@@ -35,37 +39,42 @@ move to element on {//tr[1]/td[6]/a[1]}
 // option no.1
 var actionRule = new ActionRule
 {
-    ActionType = CommonPlugins.MoveToElement,
-    ElementToActOn = "//tr[1]/td[6]/a[1]"
+    Action = PluginsList.MoveToElement,
+    OnElement = "over_outcome",
+    Locator = LocatorsList.Id
 };
 
 // option no.2
 var actionRule = new
 {
-    ActionType = "MoveToElement",
-    ElementToActOn = "//tr[1]/td[6]/a[1]"
+    Action = "MoveToElement",
+    OnElement = "over_outcome",
+    Locator = "Id"
 };
 ```
 
 #### _Python_
 ```python
 action_rule = {
-    "actionType": "MoveToElement",
-    "elementToActOn": "//tr[1]/td[6]/a[1]"
+    "action": "MoveToElement",
+    "onElement": "over_outcome",
+    "locator": "Id"
 }
 ```
 
 #### _Java Script_
 ```js
 var actionRule = {
-    actionType: "MoveToElement",
-    elementToActOn: "//tr[1]/td[6]/a[1]"
+    action: "MoveToElement",
+    onElement: "over_outcome",
+    locator: "Id"
 };
 ```
 
 #### _Java_
 ```java
 ActionRule actionRule = new ActionRule()
-        .setActionType("MoveToElement")
-        .setElementToActOn("//tr[1]/td[6]/a[1]");
+        .setAction("MoveToElement")
+        .setOnElement("over_outcome")
+        .setLocator("Id");
 ```
