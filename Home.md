@@ -76,7 +76,7 @@
 * [Go To URL](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GoToUrl)
 * [Keyboard](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Keyboard)
 * [Navigate Back](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateBack)
-* Navigate Forward
+* [Navigate Forward](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateForward)
 * Refresh
 * Select From Combo Box
 * Submit Form
