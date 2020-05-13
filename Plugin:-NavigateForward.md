@@ -83,7 +83,7 @@ Move forward ```2``` entries in the browser's history.
 
 #### _Rhino Literal_
 ```
-navigate forward {3}
+navigate forward {2}
 ```
 
 #### _CSharp_
