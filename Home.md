@@ -77,7 +77,7 @@
 * [Keyboard](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Keyboard)
 * [Navigate Back](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateBack)
 * [Navigate Forward](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateForward)
-* Refresh
+* [Refresh](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Refresh)
 * Select From Combo Box
 * Submit Form
 * Switch to Alert
