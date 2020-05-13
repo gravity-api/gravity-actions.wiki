@@ -83,7 +83,7 @@ Move back ```2``` entries in the browser's history.
 
 #### _Rhino Literal_
 ```
-click
+navigate back {2}
 ```
 
 #### _CSharp_
