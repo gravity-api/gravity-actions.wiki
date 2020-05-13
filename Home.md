@@ -75,7 +75,7 @@
 * [Context Click](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ContextClick)
 * [Go To URL](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GoToUrl)
 * [Keyboard](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Keyboard)
-* [Navigate Back](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Navigate-Back)
+* [Navigate Back](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateBack)
 * Navigate Forward
 * Refresh
 * Select From Combo Box
