@@ -86,6 +86,21 @@ Return ```true``` if the element exists in the DOM and it is not visible.
 
 Return ```true``` if the element does not exists in the DOM.
 
+### _parameter_
+
+Return ```true``` if the ```AutomationContext.ApplicationParamter``` value meets a condition. The text based conditions are case sensitive.
+
+| Value           | Description                                                                                      |
+|-----------------|--------------------------------------------------------------------------------------------------|
+| _**eq**_        | The actual count and the provided value (expected) are equal.                                    |
+| _**ne**_        | The actual count and the provided value (expected) are not equal.                                |
+| _**match**_     | The actual count matches to the provided value.                                                  |
+| _**not_match**_ | The actual count does not match to the provided value.                                           |
+| _**gt**_        | Applies for numbers only: The actual count is greater than provided value (expected).            |
+| _**lt**_        | Applies for numbers only: The actual count is lower than provided value (expected).              |
+| _**ge**_        | Applies for numbers only: The actual count is greater or equal to the provided value (expected). |
+| _**le**_        | Applies for numbers only: The actual count is lower or equal to the provided value (expected).   |
+
 ### _selected_
 
 Return ```true``` if the element exists in the DOM and it is selected.
