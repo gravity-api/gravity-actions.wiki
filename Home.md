@@ -40,7 +40,7 @@
     - [Condition - Samples No.1](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.1)
     - [Condition - Samples No.2](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.2)
     - [Condition - Samples No.3](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Condition,-Samples-No.3)
-* Repeat
+* [Repeat](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Repeat)
 
 ### Extractions
 * [Extract From DOM](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-ExtractFromDom)
@@ -59,7 +59,6 @@
 * [Get Screenshot](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GetScreenshot)
 * [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
 * [Register Parameter](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-RegisterParameter)
-* [Repeat](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Repeat)
 * Send Keys
 * Try Send Keys
 * Wait
