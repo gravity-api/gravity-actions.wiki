@@ -59,6 +59,7 @@
 * [Get Screenshot](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-GetScreenshot)
 * [Move to Element](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-MoveToElement)
 * [Register Parameter](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-RegisterParameter)
+* [Repeat](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Repeat)
 * Send Keys
 * Try Send Keys
 * Wait
