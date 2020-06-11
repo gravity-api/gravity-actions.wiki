@@ -5,12 +5,13 @@ Provides a convenience method for manipulating selections of options in an HTML 
 **Web**, **Mobile Web**.
 
 ## Properties
-| Property             | Description                                           |
-|----------------------|-------------------------------------------------------|
-| _**argument**_       | Plugin conditions and additional information.         |
-| _**onElement**_      | The locator value by which the element will be found. |
-| _**locator**_        | The locator type by which the element will be found.  |
-| _**onAttribute**_    | The element attribute from which to extract information for action execution. If not specified, information will be taken from the element inner text.|
+| Property                | Description                                           |
+|-------------------------|-------------------------------------------------------|
+| _**argument**_          | Plugin conditions and additional information.         |
+| _**onElement**_         | The locator value by which the element will be found. |
+| _**locator**_           | The locator type by which the element will be found.  |
+| _**onAttribute**_       | The element attribute from which to extract information for action execution. If not specified, information will be taken from the element inner text. |
+| _**regularExpression**_ | A pattern by which the extracted information will be evaluated. Returns the first match. |
 
 ## Command Line Arguments (CLI)
 ### _all_
@@ -262,10 +263,10 @@ action_rule = {
 #### _Java Script_
 ```js
 action_rule = {
-    "action": "SelectFromComboBox",
-    "argument": "['One', 'Two']",
-    "onElement": "select_menu_multiple",
-    "locator": "Id"
+    action: "SelectFromComboBox",
+    argument: "['One', 'Two']",
+    onElement: "select_menu_multiple",
+    locator: "Id"
 };
 ```
 
@@ -326,11 +327,11 @@ action_rule = {
 #### _Java Script_
 ```js
 action_rule = {
-    "action": "SelectFromComboBox",
-    "argument": "['1', '2']",
-    "onElement": "select_menu_multiple",
-    "locator": "Id",
-    "onAttribute": "value"
+    action: "SelectFromComboBox",
+    argument: "['1', '2']",
+    onElement: "select_menu_multiple",
+    locator: "Id",
+    onAttribute: "value"
 };
 ```
 
@@ -392,11 +393,11 @@ action_rule = {
 #### _Java Script_
 ```js
 action_rule = {
-    "action": "SelectFromComboBox",
-    "argument": "['1', '2']",
-    "onElement": "select_menu_multiple",
-    "locator": "Id",
-    "onAttribute": "index"
+    action: "SelectFromComboBox",
+    argument: "['1', '2']",
+    onElement: "select_menu_multiple",
+    locator: "Id",
+    onAttribute: "index"
 };
 ```
 
@@ -455,10 +456,10 @@ action_rule = {
 #### _Java Script_
 ```js
 action_rule = {
-    "action": "SelectFromComboBox",
-    "argument": "{{$ --all}}",
-    "onElement": "select_menu_multiple",
-    "locator": "Id"
+    action: "SelectFromComboBox",
+    argument: "{{$ --all}}",
+    onElement: "select_menu_multiple",
+    locator: "Id"
 };
 ```
 
@@ -469,4 +470,70 @@ ActionRule actionRule = new ActionRule()
         .setArgument("{{$ --all}}")
         .setOnElement("select_menu_multiple")
         .setLocator("Id");
+```
+***
+### _Example no. 7_
+Can be tested on
+* https://gravitymvctestapplication.azurewebsites.net/UiControls
+
+Selects all values from ```select_menu_multiple``` combo box if the ```option``` inner text match ```T```.
+
+#### _Action Rule (JSON)_
+```js
+{
+    "action": "SelectFromComboBox",
+    "argument": "{{$ --all}}",
+    "onElement": "select_menu_multiple",
+    "locator": "Id",
+    "regularExpression": "T"
+}
+```
+
+#### _Rhino Literal_
+```
+select from combo box {{$ --all}} on {select_menu_multiple} using {id} filter {T}
+```
+
+#### _CSharp_
+```csharp
+var actionRule = new ActionRule
+{
+    Action = PluginsList.SelectFromComboBox,
+    Argument = "{{$ --all}}",
+    OnElement: "select_menu_multiple",
+    Locator: "Id",
+    RegularExpression: "T"
+};
+```
+
+#### _Python_
+```python
+action_rule = {
+    "action": "SelectFromComboBox",
+    "argument": "{{$ --all}}",
+    "onElement": "select_menu_multiple",
+    "locator": "Id",
+    "regularExpression": "T"
+}
+```
+
+#### _Java Script_
+```js
+action_rule = {
+    action: "SelectFromComboBox",
+    argument: "{{$ --all}}",
+    onElement: "select_menu_multiple",
+    locator: "Id",
+    regularExpression: "T"
+};
+```
+
+#### _Java_
+```java
+ActionRule actionRule = new ActionRule()
+        .setAction("SelectFromComboBox")
+        .setArgument("{{$ --all}}")
+        .setOnElement("select_menu_multiple")
+        .setLocator("Id")
+        .setRegularExpression("T");
 ```
