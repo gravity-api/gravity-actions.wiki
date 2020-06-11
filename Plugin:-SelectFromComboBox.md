@@ -14,7 +14,7 @@ Provides a convenience method for manipulating selections of options in an HTML 
 
 ## Command Line Arguments (CLI)
 ### _all_
-Select all values in the combo box (combo must be be of type ```multiple```).
+Select all values in the combo box (combo must be of type ```multiple```).
 
 ## W3C Web Driver Protocol
 _**None**_
