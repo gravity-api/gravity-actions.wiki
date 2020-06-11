@@ -79,7 +79,7 @@
 * [Navigate Forward](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-NavigateForward)
 * [Refresh](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Refresh)
 * [Scroll](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-Scroll)
-* Select From Combo Box
+* [Select From Combo Box](https://github.com/gravity-api/gravity-actions/wiki/Plugin:-SelectFromComboBox)
 * Submit Form
 * Switch to Alert
 * Switch to Default Content
